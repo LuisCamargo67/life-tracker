@@ -7,29 +7,65 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){var t=localStorage.getItem('lt_theme')||'dark';document.documentElement.setAttribute('data-theme',t)})();
+</script>
 <style>
 /* ── Design tokens ── */
-/* Dark-only app: disciplined dark interface with lime accent */
 :root {
-  --bg-primary: #0a0a0a;
-  --bg-card: #141414;
-  --bg-elevated: #1a1a1a;
-  --bg-input: #1e1e1e;
-  --text-primary: #f0f0f0;
-  --text-secondary: #888;
-  --text-muted: #555;
-  --accent: #a3e635;
-  --accent-dim: rgba(163, 230, 53, 0.15);
-  --accent-glow: rgba(163, 230, 53, 0.3);
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --success: #22c55e;
-  --border: #222;
   --radius: 14px;
   --radius-sm: 8px;
   --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', -apple-system, sans-serif;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #22c55e;
+}
+
+/* Dark theme: deep black + purple */
+[data-theme="dark"] {
+  --bg-primary: #0c0a14;
+  --bg-card: #161222;
+  --bg-elevated: #1c1830;
+  --bg-input: #1a1628;
+  --text-primary: #eae8f0;
+  --text-secondary: #8b87a0;
+  --text-muted: #5a5670;
+  --accent: #a78bfa;
+  --accent-dim: rgba(167, 139, 250, 0.15);
+  --accent-glow: rgba(167, 139, 250, 0.3);
+  --border: #2a2540;
+  --nav-bg: rgba(12, 10, 20, 0.92);
+  --scrollbar: #3a3550;
+  --modal-handle: #3a3550;
+  --hover-border: #3a3550;
+  --check-contrast: #0c0a14;
+  --chart-grid: #1c1830;
+  --chart-tick: #6a6680;
   color-scheme: dark;
+}
+
+/* Light theme: cloud palette */
+[data-theme="light"] {
+  --bg-primary: #E7E6E6;
+  --bg-card: #ffffff;
+  --bg-elevated: #f0efef;
+  --bg-input: #f5f4f4;
+  --text-primary: #2d3e44;
+  --text-secondary: #758B97;
+  --text-muted: #AABAC1;
+  --accent: #48646A;
+  --accent-dim: rgba(72, 100, 106, 0.12);
+  --accent-glow: rgba(72, 100, 106, 0.2);
+  --border: #c8d4da;
+  --nav-bg: rgba(231, 230, 230, 0.92);
+  --scrollbar: #B6C8D7;
+  --modal-handle: #AABAC1;
+  --hover-border: #88A1A8;
+  --check-contrast: #ffffff;
+  --chart-grid: #dde4e8;
+  --chart-tick: #758B97;
+  color-scheme: light;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -60,11 +96,11 @@ html, body {
   padding: 16px 16px 100px;
   display: none;
   scrollbar-width: thin;
-  scrollbar-color: #333 transparent;
+  scrollbar-color: var(--scrollbar) transparent;
 }
 .page.active { display: block; }
 .page::-webkit-scrollbar { width: 4px; }
-.page::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+.page::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 2px; }
 
 /* ── Bottom nav ── */
 .nav-bar {
@@ -75,7 +111,7 @@ html, body {
   width: 100%;
   max-width: 480px;
   display: flex;
-  background: rgba(10,10,10,0.92);
+  background: var(--nav-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid var(--border);
@@ -114,8 +150,8 @@ h3 { font: 600 15px/1.3 var(--font-body); }
   margin-bottom: 12px;
 }
 .card-accent {
-  border-color: rgba(163,230,53,0.2);
-  background: linear-gradient(135deg, var(--bg-card), rgba(163,230,53,0.03));
+  border-color: var(--accent-glow);
+  background: linear-gradient(135deg, var(--bg-card), var(--accent-dim));
 }
 
 /* ── Buttons ── */
@@ -131,8 +167,8 @@ h3 { font: 600 15px/1.3 var(--font-body); }
   cursor: pointer;
   transition: all 0.2s;
 }
-.btn-primary { background: var(--accent); color: #0a0a0a; }
-.btn-primary:hover { background: #bef264; }
+.btn-primary { background: var(--accent); color: var(--check-contrast); }
+.btn-primary:hover { filter: brightness(1.15); }
 .btn-primary:active { transform: scale(0.96); }
 .btn:active { transform: scale(0.96); }
 .btn-secondary { background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border); }
@@ -258,7 +294,7 @@ textarea { resize: vertical; min-height: 60px; }
   gap: 6px;
   padding: 6px 14px;
   background: var(--accent-dim);
-  border: 1px solid rgba(163,230,53,0.2);
+  border: 1px solid var(--accent-glow);
   border-radius: 100px;
   font: 600 13px/1 var(--font-body);
   color: var(--accent);
@@ -275,7 +311,7 @@ textarea { resize: vertical; min-height: 60px; }
   transition: border-color 0.2s, transform 0.15s;
 }
 .module-card:active { transform: scale(0.98); }
-.module-card:hover { border-color: #333; }
+.module-card:hover { border-color: var(--hover-border); }
 .module-header {
   display: flex;
   align-items: center;
@@ -337,7 +373,7 @@ textarea { resize: vertical; min-height: 60px; }
   transition: all 0.2s;
   white-space: nowrap;
 }
-.tab.active { background: var(--accent); color: #0a0a0a; }
+.tab.active { background: var(--accent); color: var(--check-contrast); }
 
 /* ── List items ── */
 .list-item {
@@ -380,7 +416,7 @@ textarea { resize: vertical; min-height: 60px; }
 }
 .modal-handle {
   width: 32px; height: 4px;
-  background: #333;
+  background: var(--modal-handle);
   border-radius: 2px;
   margin: 0 auto 16px;
 }
@@ -405,6 +441,39 @@ textarea { resize: vertical; min-height: 60px; }
 .fw-600 { font-weight: 600; }
 .w-full { width: 100%; }
 .hidden { display: none !important; }
+
+/* ── Theme toggle ── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.theme-toggle-label { font: 600 14px/1 var(--font-body); flex: 1; }
+.theme-switch {
+  width: 44px; height: 24px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  position: relative;
+  transition: background 0.2s;
+}
+.theme-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 18px; height: 18px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+[data-theme="dark"] .theme-switch { background: var(--accent-dim); border-color: var(--accent); }
+[data-theme="dark"] .theme-switch::after { left: 22px; background: var(--accent); }
 
 /* ── Checklist ── */
 .check-item {
@@ -431,7 +500,7 @@ textarea { resize: vertical; min-height: 60px; }
 .check-box.checked::after {
   content: '';
   width: 6px; height: 10px;
-  border: solid #0a0a0a;
+  border: solid var(--check-contrast);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) translate(-1px, -1px);
 }
@@ -1455,6 +1524,15 @@ textarea { resize: vertical; min-height: 60px; }
     </div>
   </div>
 
+  <!-- Theme toggle -->
+  <div class="theme-toggle" onclick="toggleTheme()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="theme-icon">
+      <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+    <span class="theme-toggle-label" id="theme-label">Modo escuro</span>
+    <div class="theme-switch"></div>
+  </div>
+
   <!-- Achievements -->
   <div class="card">
     <h3 class="mb-12">Conquistas</h3>
@@ -1991,14 +2069,20 @@ function getWeekDates() {
   return dates;
 }
 
+function getThemeChartColors() {
+  const s = getComputedStyle(document.documentElement);
+  return { grid: s.getPropertyValue('--chart-grid').trim(), tick: s.getPropertyValue('--chart-tick').trim() };
+}
+
 function chartDefaults() {
+  const c = getThemeChartColors();
   return {
     responsive: true,
     maintainAspectRatio: true,
     plugins: { legend: { display: false } },
     scales: {
-      x: { grid: { color: '#1a1a1a' }, ticks: { color: '#666', font: { size: 10 } } },
-      y: { grid: { color: '#1a1a1a' }, ticks: { color: '#666', font: { size: 10 } }, beginAtZero: true }
+      x: { grid: { color: c.grid }, ticks: { color: c.tick, font: { size: 10 } } },
+      y: { grid: { color: c.grid }, ticks: { color: c.tick, font: { size: 10 } }, beginAtZero: true }
     }
   };
 }
@@ -2024,7 +2108,7 @@ function renderWeeklyChart() {
         { label: 'Jejum (h)', data: fastData, backgroundColor: chartColors.fast + '99', borderRadius: 4 },
       ]
     },
-    options: { ...chartDefaults(), plugins: { legend: { display: true, labels: { color: '#888', boxWidth: 10, font: { size: 10 } } } } }
+    options: { ...chartDefaults(), plugins: { legend: { display: true, labels: { color: getThemeChartColors().tick, boxWidth: 10, font: { size: 10 } } } } }
   });
 }
 
@@ -2492,7 +2576,7 @@ function renderTrainWeekChart() {
   chartTrainWeek = new Chart(ctx, {
     type: 'bar',
     data: { labels: getWeekLabels(), datasets: [{ data, backgroundColor: chartColors.train + '99', borderRadius: 4 }] },
-    options: { ...chartDefaults(), scales: { ...chartDefaults().scales, y: { ...chartDefaults().scales.y, title: { display: true, text: 'min', color: '#666', font: { size: 10 } } } } }
+    options: { ...chartDefaults(), scales: { ...chartDefaults().scales, y: { ...chartDefaults().scales.y, title: { display: true, text: 'min', color: getThemeChartColors().tick, font: { size: 10 } } } } }
   });
 }
 
@@ -2646,7 +2730,7 @@ function renderTrainPeriodChart() {
   chartTrainPeriod = new Chart(ctx, {
     type: 'bar',
     data: { labels, datasets: [{ data, backgroundColor: chartColors.train + '99', borderRadius: 4 }] },
-    options: { ...chartDefaults(), scales: { ...chartDefaults().scales, y: { ...chartDefaults().scales.y, title: { display: true, text: 'min', color: '#666', font: { size: 10 } } } } }
+    options: { ...chartDefaults(), scales: { ...chartDefaults().scales, y: { ...chartDefaults().scales.y, title: { display: true, text: 'min', color: getThemeChartColors().tick, font: { size: 10 } } } } }
   });
 
   updateTrainStats();
@@ -2866,7 +2950,7 @@ function renderMonthlyChart() {
         { label: 'Jejuns', data: data.fast, borderColor: chartColors.fast, tension: 0.4, pointRadius: 4 },
       ]
     },
-    options: { ...chartDefaults(), plugins: { legend: { display: true, labels: { color: '#888', boxWidth: 10, font: { size: 10 } } } } }
+    options: { ...chartDefaults(), plugins: { legend: { display: true, labels: { color: getThemeChartColors().tick, boxWidth: 10, font: { size: 10 } } } } }
   });
 }
 
@@ -3408,7 +3492,41 @@ function importDataFromFile(event) {
 }
 
 // ══════════ INIT ══════════
+// ══════════ THEME ══════════
+function getTheme() { return document.documentElement.getAttribute('data-theme') || 'dark'; }
+
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('lt_theme', t);
+  updateThemeUI();
+  refreshAllCharts();
+}
+
+function toggleTheme() {
+  setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+}
+
+function updateThemeUI() {
+  const dark = getTheme() === 'dark';
+  const label = document.getElementById('theme-label');
+  const icon = document.getElementById('theme-icon');
+  if (label) label.textContent = dark ? 'Modo escuro' : 'Modo claro';
+  if (icon) icon.innerHTML = dark
+    ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+    : '<path d="M21 12.79A9 9 0 0111.21 3 7 7 0 0021 12.79z"/>';
+  Chart.defaults.color = getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim();
+}
+
+function refreshAllCharts() {
+  if (typeof renderWeeklyChart === 'function') try { renderWeeklyChart(); } catch {}
+  if (typeof renderStudyWeekChart === 'function') try { renderStudyWeekChart(); } catch {}
+  if (typeof renderFastWeekChart === 'function') try { renderFastWeekChart(); } catch {}
+  if (typeof renderTrainWeekChart === 'function') try { renderTrainWeekChart(); } catch {}
+  if (typeof renderMonthlyChart === 'function') try { renderMonthlyChart(); } catch {}
+}
+
 function init() {
+  updateThemeUI();
   refreshHome();
   if (state.currentFast) startFastTimer();
   updateStudyDisplay();
@@ -3419,7 +3537,7 @@ function init() {
 
 // Chart.js defaults
 Chart.defaults.font.family = "'Inter', sans-serif";
-Chart.defaults.color = '#888';
+Chart.defaults.color = getComputedStyle(document.documentElement).getPropertyValue('--text-secondary').trim() || '#888';
 </script>
 </body>
 </html>
