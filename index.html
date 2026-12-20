@@ -685,6 +685,131 @@ textarea { resize: vertical; min-height: 60px; }
   color: var(--text-secondary);
   margin-top: 8px;
 }
+.chess-theme-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.chess-theme-btn {
+  padding: 5px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font: 500 11px/1.4 var(--font-body);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chess-theme-btn.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+.chess-theme-preview {
+  display: inline-flex;
+  gap: 1px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.chess-theme-preview span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* Board themes */
+.board-classic .chess-square.light { background: #f0d9b5; }
+.board-classic .chess-square.dark { background: #b58863; }
+.board-green .chess-square.light { background: #eeeed2; }
+.board-green .chess-square.dark { background: #769656; }
+.board-blue .chess-square.light { background: #dee3e6; }
+.board-blue .chess-square.dark { background: #8ca2ad; }
+.board-purple .chess-square.light { background: #e8daf0; }
+.board-purple .chess-square.dark { background: #9b72cf; }
+.board-dark .chess-square.light { background: #4a4a4a; }
+.board-dark .chess-square.dark { background: #2a2a2a; }
+.board-coral .chess-square.light { background: #f5e6e0; }
+.board-coral .chess-square.dark { background: #d4836b; }
+.board-ice .chess-square.light { background: #e0f0f8; }
+.board-ice .chess-square.dark { background: #6ba8c9; }
+.board-wood .chess-square.light { background: #e6c88c; }
+.board-wood .chess-square.dark { background: #a07840; }
+
+/* Exercise library */
+.ex-lib-category {
+  margin-bottom: 12px;
+}
+.ex-lib-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.ex-lib-header:hover { background: var(--bg-elevated); }
+.ex-lib-header h4 { flex: 1; font: 600 13px/1.2 var(--font-body); }
+.ex-lib-badge {
+  font: 500 10px/1 var(--font-body);
+  padding: 3px 8px;
+  border-radius: 10px;
+  color: #fff;
+}
+.ex-lib-badge.iniciante { background: #22c55e; }
+.ex-lib-badge.intermediario { background: #f59e0b; }
+.ex-lib-badge.avancado { background: #ef4444; }
+.ex-lib-body {
+  display: none;
+  padding: 8px 0;
+}
+.ex-lib-category.open .ex-lib-body { display: block; }
+.ex-lib-category.open .folder-chevron { transform: rotate(180deg); }
+.ex-lib-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.ex-lib-item:last-child { border-bottom: none; }
+.ex-lib-info { flex: 1; }
+.ex-lib-info h5 { font: 500 13px/1.3 var(--font-body); color: var(--text-primary); }
+.ex-lib-info p { font: 400 11px/1.3 var(--font-body); color: var(--text-secondary); margin-top: 2px; }
+.ex-lib-add {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.ex-lib-add:hover { background: var(--accent-dim); }
+.ex-lib-search {
+  margin-bottom: 12px;
+}
+.ex-lib-muscle-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.muscle-tag {
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font: 500 11px/1.2 var(--font-body);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.muscle-tag.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -1099,6 +1224,7 @@ textarea { resize: vertical; min-height: 60px; }
     <button class="tab active" onclick="switchTrainTab('workout',this)">Treino</button>
     <button class="tab" onclick="switchTrainTab('agenda',this)">Agenda</button>
     <button class="tab" onclick="switchTrainTab('exercises',this)">Pastas</button>
+    <button class="tab" onclick="switchTrainTab('library',this)">Biblioteca</button>
     <button class="tab" onclick="switchTrainTab('stats',this)">Graficos</button>
     <button class="tab" onclick="switchTrainTab('history',this)">Historico</button>
   </div>
@@ -1174,6 +1300,15 @@ textarea { resize: vertical; min-height: 60px; }
     <div id="folders-list"></div>
   </div>
 
+  <!-- Library tab -->
+  <div id="train-library-tab" class="hidden">
+    <div class="ex-lib-search">
+      <input type="text" id="ex-lib-search-input" placeholder="Buscar exercicio..." oninput="filterExerciseLibrary()">
+    </div>
+    <div class="ex-lib-muscle-tags" id="ex-lib-muscle-tags"></div>
+    <div id="ex-lib-list"></div>
+  </div>
+
   <!-- Stats tab -->
   <div id="train-stats-tab" class="hidden">
     <div class="tabs" style="margin-bottom:12px">
@@ -1214,6 +1349,12 @@ textarea { resize: vertical; min-height: 60px; }
       <label>Rating do bot:</label>
       <input type="range" id="bot-rating" min="100" max="2800" step="100" value="800" oninput="updateBotRating(this.value)">
       <span class="chess-rating-value" id="bot-rating-display">800</span>
+    </div>
+    <div class="card" style="padding:10px 12px;margin-bottom:10px">
+      <p class="label mb-6">Tabuleiro</p>
+      <div class="chess-theme-row" id="board-theme-row"></div>
+      <p class="label mb-6 mt-8">Pecas</p>
+      <div class="chess-theme-row" id="piece-theme-row"></div>
     </div>
     <div class="chess-status" id="chess-game-status">Sua vez (Brancas)</div>
     <div class="chess-board-container">
@@ -1443,7 +1584,7 @@ function save(key, val) {
   try { localStorage.setItem('lt_' + key, JSON.stringify(val)); } catch {}
 }
 
-const STATE_KEYS = ['profile','subjects','studySessions','fasts','currentFast','fastGoal','eatWindow','workouts','modalities','trainingFolders','trainSchedules','chessGames','chessProgress','piggyBank','habits','streakDays'];
+const STATE_KEYS = ['profile','subjects','studySessions','fasts','currentFast','fastGoal','eatWindow','workouts','modalities','trainingFolders','trainSchedules','chessGames','chessProgress','chessTheme','piggyBank','habits','streakDays'];
 const DEFAULT_STATE = {
   profile: { name: '', studyGoal: 4, trainGoal: 5 },
   subjects: [],
@@ -1458,6 +1599,7 @@ const DEFAULT_STATE = {
   trainSchedules: [],
   chessGames: [],
   chessProgress: {},
+  chessTheme: { board: 'classic', pieces: 'standard' },
   piggyBank: { balance: 0, cdiRate: 13.65, lastUpdate: null, transactions: [] },
   habits: [
     { id: 'h1', text: 'Estudar', done: false, date: '' },
@@ -2148,7 +2290,7 @@ let restSeconds = 90;
 function switchTrainTab(tab, btn) {
   document.querySelectorAll('#page-treino > .tabs:first-of-type .tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-  ['workout','agenda','exercises','stats','history'].forEach(t => {
+  ['workout','agenda','exercises','library','stats','history'].forEach(t => {
     const el = document.getElementById('train-' + t + '-tab');
     if (el) el.classList.toggle('hidden', tab !== t);
   });
@@ -2156,6 +2298,7 @@ function switchTrainTab(tab, btn) {
   if (tab === 'history') renderTrainHistory();
   if (tab === 'agenda') renderScheduleView();
   if (tab === 'stats') renderTrainPeriodChart();
+  if (tab === 'library') renderExerciseLibrary();
 }
 
 function refreshTrain() {
@@ -2816,6 +2959,7 @@ function newChessGame() {
   chessGame = new Chess();
   selectedSquare = null;
   playerColor = 'w';
+  renderThemeSelectors();
   renderChessBoard();
   updateChessStatus();
   document.getElementById('chess-move-history').textContent = '';
@@ -2859,12 +3003,22 @@ function renderChessBoard() {
       let pieceHtml = '';
       if (piece) {
         const key = piece.color + piece.type.toUpperCase();
-        pieceHtml = `<span class="chess-piece" style="font-size:calc(min(100vw - 32px, 400px)/10)">${PIECE_UNICODE[key]}</span>`;
+        const pset = getCurrentPieceSet();
+        const sym = pset[key] || PIECE_SETS.standard[key];
+        const isMinimal = (state.chessTheme && state.chessTheme.pieces === 'minimal');
+        const isBold = (state.chessTheme && state.chessTheme.pieces === 'bold');
+        const isOutlined = (state.chessTheme && state.chessTheme.pieces === 'outlined');
+        let style = `font-size:calc(min(100vw - 32px, 400px)/10)`;
+        if (isMinimal) style = `font-size:calc(min(100vw - 32px, 400px)/14);font-weight:900;font-family:var(--font-display);color:${piece.color === 'w' ? '#fff' : '#1a1a1a'};text-shadow:${piece.color === 'w' ? '0 1px 3px rgba(0,0,0,0.5)' : '0 1px 2px rgba(255,255,255,0.3)'}`;
+        if (isBold) style += `;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.4))`;
+        if (isOutlined) style += `;color:${piece.color === 'w' ? '#fff' : '#222'};-webkit-text-stroke:${piece.color === 'w' ? '1px #333' : '1px #888'}`;
+        pieceHtml = `<span class="chess-piece" style="${style}">${sym}</span>`;
       }
       html += `<div class="${cls}" data-sq="${sq}" onclick="handleSquareClick('${sq}')">${pieceHtml}</div>`;
     }
   }
   el.innerHTML = html;
+  applyBoardTheme();
 }
 
 function handleSquareClick(sq) {
@@ -2931,6 +3085,292 @@ function updateMoveHistory() {
   }
   el.textContent = text;
   el.scrollTop = el.scrollHeight;
+}
+
+// ══════════ CHESS THEMES ══════════
+const BOARD_THEMES = [
+  { id: 'classic', name: 'Classico', light: '#f0d9b5', dark: '#b58863' },
+  { id: 'green', name: 'Verde', light: '#eeeed2', dark: '#769656' },
+  { id: 'blue', name: 'Azul', light: '#dee3e6', dark: '#8ca2ad' },
+  { id: 'purple', name: 'Roxo', light: '#e8daf0', dark: '#9b72cf' },
+  { id: 'dark', name: 'Escuro', light: '#4a4a4a', dark: '#2a2a2a' },
+  { id: 'coral', name: 'Coral', light: '#f5e6e0', dark: '#d4836b' },
+  { id: 'ice', name: 'Gelo', light: '#e0f0f8', dark: '#6ba8c9' },
+  { id: 'wood', name: 'Madeira', light: '#e6c88c', dark: '#a07840' },
+];
+
+const PIECE_STYLES = [
+  { id: 'standard', name: 'Padrao' },
+  { id: 'outlined', name: 'Contorno' },
+  { id: 'minimal', name: 'Minimalista' },
+  { id: 'bold', name: 'Negrito' },
+];
+
+const PIECE_SETS = {
+  standard: {
+    wK:'&#9812;',wQ:'&#9813;',wR:'&#9814;',wB:'&#9815;',wN:'&#9816;',wP:'&#9817;',
+    bK:'&#9818;',bQ:'&#9819;',bR:'&#9820;',bB:'&#9821;',bN:'&#9822;',bP:'&#9823;'
+  },
+  outlined: {
+    wK:'&#9818;',wQ:'&#9819;',wR:'&#9820;',wB:'&#9821;',wN:'&#9822;',wP:'&#9823;',
+    bK:'&#9818;',bQ:'&#9819;',bR:'&#9820;',bB:'&#9821;',bN:'&#9822;',bP:'&#9823;'
+  },
+  minimal: {
+    wK:'K',wQ:'Q',wR:'R',wB:'B',wN:'N',wP:'P',
+    bK:'k',bQ:'q',bR:'r',bB:'b',bN:'n',bP:'p'
+  },
+  bold: {
+    wK:'&#9812;',wQ:'&#9813;',wR:'&#9814;',wB:'&#9815;',wN:'&#9816;',wP:'&#9817;',
+    bK:'&#9818;',bQ:'&#9819;',bR:'&#9820;',bB:'&#9821;',bN:'&#9822;',bP:'&#9823;'
+  }
+};
+
+function renderThemeSelectors() {
+  const theme = state.chessTheme || { board: 'classic', pieces: 'standard' };
+  const boardRow = document.getElementById('board-theme-row');
+  const pieceRow = document.getElementById('piece-theme-row');
+  if (!boardRow || !pieceRow) return;
+  boardRow.innerHTML = BOARD_THEMES.map(t => `
+    <button class="chess-theme-btn ${theme.board === t.id ? 'active' : ''}" onclick="setBoardTheme('${t.id}')">
+      <span class="chess-theme-preview"><span style="background:${t.light}"></span><span style="background:${t.dark}"></span></span>${t.name}
+    </button>
+  `).join('');
+  pieceRow.innerHTML = PIECE_STYLES.map(s => `
+    <button class="chess-theme-btn ${theme.pieces === s.id ? 'active' : ''}" onclick="setPieceTheme('${s.id}')">${s.name}</button>
+  `).join('');
+}
+
+function setBoardTheme(id) {
+  if (!state.chessTheme) state.chessTheme = { board: 'classic', pieces: 'standard' };
+  state.chessTheme.board = id;
+  persist();
+  applyBoardTheme();
+  renderThemeSelectors();
+}
+
+function setPieceTheme(id) {
+  if (!state.chessTheme) state.chessTheme = { board: 'classic', pieces: 'standard' };
+  state.chessTheme.pieces = id;
+  persist();
+  renderChessBoard();
+  renderThemeSelectors();
+}
+
+function applyBoardTheme() {
+  const board = document.getElementById('chess-board-el');
+  if (!board) return;
+  BOARD_THEMES.forEach(t => board.classList.remove('board-' + t.id));
+  const theme = state.chessTheme || { board: 'classic' };
+  board.classList.add('board-' + theme.board);
+}
+
+function getCurrentPieceSet() {
+  const theme = state.chessTheme || { pieces: 'standard' };
+  return PIECE_SETS[theme.pieces] || PIECE_SETS.standard;
+}
+
+// ══════════ EXERCISE LIBRARY ══════════
+const EXERCISE_LIBRARY = [
+  { cat: 'Peito', muscle: 'peito', exercises: [
+    { name: 'Supino reto com barra', sets: 4, reps: 10, level: 'iniciante', desc: 'Deite no banco, desça a barra ao peito e empurre' },
+    { name: 'Supino inclinado com halteres', sets: 4, reps: 10, level: 'iniciante', desc: 'Banco a 30-45°, movimento controlado' },
+    { name: 'Supino declinado', sets: 3, reps: 12, level: 'intermediario', desc: 'Enfase na parte inferior do peitoral' },
+    { name: 'Crucifixo com halteres', sets: 3, reps: 12, level: 'iniciante', desc: 'Bracos abertos em arco, cotovelos levemente flexionados' },
+    { name: 'Crossover (cabos)', sets: 3, reps: 15, level: 'intermediario', desc: 'Polia alta cruzando as maos na frente' },
+    { name: 'Flexao de bracos', sets: 3, reps: 15, level: 'iniciante', desc: 'Corpo reto, descer controlado' },
+    { name: 'Supino com pegada fechada', sets: 3, reps: 10, level: 'intermediario', desc: 'Enfatiza triceps e peitoral interno' },
+    { name: 'Fly na maquina (Peck Deck)', sets: 3, reps: 12, level: 'iniciante', desc: 'Movimento de abraco na maquina' },
+    { name: 'Dips (paralelas)', sets: 4, reps: 10, level: 'avancado', desc: 'Incline o tronco para frente para enfatizar peito' },
+    { name: 'Pullover com halter', sets: 3, reps: 12, level: 'intermediario', desc: 'Expande caixa toracica e trabalha peito/costas' },
+  ]},
+  { cat: 'Costas', muscle: 'costas', exercises: [
+    { name: 'Puxada frontal', sets: 4, reps: 10, level: 'iniciante', desc: 'Puxe a barra ate o peito, cotovelos para baixo' },
+    { name: 'Remada curvada com barra', sets: 4, reps: 10, level: 'intermediario', desc: 'Tronco inclinado, puxe a barra ao abdomen' },
+    { name: 'Remada unilateral com halter', sets: 3, reps: 12, level: 'iniciante', desc: 'Apoie um joelho no banco, puxe o halter' },
+    { name: 'Puxada supinada', sets: 3, reps: 10, level: 'iniciante', desc: 'Pegada invertida, enfase em biceps e dorsal inferior' },
+    { name: 'Remada cavalinho (T-bar)', sets: 4, reps: 10, level: 'intermediario', desc: 'Puxe a barra entre as pernas ao peito' },
+    { name: 'Pulldown com corda', sets: 3, reps: 15, level: 'iniciante', desc: 'Braco reto, puxe a corda ate as coxas' },
+    { name: 'Remada baixa (sentado)', sets: 3, reps: 12, level: 'iniciante', desc: 'Puxe o triangulo ao abdomen sentado' },
+    { name: 'Barra fixa (pull-up)', sets: 4, reps: 8, level: 'avancado', desc: 'Puxe o corpo ate o queixo passar a barra' },
+    { name: 'Remada Pendlay', sets: 4, reps: 8, level: 'avancado', desc: 'Barra no chao a cada rep, explosiva' },
+    { name: 'Levantamento terra', sets: 4, reps: 6, level: 'avancado', desc: 'Levante a barra do chao com as costas retas' },
+  ]},
+  { cat: 'Ombros', muscle: 'ombros', exercises: [
+    { name: 'Desenvolvimento com halteres', sets: 4, reps: 10, level: 'iniciante', desc: 'Sentado, empurre os halteres acima da cabeca' },
+    { name: 'Elevacao lateral', sets: 3, reps: 15, level: 'iniciante', desc: 'Levante os halteres ate a linha do ombro' },
+    { name: 'Elevacao frontal', sets: 3, reps: 12, level: 'iniciante', desc: 'Levante o halter a frente ate a altura dos olhos' },
+    { name: 'Desenvolvimento militar (barra)', sets: 4, reps: 8, level: 'intermediario', desc: 'Em pe, empurre a barra acima da cabeca' },
+    { name: 'Face pull (corda)', sets: 3, reps: 15, level: 'iniciante', desc: 'Puxe a corda ao rosto, otimo para postura' },
+    { name: 'Elevacao lateral inclinada', sets: 3, reps: 12, level: 'intermediario', desc: 'Inclinado, trabalha a cabeca lateral' },
+    { name: 'Crucifixo inverso', sets: 3, reps: 15, level: 'intermediario', desc: 'Peck deck invertido para deltoides posteriores' },
+    { name: 'Arnold press', sets: 3, reps: 10, level: 'intermediario', desc: 'Rotacao dos halteres durante o desenvolvimento' },
+    { name: 'Encolhimento com halteres', sets: 3, reps: 15, level: 'iniciante', desc: 'Levante os ombros para trabalhar trapezio' },
+    { name: 'Handstand push-up', sets: 3, reps: 6, level: 'avancado', desc: 'Flexao invertido contra a parede' },
+  ]},
+  { cat: 'Biceps', muscle: 'biceps', exercises: [
+    { name: 'Rosca direta com barra', sets: 3, reps: 12, level: 'iniciante', desc: 'Cotovelos fixos, curl a barra ate os ombros' },
+    { name: 'Rosca alternada com halteres', sets: 3, reps: 12, level: 'iniciante', desc: 'Alterne os bracos a cada repeticao' },
+    { name: 'Rosca martelo', sets: 3, reps: 12, level: 'iniciante', desc: 'Pegada neutra, trabalha braquial' },
+    { name: 'Rosca concentrada', sets: 3, reps: 10, level: 'intermediario', desc: 'Sentado, cotovelo na coxa, isolamento total' },
+    { name: 'Rosca Scott (banco)', sets: 3, reps: 10, level: 'intermediario', desc: 'Apoio no banco Scott para isolamento' },
+    { name: 'Rosca no cabo (polia baixa)', sets: 3, reps: 15, level: 'iniciante', desc: 'Tensao constante no biceps' },
+    { name: 'Rosca 21', sets: 3, reps: 21, level: 'avancado', desc: '7 parciais baixo, 7 alto, 7 completas' },
+    { name: 'Rosca inclinada', sets: 3, reps: 10, level: 'intermediario', desc: 'Banco inclinado, maior alongamento do biceps' },
+  ]},
+  { cat: 'Triceps', muscle: 'triceps', exercises: [
+    { name: 'Triceps pulley (corda)', sets: 3, reps: 15, level: 'iniciante', desc: 'Puxe a corda para baixo abrindo no final' },
+    { name: 'Triceps testa com barra', sets: 3, reps: 12, level: 'intermediario', desc: 'Deitado, desça a barra ate a testa' },
+    { name: 'Triceps frances (halter)', sets: 3, reps: 12, level: 'iniciante', desc: 'Sentado, desça o halter atras da cabeca' },
+    { name: 'Mergulho no banco', sets: 3, reps: 15, level: 'iniciante', desc: 'Maos no banco atras, desça o corpo' },
+    { name: 'Triceps coice (kickback)', sets: 3, reps: 12, level: 'iniciante', desc: 'Inclinado, estenda o braco para tras' },
+    { name: 'Supino fechado', sets: 3, reps: 10, level: 'intermediario', desc: 'Pegada estreita no supino para triceps' },
+    { name: 'Dips em paralelas', sets: 4, reps: 10, level: 'avancado', desc: 'Tronco reto para enfatizar triceps' },
+    { name: 'Triceps pulley (barra reta)', sets: 3, reps: 12, level: 'iniciante', desc: 'Puxe a barra para baixo com cotovelos fixos' },
+  ]},
+  { cat: 'Pernas (Quadriceps)', muscle: 'quadriceps', exercises: [
+    { name: 'Agachamento livre', sets: 4, reps: 10, level: 'intermediario', desc: 'Barra nas costas, desça ate 90° ou mais' },
+    { name: 'Leg press 45°', sets: 4, reps: 12, level: 'iniciante', desc: 'Empurre a plataforma com os pes' },
+    { name: 'Cadeira extensora', sets: 3, reps: 15, level: 'iniciante', desc: 'Isolamento do quadriceps' },
+    { name: 'Agachamento hack', sets: 4, reps: 10, level: 'intermediario', desc: 'Maquina hack, costas apoiadas' },
+    { name: 'Afundo (passada)', sets: 3, reps: 12, level: 'iniciante', desc: 'De um passo a frente e desça' },
+    { name: 'Agachamento bulgaro', sets: 3, reps: 10, level: 'intermediario', desc: 'Pe traseiro elevado no banco' },
+    { name: 'Agachamento frontal', sets: 4, reps: 8, level: 'avancado', desc: 'Barra na frente dos ombros' },
+    { name: 'Sissy squat', sets: 3, reps: 12, level: 'avancado', desc: 'Inclinar para tras, joelhos a frente' },
+    { name: 'Agachamento goblet', sets: 3, reps: 12, level: 'iniciante', desc: 'Segure um halter no peito e agache' },
+  ]},
+  { cat: 'Pernas (Posterior)', muscle: 'posterior', exercises: [
+    { name: 'Mesa flexora', sets: 3, reps: 12, level: 'iniciante', desc: 'Deitado, flexione as pernas' },
+    { name: 'Cadeira flexora', sets: 3, reps: 12, level: 'iniciante', desc: 'Sentado, flexione as pernas' },
+    { name: 'Stiff (levantamento terra romeno)', sets: 4, reps: 10, level: 'intermediario', desc: 'Pernas quase retas, desça a barra' },
+    { name: 'Bom dia (good morning)', sets: 3, reps: 12, level: 'intermediario', desc: 'Barra nas costas, incline o tronco' },
+    { name: 'Elevacao pelvica (hip thrust)', sets: 4, reps: 12, level: 'iniciante', desc: 'Costas no banco, empurre o quadril para cima' },
+    { name: 'Nordic curl', sets: 3, reps: 6, level: 'avancado', desc: 'Ajoelhado, desça o corpo controlado' },
+    { name: 'Leg curl unilateral', sets: 3, reps: 12, level: 'intermediario', desc: 'Uma perna de cada vez para equilibrio' },
+  ]},
+  { cat: 'Panturrilha', muscle: 'panturrilha', exercises: [
+    { name: 'Panturrilha em pe (maquina)', sets: 4, reps: 15, level: 'iniciante', desc: 'Suba na ponta dos pes com carga' },
+    { name: 'Panturrilha sentado', sets: 4, reps: 20, level: 'iniciante', desc: 'Sentado na maquina, enfase no soleo' },
+    { name: 'Panturrilha no leg press', sets: 4, reps: 15, level: 'intermediario', desc: 'Empurre com a ponta dos pes' },
+    { name: 'Panturrilha unilateral', sets: 3, reps: 15, level: 'intermediario', desc: 'Uma perna, segurando halter' },
+    { name: 'Saltos na caixa', sets: 3, reps: 10, level: 'avancado', desc: 'Pliometria para potencia' },
+  ]},
+  { cat: 'Abdomen', muscle: 'abdomen', exercises: [
+    { name: 'Abdominal crunch', sets: 3, reps: 20, level: 'iniciante', desc: 'Deitado, eleve os ombros do chao' },
+    { name: 'Prancha frontal', sets: 3, reps: 1, level: 'iniciante', desc: 'Mantenha a posicao por 30-60 segundos' },
+    { name: 'Prancha lateral', sets: 3, reps: 1, level: 'iniciante', desc: 'De lado, mantenha 30 segundos cada lado' },
+    { name: 'Elevacao de pernas', sets: 3, reps: 15, level: 'intermediario', desc: 'Deitado ou pendurado, eleve as pernas' },
+    { name: 'Abdominal bicicleta', sets: 3, reps: 20, level: 'iniciante', desc: 'Alterne cotovelo-joelho oposto' },
+    { name: 'Abdominal infra', sets: 3, reps: 15, level: 'intermediario', desc: 'Eleve o quadril do chao' },
+    { name: 'Russian twist', sets: 3, reps: 20, level: 'intermediario', desc: 'Sentado, gire o tronco com peso' },
+    { name: 'Ab wheel (roda abdominal)', sets: 3, reps: 10, level: 'avancado', desc: 'Role a roda para frente e volte' },
+    { name: 'Dragon flag', sets: 3, reps: 6, level: 'avancado', desc: 'Corpo reto pendurado nos ombros' },
+    { name: 'Abdominal na polia', sets: 3, reps: 15, level: 'intermediario', desc: 'Ajoelhado, puxe o cabo para baixo' },
+  ]},
+  { cat: 'Gluteos', muscle: 'gluteos', exercises: [
+    { name: 'Hip thrust com barra', sets: 4, reps: 12, level: 'intermediario', desc: 'Costas no banco, empurre o quadril' },
+    { name: 'Agachamento sumo', sets: 4, reps: 12, level: 'iniciante', desc: 'Pernas afastadas, pes para fora' },
+    { name: 'Kickback na polia', sets: 3, reps: 15, level: 'iniciante', desc: 'Chute para tras com cabo na canela' },
+    { name: 'Abdutora (maquina)', sets: 3, reps: 15, level: 'iniciante', desc: 'Abra as pernas contra a resistencia' },
+    { name: 'Ponte de gluteos', sets: 3, reps: 15, level: 'iniciante', desc: 'Deitado, eleve o quadril' },
+    { name: 'Step-up com halter', sets: 3, reps: 12, level: 'intermediario', desc: 'Suba no banco alternando pernas' },
+    { name: 'Agachamento com faixa', sets: 3, reps: 15, level: 'iniciante', desc: 'Mini band nos joelhos, agache' },
+  ]},
+  { cat: 'Cardio', muscle: 'cardio', exercises: [
+    { name: 'Esteira (corrida)', sets: 1, reps: 1, level: 'iniciante', desc: '20-40 minutos, ritmo moderado' },
+    { name: 'Bicicleta ergometrica', sets: 1, reps: 1, level: 'iniciante', desc: '20-30 minutos, resistencia media' },
+    { name: 'Eliptico', sets: 1, reps: 1, level: 'iniciante', desc: '20-30 minutos, baixo impacto' },
+    { name: 'HIIT (intervalado)', sets: 1, reps: 1, level: 'intermediario', desc: '20 min: 30s sprint + 60s descanso' },
+    { name: 'Pular corda', sets: 3, reps: 1, level: 'intermediario', desc: '3 minutos por serie com descanso' },
+    { name: 'Burpee', sets: 3, reps: 10, level: 'avancado', desc: 'Agache, flexao, pule. Corpo inteiro' },
+    { name: 'Mountain climbers', sets: 3, reps: 20, level: 'intermediario', desc: 'Posicao de prancha, alterne joelhos' },
+    { name: 'Remada (remo ergometrico)', sets: 1, reps: 1, level: 'intermediario', desc: '15-20 minutos, ritmo constante' },
+  ]},
+  { cat: 'Funcional / Corpo inteiro', muscle: 'funcional', exercises: [
+    { name: 'Kettlebell swing', sets: 3, reps: 15, level: 'intermediario', desc: 'Balance o kettlebell com impulso do quadril' },
+    { name: 'Turkish get-up', sets: 2, reps: 5, level: 'avancado', desc: 'Levante-se do chao segurando peso acima' },
+    { name: 'Clean and press', sets: 4, reps: 8, level: 'avancado', desc: 'Levante a barra do chao e empurre acima' },
+    { name: 'Thruster (agachamento + desenvolvimento)', sets: 3, reps: 10, level: 'intermediario', desc: 'Agache e empurre acima em um movimento' },
+    { name: 'Farmer walk', sets: 3, reps: 1, level: 'iniciante', desc: 'Caminhe segurando halteres pesados' },
+    { name: 'Battle ropes', sets: 3, reps: 1, level: 'intermediario', desc: 'Ondule as cordas por 30 segundos' },
+    { name: 'Box jump', sets: 3, reps: 10, level: 'intermediario', desc: 'Salte sobre a caixa e desça' },
+    { name: 'Bear crawl', sets: 3, reps: 1, level: 'intermediario', desc: 'Caminhe de quatro, joelhos fora do chao' },
+  ]},
+];
+
+let exLibFilter = '';
+let exLibMuscle = '';
+
+function renderExerciseLibrary() {
+  const tags = document.getElementById('ex-lib-muscle-tags');
+  const list = document.getElementById('ex-lib-list');
+  if (!tags || !list) return;
+  const muscles = EXERCISE_LIBRARY.map(c => ({ id: c.muscle, name: c.cat }));
+  tags.innerHTML = `<button class="muscle-tag ${!exLibMuscle ? 'active' : ''}" onclick="filterByMuscle('')">Todos</button>` +
+    muscles.map(m => `<button class="muscle-tag ${exLibMuscle === m.id ? 'active' : ''}" onclick="filterByMuscle('${m.id}')">${m.name}</button>`).join('');
+  const search = exLibFilter.toLowerCase();
+  let html = '';
+  EXERCISE_LIBRARY.forEach((cat, ci) => {
+    if (exLibMuscle && cat.muscle !== exLibMuscle) return;
+    const filtered = cat.exercises.filter(ex => !search || ex.name.toLowerCase().includes(search) || ex.desc.toLowerCase().includes(search));
+    if (!filtered.length) return;
+    html += `<div class="ex-lib-category" id="exlib-${ci}">
+      <div class="ex-lib-header" onclick="document.getElementById('exlib-${ci}').classList.toggle('open')">
+        <div class="folder-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div>
+        <h4>${cat.cat}</h4>
+        <span class="text-secondary text-xs">${filtered.length} exerc.</span>
+        <svg class="folder-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="ex-lib-body">
+        ${filtered.map(ex => {
+          const badgeCls = ex.level === 'iniciante' ? 'iniciante' : ex.level === 'intermediario' ? 'intermediario' : 'avancado';
+          const badgeText = ex.level === 'iniciante' ? 'Iniciante' : ex.level === 'intermediario' ? 'Intermed.' : 'Avancado';
+          return `<div class="ex-lib-item">
+            <div class="ex-lib-info">
+              <h5>${ex.name} <span class="ex-lib-badge ${badgeCls}">${badgeText}</span></h5>
+              <p>${ex.desc}</p>
+              <p style="color:var(--accent);margin-top:2px">${ex.sets}x${ex.reps}</p>
+            </div>
+            <button class="ex-lib-add" title="Adicionar ao treino" onclick="addLibExToWorkout('${ex.name.replace(/'/g,"\\'")}',${ex.sets},${ex.reps})">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  });
+  if (!html) html = '<div class="empty-state"><p class="text-secondary">Nenhum exercicio encontrado</p></div>';
+  list.innerHTML = html;
+}
+
+function filterExerciseLibrary() {
+  exLibFilter = document.getElementById('ex-lib-search-input').value;
+  renderExerciseLibrary();
+}
+
+function filterByMuscle(muscle) {
+  exLibMuscle = muscle;
+  renderExerciseLibrary();
+}
+
+function addLibExToWorkout(name, sets, reps) {
+  if (workoutRunning) {
+    currentExercises.push({ name, sets, reps, weight: 0 });
+    renderCurrentExercises();
+    return;
+  }
+  const folderIdx = prompt('Adicionar a qual pasta? (numero)\n' + state.trainingFolders.map((f, i) => (i + 1) + '. ' + f.name).join('\n') + '\n\nOu deixe vazio para adicionar ao treino atual');
+  if (folderIdx === null) return;
+  const idx = parseInt(folderIdx) - 1;
+  if (idx >= 0 && idx < state.trainingFolders.length) {
+    if (!state.trainingFolders[idx].exercises) state.trainingFolders[idx].exercises = [];
+    state.trainingFolders[idx].exercises.push({ name, sets, reps, weight: 0, notes: '' });
+    persist();
+    alert('Adicionado a pasta "' + state.trainingFolders[idx].name + '"');
+  } else {
+    currentExercises.push({ name, sets, reps, weight: 0 });
+    renderCurrentExercises();
+    if (!workoutRunning) alert('Exercicio adicionado. Inicie o treino na aba Treino.');
+  }
 }
 
 // ══════════ INVESTMENT MODULE ══════════
