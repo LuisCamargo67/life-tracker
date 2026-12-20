@@ -3669,12 +3669,12 @@ function switchSocialTab(tab, btn) {
 
 async function ensureUserProfile() {
   if (!currentUser) return null;
-  const { data, error } = await sb.from('user_profiles').select('*').eq('id', currentUser.id).single();
+  const { data, error } = await sb.from('user_profiles').select('*').eq('user_id', currentUser.id).single();
   if (data) return data;
   const name = state.profile.name || currentUser.email.split('@')[0];
   const avatars = ['🦁','🐺','🦊','🐸','🐙','🦅','🐬','🦎','🐝','🦋'];
   const { data: newProfile, error: err2 } = await sb.from('user_profiles').insert({
-    id: currentUser.id,
+    user_id: currentUser.id,
     display_name: name,
     avatar_emoji: avatars[Math.floor(Math.random() * avatars.length)]
   }).select().single();
@@ -3706,7 +3706,7 @@ async function loadFriends() {
     list.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhum amigo ainda</p><p class="text-secondary text-xs mt-8">Busque pelo ID para adicionar</p></div>';
     return;
   }
-  const { data: profiles } = await sb.from('user_profiles').select('*').in('id', friendIds);
+  const { data: profiles } = await sb.from('user_profiles').select('*').in('user_id', friendIds);
   list.innerHTML = (profiles || []).map(p => `
     <div class="friend-card">
       <div class="friend-avatar">${p.avatar_emoji || '👤'}</div>
@@ -3715,7 +3715,7 @@ async function loadFriends() {
         <div class="friend-tag">#${p.user_tag}</div>
       </div>
       <div class="friend-actions">
-        <button class="btn-reject" onclick="removeFriend('${p.id}')">Remover</button>
+        <button class="btn-reject" onclick="removeFriend('${p.user_id}')">Remover</button>
       </div>
     </div>
   `).join('');
@@ -3727,9 +3727,9 @@ async function loadFriendRequests() {
   const card = document.getElementById('friend-requests-card');
   if (!data || !data.length) { card.style.display = 'none'; return; }
   const reqIds = data.map(r => r.requester_id);
-  const { data: profiles } = await sb.from('user_profiles').select('*').in('id', reqIds);
+  const { data: profiles } = await sb.from('user_profiles').select('*').in('user_id', reqIds);
   const profileMap = {};
-  (profiles || []).forEach(p => profileMap[p.id] = p);
+  (profiles || []).forEach(p => profileMap[p.user_id] = p);
   card.style.display = '';
   document.getElementById('friend-requests-list').innerHTML = data.map(r => {
     const p = profileMap[r.requester_id] || {};
@@ -3752,17 +3752,17 @@ async function sendFriendRequest() {
   if (!currentUser) { alert('Faca login primeiro'); return; }
   const tag = document.getElementById('search-user-input').value.trim().toUpperCase().replace('#', '');
   if (!tag) return;
-  const { data: target } = await sb.from('user_profiles').select('id, display_name, user_tag').eq('user_tag', tag).single();
+  const { data: target } = await sb.from('user_profiles').select('user_id, display_name, user_tag').eq('user_tag', tag).single();
   if (!target) { alert('Usuario nao encontrado'); return; }
-  if (target.id === currentUser.id) { alert('Voce nao pode adicionar a si mesmo'); return; }
+  if (target.user_id === currentUser.id) { alert('Voce nao pode adicionar a si mesmo'); return; }
   const { data: existing } = await sb.from('friendships').select('id, status')
-    .or(`and(requester_id.eq.${currentUser.id},receiver_id.eq.${target.id}),and(requester_id.eq.${target.id},receiver_id.eq.${currentUser.id})`);
+    .or(`and(requester_id.eq.${currentUser.id},receiver_id.eq.${target.user_id}),and(requester_id.eq.${target.user_id},receiver_id.eq.${currentUser.id})`);
   if (existing && existing.length) {
     const s = existing[0].status;
     if (s === 'accepted') { alert('Voces ja sao amigos!'); return; }
     if (s === 'pending') { alert('Pedido ja enviado!'); return; }
   }
-  const { error } = await sb.from('friendships').insert({ requester_id: currentUser.id, receiver_id: target.id });
+  const { error } = await sb.from('friendships').insert({ requester_id: currentUser.id, receiver_id: target.user_id });
   if (error) { alert('Erro ao enviar pedido'); console.error(error); return; }
   document.getElementById('search-user-input').value = '';
   document.getElementById('search-results').innerHTML = '<p class="text-center text-secondary mt-12">Pedido enviado para ' + esc(target.display_name) + '!</p>';
@@ -3831,17 +3831,17 @@ async function showTeamDetail(teamId) {
   if (!team) return;
   const { data: members } = await sb.from('team_members').select('user_id, role').eq('team_id', teamId);
   const memberIds = (members || []).map(m => m.user_id);
-  const { data: profiles } = await sb.from('user_profiles').select('*').in('id', memberIds);
+  const { data: profiles } = await sb.from('user_profiles').select('*').in('user_id', memberIds);
   const profileMap = {};
-  (profiles || []).forEach(p => profileMap[p.id] = p);
+  (profiles || []).forEach(p => profileMap[p.user_id] = p);
   const roleMap = {};
   (members || []).forEach(m => roleMap[m.user_id] = m.role);
   const isOwner = team.owner_id === currentUser.id;
   const { data: requests } = isOwner ? await sb.from('team_requests').select('id, user_id').eq('team_id', teamId).eq('status', 'pending') : { data: [] };
   let reqProfiles = {};
   if (requests && requests.length) {
-    const { data: rp } = await sb.from('user_profiles').select('*').in('id', requests.map(r => r.user_id));
-    (rp || []).forEach(p => reqProfiles[p.id] = p);
+    const { data: rp } = await sb.from('user_profiles').select('*').in('user_id', requests.map(r => r.user_id));
+    (rp || []).forEach(p => reqProfiles[p.user_id] = p);
   }
   const { data: challenges } = await sb.from('team_challenges').select('*').eq('team_id', teamId);
   const body = document.getElementById('modal-body');
@@ -3862,7 +3862,7 @@ async function showTeamDetail(teamId) {
     ${challenges && challenges.length ? '<h3 class="mb-8 mt-12">Desafios</h3>' + challenges.map(c => `
       <div class="challenge-card">
         <div class="challenge-header"><span class="challenge-type">${challengeTypeLabel(c.type)}</span><span class="challenge-target">Meta: ${c.target_value}</span></div>
-        <p style="font-weight:600;font-size:14px">${esc(c.name)}</p>
+        <p style="font-weight:600;font-size:14px">${esc(c.title)}</p>
         <p class="text-secondary text-xs">${formatDate(c.start_date)} - ${formatDate(c.end_date)}</p>
       </div>
     `).join('') : ''}
@@ -3929,7 +3929,7 @@ async function createChallenge(teamId) {
   const start = document.getElementById('chal-start').value;
   const end = document.getElementById('chal-end').value;
   const { error } = await sb.from('team_challenges').insert({
-    team_id: teamId, name, type, target_value: target, start_date: start, end_date: end, created_by: currentUser.id
+    team_id: teamId, title: name, type, target_value: target, start_date: start, end_date: end, created_by: currentUser.id
   });
   if (error) { alert('Erro ao criar desafio'); console.error(error); return; }
   closeModal({ target: document.getElementById('modal-overlay') });
@@ -3964,7 +3964,7 @@ async function loadActiveChallenges() {
           <span class="challenge-type">${challengeTypeLabel(c.type)}</span>
           <span class="challenge-target">${c.teams ? esc(c.teams.name) : ''}</span>
         </div>
-        <p style="font-weight:600;font-size:14px;margin:4px 0">${esc(c.name)}</p>
+        <p style="font-weight:600;font-size:14px;margin:4px 0">${esc(c.title)}</p>
         <div class="challenge-bar"><div class="challenge-bar-fill" style="width:${pct}%"></div></div>
         <div class="challenge-label"><span>${val} / ${c.target_value}</span><span>${formatDate(c.end_date)}</span></div>
       </div>`;
