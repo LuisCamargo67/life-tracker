@@ -3675,6 +3675,7 @@ async function ensureUserProfile() {
   const avatars = ['🦁','🐺','🦊','🐸','🐙','🦅','🐬','🦎','🐝','🦋'];
   const { data: newProfile, error: err2 } = await sb.from('user_profiles').insert({
     user_id: currentUser.id,
+    user_tag: genTag('LT'),
     display_name: name,
     avatar_emoji: avatars[Math.floor(Math.random() * avatars.length)]
   }).select().single();
@@ -3787,6 +3788,8 @@ async function removeFriend(friendId) {
 
 function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
 
+function genTag(prefix) { return prefix + '-' + String(Math.floor(Math.random() * 10000)).padStart(4, '0'); }
+
 async function createTeam() {
   if (!currentUser) { alert('Faca login primeiro'); return; }
   const name = document.getElementById('new-team-name').value.trim();
@@ -3795,7 +3798,7 @@ async function createTeam() {
   const maxM = parseInt(document.getElementById('new-team-max').value) || 10;
   const isPublic = document.getElementById('new-team-public').checked;
   const { data: team, error } = await sb.from('teams').insert({
-    name, description: desc, owner_id: currentUser.id, max_members: maxM, is_public: isPublic
+    team_tag: genTag('EQ'), name, description: desc, owner_id: currentUser.id, max_members: maxM, is_public: isPublic
   }).select().single();
   if (error) { alert('Erro ao criar equipe'); console.error(error); return; }
   await sb.from('team_members').insert({ team_id: team.id, user_id: currentUser.id, role: 'owner' });
