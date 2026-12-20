@@ -482,6 +482,72 @@ textarea { resize: vertical; min-height: 60px; }
 .tips-section-title svg { color: var(--accent); }
 
 /* ── Folder system ── */
+.schedule-selector { display: flex; gap: 8px; flex-wrap: wrap; }
+.schedule-chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  font: 500 12px/1.4 var(--font-body);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.schedule-chip.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+.schedule-week-grid { display: flex; flex-direction: column; gap: 8px; }
+.schedule-day-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.schedule-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.schedule-day-header h4 {
+  font: 600 13px/1.2 var(--font-body);
+  color: var(--text-primary);
+}
+.schedule-day-label {
+  font: 500 11px/1 var(--font-body);
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+.schedule-day-exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.schedule-day-ex {
+  font: 400 12px/1.4 var(--font-body);
+  color: var(--text-secondary);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+.schedule-day-ex:last-child { border-bottom: none; }
+.schedule-day-empty {
+  font: 400 12px/1.4 var(--font-body);
+  color: var(--text-muted);
+  font-style: italic;
+}
+.schedule-actions { display: flex; gap: 6px; margin-top: 12px; }
+.stats-row { display: flex; gap: 8px; }
+.stat-box {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  text-align: center;
+}
+.stat-value { font: 700 20px/1.2 var(--font-display); color: var(--accent); }
+.stat-label { font: 400 11px/1 var(--font-body); color: var(--text-secondary); margin-top: 4px; }
+
 .folder-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -952,7 +1018,9 @@ textarea { resize: vertical; min-height: 60px; }
 
   <div class="tabs">
     <button class="tab active" onclick="switchTrainTab('workout',this)">Treino</button>
-    <button class="tab" onclick="switchTrainTab('exercises',this)">Exercicios</button>
+    <button class="tab" onclick="switchTrainTab('agenda',this)">Agenda</button>
+    <button class="tab" onclick="switchTrainTab('exercises',this)">Pastas</button>
+    <button class="tab" onclick="switchTrainTab('stats',this)">Graficos</button>
     <button class="tab" onclick="switchTrainTab('history',this)">Historico</button>
   </div>
 
@@ -1009,17 +1077,40 @@ textarea { resize: vertical; min-height: 60px; }
       </div>
       <button class="btn btn-danger w-full mt-8" onclick="finishWorkout()">Finalizar treino</button>
     </div>
+  </div>
 
-    <div class="chart-box mt-16">
-      <h3 class="mb-12">Frequencia semanal</h3>
-      <canvas id="chart-train-week"></canvas>
+  <!-- Agenda tab -->
+  <div id="train-agenda-tab" class="hidden">
+    <div class="flex-between mb-12">
+      <h3>Agenda semanal</h3>
+      <button class="btn btn-sm btn-primary" onclick="openModal('add-schedule')">+ Nova agenda</button>
     </div>
+    <div id="schedule-selector" class="mb-12"></div>
+    <div id="schedule-week-view"></div>
   </div>
 
   <!-- Exercises tab -->
   <div id="train-exercises-tab" class="hidden">
     <button class="btn btn-primary w-full mb-12" onclick="openModal('add-folder')">+ Nova pasta de treino</button>
     <div id="folders-list"></div>
+  </div>
+
+  <!-- Stats tab -->
+  <div id="train-stats-tab" class="hidden">
+    <div class="tabs" style="margin-bottom:12px">
+      <button class="tab active" onclick="switchTrainChartPeriod('week',this)">Semanal</button>
+      <button class="tab" onclick="switchTrainChartPeriod('month',this)">Mensal</button>
+      <button class="tab" onclick="switchTrainChartPeriod('year',this)">Anual</button>
+    </div>
+    <div class="chart-box">
+      <h3 class="mb-8" id="train-chart-title">Frequencia semanal</h3>
+      <canvas id="chart-train-period"></canvas>
+    </div>
+    <div class="stats-row mt-12">
+      <div class="stat-box"><div class="stat-value" id="train-stat-total">0</div><div class="stat-label">Treinos</div></div>
+      <div class="stat-box"><div class="stat-value" id="train-stat-time">0h</div><div class="stat-label">Tempo total</div></div>
+      <div class="stat-box"><div class="stat-value" id="train-stat-avg">0</div><div class="stat-label">Media/sem</div></div>
+    </div>
   </div>
 
   <!-- Training history -->
@@ -1251,7 +1342,7 @@ function save(key, val) {
   try { localStorage.setItem('lt_' + key, JSON.stringify(val)); } catch {}
 }
 
-const STATE_KEYS = ['profile','subjects','studySessions','fasts','currentFast','fastGoal','eatWindow','workouts','modalities','trainingFolders','chessGames','chessProgress','piggyBank','habits','streakDays'];
+const STATE_KEYS = ['profile','subjects','studySessions','fasts','currentFast','fastGoal','eatWindow','workouts','modalities','trainingFolders','trainSchedules','chessGames','chessProgress','piggyBank','habits','streakDays'];
 const DEFAULT_STATE = {
   profile: { name: '', studyGoal: 4, trainGoal: 5 },
   subjects: [],
@@ -1263,6 +1354,7 @@ const DEFAULT_STATE = {
   workouts: [],
   modalities: ['Musculacao', 'Cardio', 'Funcional'],
   trainingFolders: [],
+  trainSchedules: [],
   chessGames: [],
   chessProgress: {},
   piggyBank: { balance: 0, cdiRate: 13.65, lastUpdate: null, transactions: [] },
@@ -1630,7 +1722,8 @@ function toggleHabit(id) {
 }
 
 // ── Charts ──
-let chartWeekly, chartStudyWeek, chartFastWeek, chartTrainWeek, chartMonthly;
+let chartWeekly, chartStudyWeek, chartFastWeek, chartTrainWeek, chartTrainPeriod, chartMonthly;
+let trainChartPeriod = 'week';
 const chartColors = { study: '#60a5fa', fast: '#fb923c', train: '#a3e635' };
 
 function getWeekLabels() {
@@ -1952,13 +2045,16 @@ let restInterval = null;
 let restSeconds = 90;
 
 function switchTrainTab(tab, btn) {
-  document.querySelectorAll('#page-treino .tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('#page-treino > .tabs:first-of-type .tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('train-workout-tab').classList.toggle('hidden', tab !== 'workout');
-  document.getElementById('train-exercises-tab').classList.toggle('hidden', tab !== 'exercises');
-  document.getElementById('train-history-tab').classList.toggle('hidden', tab !== 'history');
+  ['workout','agenda','exercises','stats','history'].forEach(t => {
+    const el = document.getElementById('train-' + t + '-tab');
+    if (el) el.classList.toggle('hidden', tab !== t);
+  });
   if (tab === 'exercises') renderFolders();
   if (tab === 'history') renderTrainHistory();
+  if (tab === 'agenda') renderScheduleView();
+  if (tab === 'stats') renderTrainPeriodChart();
 }
 
 function refreshTrain() {
@@ -2066,6 +2162,173 @@ function renderTrainWeekChart() {
     data: { labels: getWeekLabels(), datasets: [{ data, backgroundColor: chartColors.train + '99', borderRadius: 4 }] },
     options: { ...chartDefaults(), scales: { ...chartDefaults().scales, y: { ...chartDefaults().scales.y, title: { display: true, text: 'min', color: '#666', font: { size: 10 } } } } }
   });
+}
+
+// ── Schedule / Agenda ──
+const dayNamesShort = ['Seg','Ter','Qua','Qui','Sex'];
+const dayNamesFull = ['Segunda-feira','Terca-feira','Quarta-feira','Quinta-feira','Sexta-feira'];
+
+function renderScheduleView() {
+  const selector = document.getElementById('schedule-selector');
+  const view = document.getElementById('schedule-week-view');
+  if (!state.trainSchedules.length) {
+    selector.innerHTML = '';
+    view.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma agenda criada</p><p class="text-secondary text-xs mt-8">Crie uma agenda para organizar seus treinos da semana</p></div>';
+    return;
+  }
+  const activeIdx = state.trainSchedules.findIndex(s => s.active);
+  const idx = activeIdx >= 0 ? activeIdx : 0;
+  selector.innerHTML = '<div class="schedule-selector">' + state.trainSchedules.map((s, i) => `
+    <button class="schedule-chip ${i === idx ? 'active' : ''}" onclick="selectSchedule(${i})">${s.name}</button>
+  `).join('') + '</div>';
+  renderScheduleDays(idx);
+}
+
+function selectSchedule(idx) {
+  state.trainSchedules.forEach((s, i) => s.active = (i === idx));
+  persist();
+  renderScheduleView();
+}
+
+function renderScheduleDays(idx) {
+  const schedule = state.trainSchedules[idx];
+  const view = document.getElementById('schedule-week-view');
+  view.innerHTML = '<div class="schedule-week-grid">' + dayNamesShort.map((day, di) => {
+    const folder = schedule.days[di];
+    const folderObj = folder ? state.trainingFolders.find(f => f.name === folder) : null;
+    return `
+      <div class="schedule-day-card">
+        <div class="schedule-day-header">
+          <h4>${dayNamesFull[di]}</h4>
+          ${folder ? `<span class="schedule-day-label">${folder}</span>` : ''}
+        </div>
+        <div class="schedule-day-exercises">
+          ${folderObj && folderObj.exercises && folderObj.exercises.length
+            ? folderObj.exercises.map(ex => `<div class="schedule-day-ex">${ex.name} · ${ex.sets}x${ex.reps} ${ex.weight ? '· ' + ex.weight + 'kg' : ''}</div>`).join('')
+            : `<div class="schedule-day-empty">${folder ? 'Pasta sem exercicios' : 'Descanso'}</div>`
+          }
+        </div>
+      </div>`;
+  }).join('') + '</div>' +
+  `<div class="schedule-actions">
+    <button class="btn btn-sm btn-secondary" onclick="editSchedule(${idx})">Editar</button>
+    <button class="btn btn-sm btn-danger" onclick="deleteSchedule(${idx})">Excluir</button>
+  </div>`;
+}
+
+function deleteSchedule(idx) {
+  if (!confirm('Excluir agenda "' + state.trainSchedules[idx].name + '"?')) return;
+  state.trainSchedules.splice(idx, 1);
+  persist();
+  renderScheduleView();
+}
+
+function editSchedule(idx) {
+  const schedule = state.trainSchedules[idx];
+  openScheduleModal(schedule, idx);
+}
+
+function openScheduleModal(existing, editIdx) {
+  const body = document.getElementById('modal-body');
+  const name = existing ? existing.name : '';
+  const days = existing ? existing.days : [null, null, null, null, null];
+  const folderOptions = state.trainingFolders.map(f => `<option value="${f.name}">${f.name}</option>`).join('');
+  body.innerHTML = `
+    <h2 class="mb-16">${existing ? 'Editar agenda' : 'Nova agenda'}</h2>
+    <div class="input-group"><label>Nome da agenda</label><input type="text" id="sched-name" value="${name}" placeholder="Ex: Semana de forca"></div>
+    ${dayNamesShort.map((d, i) => `
+      <div class="input-group">
+        <label>${dayNamesFull[i]}</label>
+        <select id="sched-day-${i}">
+          <option value="">Descanso</option>
+          ${folderOptions}
+        </select>
+      </div>
+    `).join('')}
+    <button class="btn btn-primary w-full" onclick="saveSchedule(${editIdx !== undefined ? editIdx : -1})">Salvar agenda</button>
+  `;
+  days.forEach((d, i) => {
+    if (d) document.getElementById('sched-day-' + i).value = d;
+  });
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function saveSchedule(editIdx) {
+  const name = document.getElementById('sched-name').value.trim();
+  if (!name) return;
+  const days = dayNamesShort.map((_, i) => document.getElementById('sched-day-' + i).value || null);
+  if (editIdx >= 0) {
+    state.trainSchedules[editIdx].name = name;
+    state.trainSchedules[editIdx].days = days;
+  } else {
+    state.trainSchedules.push({ name, days, active: state.trainSchedules.length === 0 });
+  }
+  persist();
+  closeModal();
+  renderScheduleView();
+}
+
+// ── Training charts (weekly/monthly/annual) ──
+function switchTrainChartPeriod(period, btn) {
+  trainChartPeriod = period;
+  document.querySelectorAll('#train-stats-tab .tabs .tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderTrainPeriodChart();
+}
+
+function renderTrainPeriodChart() {
+  const titles = { week: 'Frequencia semanal', month: 'Frequencia mensal', year: 'Frequencia anual' };
+  document.getElementById('train-chart-title').textContent = titles[trainChartPeriod] || '';
+  const ctx = document.getElementById('chart-train-period');
+  if (chartTrainPeriod) chartTrainPeriod.destroy();
+
+  let labels, data;
+  if (trainChartPeriod === 'week') {
+    labels = getWeekLabels();
+    const dates = getWeekDates();
+    data = dates.map(d => state.workouts.filter(w => w.date === d).reduce((a, w) => a + Math.round(w.duration / 60), 0));
+  } else if (trainChartPeriod === 'month') {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    labels = [];
+    data = [];
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      labels.push(d);
+      data.push(state.workouts.filter(w => w.date === dateStr).reduce((a, w) => a + Math.round(w.duration / 60), 0));
+    }
+  } else {
+    const now = new Date();
+    const year = now.getFullYear();
+    const monthNames = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    labels = monthNames;
+    data = monthNames.map((_, m) => {
+      const prefix = `${year}-${String(m + 1).padStart(2, '0')}`;
+      return state.workouts.filter(w => w.date && w.date.startsWith(prefix)).reduce((a, w) => a + Math.round(w.duration / 60), 0);
+    });
+  }
+
+  chartTrainPeriod = new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets: [{ data, backgroundColor: chartColors.train + '99', borderRadius: 4 }] },
+    options: { ...chartDefaults(), scales: { ...chartDefaults().scales, y: { ...chartDefaults().scales.y, title: { display: true, text: 'min', color: '#666', font: { size: 10 } } } } }
+  });
+
+  updateTrainStats();
+}
+
+function updateTrainStats() {
+  const total = state.workouts.length;
+  const totalMin = state.workouts.reduce((a, w) => a + Math.round((w.duration || 0) / 60), 0);
+  const hours = Math.floor(totalMin / 60);
+  const mins = totalMin % 60;
+  const weeks = total > 0 ? Math.max(1, Math.ceil((Date.now() - new Date(state.workouts[state.workouts.length - 1].date).getTime()) / (7 * 86400000))) : 1;
+  const avg = (total / weeks).toFixed(1);
+  document.getElementById('train-stat-total').textContent = total;
+  document.getElementById('train-stat-time').textContent = hours > 0 ? hours + 'h' + (mins > 0 ? mins + 'm' : '') : mins + 'm';
+  document.getElementById('train-stat-avg').textContent = avg;
 }
 
 function renderFolders() {
@@ -2483,6 +2746,9 @@ function openModal(type) {
       <div class="input-group"><label>Observacoes</label><textarea id="cg-notes" placeholder="Como foi a partida?"></textarea></div>
       <button class="btn btn-primary w-full" onclick="addChessGame()">Registrar</button>
     `;
+  } else if (type === 'add-schedule') {
+    openScheduleModal(null);
+    return;
   } else if (type === 'piggy-deposit') {
     body.innerHTML = `
       <h2 class="mb-16">Depositar no cofrinho</h2>
