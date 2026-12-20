@@ -133,6 +133,8 @@ h3 { font: 600 15px/1.3 var(--font-body); }
 }
 .btn-primary { background: var(--accent); color: #0a0a0a; }
 .btn-primary:hover { background: #bef264; }
+.btn-primary:active { transform: scale(0.96); }
+.btn:active { transform: scale(0.96); }
 .btn-secondary { background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border); }
 .btn-secondary:hover { border-color: var(--text-muted); }
 .btn-danger { background: rgba(239,68,68,0.15); color: var(--danger); }
@@ -277,10 +279,15 @@ textarea { resize: vertical; min-height: 60px; }
   border-radius: var(--radius-sm);
   padding: 3px;
   margin-bottom: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.tabs::-webkit-scrollbar { display: none; }
 .tab {
   flex: 1;
-  padding: 8px;
+  min-width: max-content;
+  padding: 8px 10px;
   border: none;
   border-radius: 6px;
   background: none;
@@ -288,6 +295,7 @@ textarea { resize: vertical; min-height: 60px; }
   font: 500 12px/1 var(--font-body);
   cursor: pointer;
   transition: all 0.2s;
+  white-space: nowrap;
 }
 .tab.active { background: var(--accent); color: #0a0a0a; }
 
@@ -536,17 +544,6 @@ textarea { resize: vertical; min-height: 60px; }
   font-style: italic;
 }
 .schedule-actions { display: flex; gap: 6px; margin-top: 12px; }
-.stats-row { display: flex; gap: 8px; }
-.stat-box {
-  flex: 1;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px;
-  text-align: center;
-}
-.stat-value { font: 700 20px/1.2 var(--font-display); color: var(--accent); }
-.stat-label { font: 400 11px/1 var(--font-body); color: var(--text-secondary); margin-top: 4px; }
 
 .folder-card {
   background: var(--bg-card);
@@ -663,12 +660,6 @@ textarea { resize: vertical; min-height: 60px; }
 .ex-lib-search {
   margin-bottom: 12px;
 }
-.ex-lib-muscle-tags {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
 .muscle-tag {
   padding: 4px 10px;
   border-radius: 12px;
@@ -680,6 +671,81 @@ textarea { resize: vertical; min-height: 60px; }
   transition: all 0.15s;
 }
 .muscle-tag.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+.muscle-tag:active { transform: scale(0.95); }
+
+/* ── Toast notifications ── */
+.toast-container {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  max-width: 460px;
+  width: calc(100% - 32px);
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font: 500 13px/1.3 var(--font-body);
+  color: var(--text-primary);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  animation: toastIn 0.3s ease-out;
+  pointer-events: auto;
+}
+.toast.success { border-color: rgba(34,197,94,0.4); }
+.toast.success .toast-icon { color: var(--success); }
+.toast.warning { border-color: rgba(245,158,11,0.4); }
+.toast.warning .toast-icon { color: var(--warning); }
+.toast.error { border-color: rgba(239,68,68,0.4); }
+.toast.error .toast-icon { color: var(--danger); }
+.toast.removing { animation: toastOut 0.25s ease-in forwards; }
+.toast-icon { flex-shrink: 0; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-12px); } }
+
+/* ── Page transitions ── */
+.page.active {
+  display: block;
+  animation: pageIn 0.2s ease-out;
+}
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Delete button in history ── */
+.delete-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(239,68,68,0.3);
+  background: transparent;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.delete-btn:hover { background: rgba(239,68,68,0.1); }
+
+/* ── Improved muscle tags scroll ── */
+.ex-lib-muscle-tags {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-bottom: 12px;
+  padding-bottom: 4px;
+}
+.ex-lib-muscle-tags::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -847,6 +913,8 @@ textarea { resize: vertical; min-height: 60px; }
   </div>
 </div>
 
+<div class="toast-container" id="toast-container"></div>
+<input type="file" id="import-file-input" accept=".json" style="display:none" onchange="importDataFromFile(event)">
 <div id="app" style="display:none">
 
 <!-- ═══════════ PAGE: HOME ═══════════ -->
@@ -941,6 +1009,15 @@ textarea { resize: vertical; min-height: 60px; }
     <div class="module-progress">
       <div class="module-progress-fill" id="home-train-bar" style="width:0%;background:var(--accent)"></div>
     </div>
+  </div>
+
+  <!-- Today's training schedule -->
+  <div class="card" id="home-today-schedule" style="display:none">
+    <div class="flex-between mb-8">
+      <h3>Treino de hoje</h3>
+      <span class="schedule-day-label" id="home-schedule-day"></span>
+    </div>
+    <div id="home-schedule-exercises"></div>
   </div>
 
   <!-- Weekly chart -->
@@ -1375,6 +1452,7 @@ textarea { resize: vertical; min-height: 60px; }
   <div class="card">
     <h3 class="mb-12">Dados</h3>
     <button class="btn btn-secondary w-full mb-8" onclick="exportData()">Exportar dados (JSON)</button>
+    <button class="btn btn-secondary w-full mb-8" onclick="document.getElementById('import-file-input').click()">Importar dados (JSON)</button>
     <button class="btn btn-danger w-full" onclick="confirmClear()">Limpar todos os dados</button>
   </div>
 </div>
@@ -1536,14 +1614,24 @@ window.addEventListener('beforeunload', () => {
     clearTimeout(syncTimeout);
     const dataToSync = {};
     for (const k of STATE_KEYS) dataToSync[k] = state[k];
-    navigator.sendBeacon(
-      SUPABASE_URL + '/rest/v1/user_data?on_conflict=user_id',
-      new Blob([JSON.stringify({
-        user_id: currentUser.id,
-        data: dataToSync,
-        updated_at: new Date().toISOString()
-      })], { type: 'application/json' })
-    );
+    const body = JSON.stringify({
+      user_id: currentUser.id,
+      data: dataToSync,
+      updated_at: new Date().toISOString()
+    });
+    try {
+      fetch(SUPABASE_URL + '/rest/v1/user_data?on_conflict=user_id', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          'Prefer': 'resolution=merge-duplicates'
+        },
+        body,
+        keepalive: true
+      });
+    } catch {}
   }
 });
 
@@ -1755,11 +1843,37 @@ function refreshHome() {
   updateStreak();
   document.getElementById('streak-count').textContent = calculateStreak();
 
+  // Today's training schedule
+  renderHomeTodaySchedule();
+
   // Habits
   renderHabits();
 
   // Weekly chart
   renderWeeklyChart();
+}
+
+function renderHomeTodaySchedule() {
+  const card = document.getElementById('home-today-schedule');
+  const dayIdx = new Date().getDay();
+  const dayMap = [6, 0, 1, 2, 3, 4, 5];
+  const schedIdx = dayMap[dayIdx];
+  const dayNames = ['Segunda', 'Terca', 'Quarta', 'Quinta', 'Sexta', 'Sabado', 'Domingo'];
+  const active = state.trainSchedules.find(s => s.active);
+  if (!active || !active.days[schedIdx]) {
+    card.style.display = 'none';
+    return;
+  }
+  card.style.display = 'block';
+  document.getElementById('home-schedule-day').textContent = dayNames[schedIdx];
+  const folder = state.trainingFolders.find(f => f.name === active.days[schedIdx]);
+  if (folder && folder.exercises && folder.exercises.length) {
+    document.getElementById('home-schedule-exercises').innerHTML = folder.exercises.map(ex =>
+      `<p class="text-secondary text-xs" style="padding:3px 0;border-bottom:1px solid var(--border)">${ex.name} — ${ex.sets}x${ex.reps}${ex.weight ? ' · ' + ex.weight + 'kg' : ''}</p>`
+    ).join('');
+  } else {
+    document.getElementById('home-schedule-exercises').innerHTML = `<p class="text-secondary text-sm">${active.days[schedIdx]}</p>`;
+  }
 }
 
 function getWeekWorkouts() {
@@ -1934,6 +2048,8 @@ function toggleStudyTimer() {
           document.getElementById('study-start-btn').textContent = 'Iniciar';
           logStudySession();
           studySeconds = pomodoroMin * 60;
+          playRestDoneAlert();
+          showToast('Pomodoro concluido! Faca uma pausa.', 'success');
         }
       }
       updateStudyDisplay();
@@ -1957,6 +2073,7 @@ function logStudySession() {
   persist();
   studyStartTime = null;
   refreshStudy();
+  showToast(`${mins} min de ${subject} registrado!`, 'success');
 }
 
 function refreshStudy() {
@@ -2012,16 +2129,30 @@ function renderStudyHistory() {
     el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma sessao registrada</p></div>';
     return;
   }
-  el.innerHTML = sessions.map(s => `
+  el.innerHTML = sessions.map((s, i) => {
+    const realIdx = state.studySessions.length - 1 - i;
+    return `
     <div class="list-item">
       <div class="dot" style="background:${chartColors.study}"></div>
       <div style="flex:1">
         <span class="fw-600">${s.subject || 'Geral'}</span>
         <p class="text-secondary text-xs">${s.date} as ${s.time}</p>
       </div>
-      <span class="fw-600 text-sm">${formatDuration(s.minutes)}</span>
-    </div>
-  `).join('');
+      <span class="fw-600 text-sm" style="margin-right:8px">${formatDuration(s.minutes)}</span>
+      <button class="delete-btn" onclick="deleteStudySession(${realIdx})" title="Excluir">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>`;
+  }).join('');
+}
+
+function deleteStudySession(idx) {
+  if (!confirm('Excluir esta sessao de estudo?')) return;
+  state.studySessions.splice(idx, 1);
+  persist();
+  renderStudyHistory();
+  refreshStudy();
+  showToast('Sessao excluida', 'warning');
 }
 
 // ══════════ FASTING MODULE ══════════
@@ -2058,14 +2189,17 @@ function updateFastDisplay() {
 function toggleFast() {
   if (state.currentFast) {
     const elapsed = (Date.now() - state.currentFast.start) / 3600000;
-    state.fasts.push({ date: today(), hours: +elapsed.toFixed(2), start: new Date(state.currentFast.start).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), end: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) });
+    const hours = +elapsed.toFixed(2);
+    state.fasts.push({ date: today(), hours, start: new Date(state.currentFast.start).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), end: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) });
     state.currentFast = null;
     clearInterval(fastInterval);
     persist();
+    showToast(`Jejum de ${hours}h concluido!`, 'success');
   } else {
     state.currentFast = { start: Date.now() };
     persist();
     startFastTimer();
+    showToast('Jejum iniciado. Boa sorte!', 'success');
   }
   updateFastDisplay();
   renderFastStats();
@@ -2088,6 +2222,7 @@ function setFastGoal(h) {
 function saveEatWindow() {
   state.eatWindow = { start: document.getElementById('eat-start').value, end: document.getElementById('eat-end').value };
   persist();
+  showToast('Janela alimentar salva', 'success', 2000);
 }
 
 function renderFastStats() {
@@ -2121,15 +2256,29 @@ function renderFastHistory() {
     el.innerHTML = '<p class="text-secondary text-sm text-center">Nenhum jejum registrado</p>';
     return;
   }
-  el.innerHTML = fasts.map(f => `
+  el.innerHTML = fasts.map((f, i) => {
+    const realIdx = state.fasts.length - 1 - i;
+    return `
     <div class="list-item">
       <div class="dot" style="background:#fb923c"></div>
       <div style="flex:1">
         <span class="fw-600">${f.hours}h</span>
         <p class="text-secondary text-xs">${f.date} · ${f.start} - ${f.end}</p>
       </div>
-    </div>
-  `).join('');
+      <button class="delete-btn" onclick="deleteFast(${realIdx})" title="Excluir">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>`;
+  }).join('');
+}
+
+function deleteFast(idx) {
+  if (!confirm('Excluir este jejum?')) return;
+  state.fasts.splice(idx, 1);
+  persist();
+  renderFastStats();
+  renderFastHistory();
+  showToast('Jejum excluido', 'warning');
 }
 
 // ══════════ TRAINING MODULE ══════════
@@ -2235,17 +2384,40 @@ function finishWorkout() {
   updateWorkoutDisplay();
   renderCurrentExercises();
   renderTrainWeekChart();
+  showToast('Treino finalizado! Bom trabalho!', 'success');
 }
 
 // Rest timer
 function setRest(s) { restSeconds = s; document.getElementById('rest-timer').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60); }
+function playRestDoneAlert() {
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch {}
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.2, 0.4].forEach(delay => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = 880;
+      gain.gain.value = 0.15;
+      osc.start(ctx.currentTime + delay);
+      osc.stop(ctx.currentTime + delay + 0.12);
+    });
+  } catch {}
+}
+
 function startRest() {
   clearInterval(restInterval);
   let s = restSeconds;
   restInterval = setInterval(() => {
     s--;
     document.getElementById('rest-timer').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
-    if (s <= 0) { clearInterval(restInterval); document.getElementById('rest-timer').textContent = 'Pronto!'; }
+    if (s <= 0) {
+      clearInterval(restInterval);
+      document.getElementById('rest-timer').textContent = 'Pronto!';
+      playRestDoneAlert();
+      showToast('Descanso finalizado!', 'success', 2000);
+    }
   }, 1000);
 }
 
@@ -2363,6 +2535,7 @@ function saveSchedule(editIdx) {
   persist();
   closeModal();
   renderScheduleView();
+  showToast(`Agenda "${name}" salva!`, 'success');
 }
 
 // ── Training charts (weekly/monthly/annual) ──
@@ -2494,21 +2667,36 @@ function loadFolderToWorkout(fi) {
 
 function renderTrainHistory() {
   const el = document.getElementById('train-history-list');
-  const workouts = [...state.workouts].reverse().slice(0, 20);
+  const workouts = [...state.workouts].reverse().slice(0, 30);
   if (!workouts.length) {
     el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhum treino registrado</p></div>';
     return;
   }
-  el.innerHTML = workouts.map(w => `
+  el.innerHTML = workouts.map((w, i) => {
+    const realIdx = state.workouts.length - 1 - i;
+    return `
     <div class="card" style="margin-bottom:8px">
       <div class="flex-between mb-8">
         <span class="fw-600">${w.date}</span>
-        <span class="text-accent text-sm">${formatDuration(Math.round(w.duration / 60))}</span>
+        <div class="flex gap-8" style="align-items:center">
+          <span class="text-accent text-sm">${formatDuration(Math.round(w.duration / 60))}</span>
+          <button class="delete-btn" onclick="deleteWorkout(${realIdx})" title="Excluir treino">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+          </button>
+        </div>
       </div>
       ${w.exercises.map(ex => `<p class="text-secondary text-xs">${ex.name} — ${ex.sets}x${ex.reps} ${ex.weight ? '· ' + ex.weight + 'kg' : ''}</p>`).join('')}
       ${w.notes ? `<p class="text-secondary text-xs mt-8" style="font-style:italic">${w.notes}</p>` : ''}
-    </div>
-  `).join('');
+    </div>`;
+  }).join('');
+}
+
+function deleteWorkout(idx) {
+  if (!confirm('Excluir este treino do historico?')) return;
+  state.workouts.splice(idx, 1);
+  persist();
+  renderTrainHistory();
+  showToast('Treino excluido', 'warning');
 }
 
 // ══════════ PROFILE ══════════
@@ -2527,21 +2715,39 @@ function saveProfile() {
   state.profile.studyGoal = +document.getElementById('profile-study-goal').value || 4;
   state.profile.trainGoal = +document.getElementById('profile-train-goal').value || 5;
   persist();
+  showToast('Perfil atualizado', 'success', 2000);
 }
 
 function renderAchievements() {
+  const totalStudyMin = state.studySessions.reduce((a, s) => a + s.minutes, 0);
+  const streak = calculateStreak();
+  const piggyBal = state.piggyBank.balance;
   const achievements = [
     { id: 'first-study', label: 'Primeira sessao', desc: 'Registre 1 sessao de estudo', earned: state.studySessions.length >= 1 },
-    { id: '10h-study', label: '10h de estudo', desc: 'Acumule 10h estudando', earned: state.studySessions.reduce((a, s) => a + s.minutes, 0) >= 600 },
+    { id: '10h-study', label: '10h de estudo', desc: 'Acumule 10h estudando', earned: totalStudyMin >= 600 },
+    { id: '50h-study', label: '50h de estudo', desc: 'Acumule 50h estudando', earned: totalStudyMin >= 3000 },
+    { id: '100h-study', label: 'Centuriao', desc: 'Acumule 100h estudando', earned: totalStudyMin >= 6000 },
     { id: 'first-fast', label: 'Primeiro jejum', desc: 'Complete 1 jejum', earned: state.fasts.length >= 1 },
+    { id: '10-fasts', label: '10 jejuns', desc: 'Complete 10 jejuns', earned: state.fasts.length >= 10 },
     { id: 'first-workout', label: 'Primeiro treino', desc: 'Registre 1 treino', earned: state.workouts.length >= 1 },
-    { id: 'streak-3', label: 'Foco de 3 dias', desc: '3 dias consecutivos', earned: calculateStreak() >= 3 },
-    { id: 'streak-7', label: 'Semana perfeita', desc: '7 dias consecutivos', earned: calculateStreak() >= 7 },
-    { id: 'streak-30', label: 'Consistencia', desc: '30 dias consecutivos', earned: calculateStreak() >= 30 },
     { id: '5-workouts', label: '5 treinos', desc: 'Complete 5 treinos', earned: state.workouts.length >= 5 },
+    { id: '25-workouts', label: '25 treinos', desc: 'Complete 25 treinos', earned: state.workouts.length >= 25 },
+    { id: '50-workouts', label: 'Maquina', desc: 'Complete 50 treinos', earned: state.workouts.length >= 50 },
+    { id: 'streak-3', label: 'Foco de 3 dias', desc: '3 dias consecutivos', earned: streak >= 3 },
+    { id: 'streak-7', label: 'Semana perfeita', desc: '7 dias consecutivos', earned: streak >= 7 },
+    { id: 'streak-14', label: 'Duas semanas', desc: '14 dias consecutivos', earned: streak >= 14 },
+    { id: 'streak-30', label: 'Consistencia', desc: '30 dias consecutivos', earned: streak >= 30 },
+    { id: 'streak-100', label: 'Lenda', desc: '100 dias consecutivos', earned: streak >= 100 },
+    { id: 'piggy-first', label: 'Investidor', desc: 'Faca seu primeiro deposito', earned: (state.piggyBank.transactions || []).some(t => t.type === 'deposit') },
+    { id: 'piggy-100', label: 'R$ 100 guardados', desc: 'Acumule R$ 100 no cofrinho', earned: piggyBal >= 100 },
+    { id: 'piggy-1000', label: 'Milhar', desc: 'Acumule R$ 1.000 no cofrinho', earned: piggyBal >= 1000 },
+    { id: '3-subjects', label: 'Polivalente', desc: 'Estude 3 materias diferentes', earned: state.subjects.length >= 3 },
+    { id: 'folder-creator', label: 'Organizador', desc: 'Crie 3 pastas de treino', earned: state.trainingFolders.length >= 3 },
   ];
   const el = document.getElementById('achievements-list');
-  el.innerHTML = achievements.map(a => `<span class="achievement ${a.earned ? 'earned' : ''}" title="${a.desc}">${a.earned ? '&#10003;' : '&#9711;'} ${a.label}</span>`).join('');
+  const earnedCount = achievements.filter(a => a.earned).length;
+  el.innerHTML = `<p class="text-secondary text-xs mb-8">${earnedCount} de ${achievements.length} desbloqueadas</p>` +
+    achievements.map(a => `<span class="achievement ${a.earned ? 'earned' : ''}" title="${a.desc}">${a.earned ? '&#10003;' : '&#9711;'} ${a.label}</span>`).join('');
 }
 
 function renderWeeklyReport() {
@@ -2825,6 +3031,7 @@ function addLibExToWorkout(name, sets, reps) {
   if (workoutRunning) {
     currentExercises.push({ name, sets, reps, weight: 0 });
     renderCurrentExercises();
+    showToast(`${name} adicionado ao treino`, 'success', 2000);
     return;
   }
   const folderIdx = prompt('Adicionar a qual pasta? (numero)\n' + state.trainingFolders.map((f, i) => (i + 1) + '. ' + f.name).join('\n') + '\n\nOu deixe vazio para adicionar ao treino atual');
@@ -2834,11 +3041,11 @@ function addLibExToWorkout(name, sets, reps) {
     if (!state.trainingFolders[idx].exercises) state.trainingFolders[idx].exercises = [];
     state.trainingFolders[idx].exercises.push({ name, sets, reps, weight: 0, notes: '' });
     persist();
-    alert('Adicionado a pasta "' + state.trainingFolders[idx].name + '"');
+    showToast(`${name} adicionado a "${state.trainingFolders[idx].name}"`, 'success');
   } else {
     currentExercises.push({ name, sets, reps, weight: 0 });
     renderCurrentExercises();
-    if (!workoutRunning) alert('Exercicio adicionado. Inicie o treino na aba Treino.');
+    if (!workoutRunning) showToast('Exercicio adicionado. Inicie o treino na aba Treino.', 'success');
   }
 }
 
@@ -2880,12 +3087,13 @@ function refreshPiggyBank() {
 
 function updateCdiRate() {
   const rate = +document.getElementById('piggy-cdi-input').value;
-  if (isNaN(rate) || rate < 0 || rate > 100) return;
+  if (isNaN(rate) || rate < 0 || rate > 100) { showToast('Taxa invalida (0-100%)', 'error'); return; }
   updatePiggyInterest();
   state.piggyBank.cdiRate = rate;
   state.piggyBank.lastUpdate = Date.now();
   persist();
   refreshPiggyBank();
+  showToast(`CDI atualizado para ${rate}%`, 'success');
 }
 
 function renderPiggyProjections() {
@@ -2917,11 +3125,12 @@ function piggyDeposit() {
   persist();
   closeModal({ target: document.getElementById('modal-overlay') });
   refreshPiggyBank();
+  showToast(`R$ ${amount.toFixed(2).replace('.', ',')} depositado!`, 'success');
 }
 
 function piggyWithdraw() {
   const amount = +document.getElementById('piggy-amount').value;
-  if (!amount || amount <= 0 || amount > state.piggyBank.balance) { alert('Valor invalido ou maior que o saldo.'); return; }
+  if (!amount || amount <= 0 || amount > state.piggyBank.balance) { showToast('Valor invalido ou maior que o saldo.', 'error'); return; }
   updatePiggyInterest();
   state.piggyBank.balance = +(state.piggyBank.balance - amount).toFixed(2);
   state.piggyBank.transactions.push({ date: today(), type: 'withdraw', amount });
@@ -2929,6 +3138,7 @@ function piggyWithdraw() {
   persist();
   closeModal({ target: document.getElementById('modal-overlay') });
   refreshPiggyBank();
+  showToast(`R$ ${amount.toFixed(2).replace('.', ',')} retirado`, 'warning');
 }
 
 // ══════════ CDI AUTO-UPDATE ══════════
@@ -3037,6 +3247,7 @@ function addSubject() {
   closeModal({ target: document.getElementById('modal-overlay') });
   renderSubjects();
   refreshStudy();
+  showToast(`Materia "${name}" adicionada`, 'success');
 }
 
 function addFolder() {
@@ -3046,6 +3257,7 @@ function addFolder() {
   persist();
   closeModal({ target: document.getElementById('modal-overlay') });
   renderFolders();
+  showToast(`Pasta "${name}" criada`, 'success');
 }
 
 function addFolderExercise(fi) {
@@ -3072,6 +3284,7 @@ function exportData() {
   a.href = url; a.download = 'life-tracker-backup.json';
   a.click();
   URL.revokeObjectURL(url);
+  showToast('Backup exportado!', 'success');
 }
 
 async function confirmClear() {
@@ -3084,6 +3297,51 @@ async function confirmClear() {
     }
     location.reload();
   }
+}
+
+// ══════════ TOAST NOTIFICATIONS ══════════
+function showToast(message, type = 'success', duration = 3000) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  const icons = {
+    success: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    warning: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    error: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+  };
+  toast.innerHTML = `<span class="toast-icon">${icons[type] || icons.success}</span><span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add('removing');
+    setTimeout(() => toast.remove(), 250);
+  }, duration);
+}
+
+// ══════════ IMPORT DATA ══════════
+function importDataFromFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (!imported || typeof imported !== 'object') throw new Error('invalid');
+      let count = 0;
+      for (const k of STATE_KEYS) {
+        if (imported[k] !== undefined) {
+          state[k] = imported[k];
+          count++;
+        }
+      }
+      persist();
+      showToast(`Dados importados com sucesso (${count} categorias)`, 'success');
+      setTimeout(() => location.reload(), 1000);
+    } catch (err) {
+      showToast('Arquivo invalido. Use um backup JSON do Life Tracker.', 'error');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
 }
 
 // ══════════ INIT ══════════
