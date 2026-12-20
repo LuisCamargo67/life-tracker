@@ -423,6 +423,124 @@ textarea { resize: vertical; min-height: 60px; }
 }
 .achievement.earned { border-color: rgba(163,230,53,0.3); background: var(--accent-dim); color: var(--accent); }
 
+/* ── Tips section ── */
+.tip-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.tip-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.tip-header:hover { background: var(--bg-elevated); }
+.tip-icon {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.tip-header h4 { font: 500 13px/1.3 var(--font-body); flex: 1; }
+.tip-chevron {
+  width: 16px; height: 16px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.tip-card.open .tip-chevron { transform: rotate(180deg); }
+.tip-body {
+  display: none;
+  padding: 0 12px 12px;
+  font: 400 12px/1.6 var(--font-body);
+  color: var(--text-secondary);
+}
+.tip-card.open .tip-body { display: block; }
+.tip-body strong { color: var(--text-primary); font-weight: 600; }
+.tip-body ul { padding-left: 16px; margin: 6px 0; }
+.tip-body li { margin-bottom: 4px; }
+.tip-source {
+  display: inline-block;
+  margin-top: 6px;
+  font: 500 10px/1 var(--font-body);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tips-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.tips-section-title svg { color: var(--accent); }
+
+/* ── Folder system ── */
+.folder-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.folder-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.folder-header:hover { background: var(--bg-elevated); }
+.folder-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: var(--accent-dim);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.folder-info { flex: 1; min-width: 0; }
+.folder-info h4 { font: 600 14px/1.2 var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.folder-info span { font: 400 11px/1 var(--font-body); color: var(--text-secondary); }
+.folder-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.folder-body {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 12px 14px;
+}
+.folder-card.open .folder-body { display: block; }
+.folder-card.open .folder-chevron { transform: rotate(180deg); }
+.folder-chevron { transition: transform 0.2s; }
+.folder-ex-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.folder-ex-item:last-child { border-bottom: none; }
+.folder-ex-info { flex: 1; min-width: 0; }
+.folder-ex-info .ex-name { font: 500 13px/1.2 var(--font-body); }
+.folder-ex-info .ex-detail { font: 400 11px/1 var(--font-body); color: var(--text-secondary); margin-top: 2px; }
+.folder-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Chess level buttons ── */
+.chess-level-btn { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 14px; font: 500 12px/1 var(--font-body); cursor: pointer; }
+.chess-level-btn.active { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
@@ -900,13 +1018,99 @@ textarea { resize: vertical; min-height: 60px; }
 
   <!-- Exercises tab -->
   <div id="train-exercises-tab" class="hidden">
-    <button class="btn btn-primary w-full mb-16" onclick="openModal('add-modality')">+ Nova modalidade</button>
-    <div id="modalities-list"></div>
+    <button class="btn btn-primary w-full mb-12" onclick="openModal('add-folder')">+ Nova pasta de treino</button>
+    <div id="folders-list"></div>
   </div>
 
   <!-- Training history -->
   <div id="train-history-tab" class="hidden">
     <div id="train-history-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: XADREZ ═══════════ -->
+<div class="page" id="page-xadrez">
+  <h1 class="mb-16">Xadrez</h1>
+  <div class="tabs">
+    <button class="tab active" onclick="switchChessTab('programa',this)">Programa</button>
+    <button class="tab" onclick="switchChessTab('diario',this)">Diario</button>
+    <button class="tab" onclick="switchChessTab('dicas',this)">Dicas</button>
+  </div>
+  <div id="chess-programa-tab">
+    <div class="flex gap-8 mb-16">
+      <button class="btn btn-sm chess-level-btn active" onclick="switchChessLevel('iniciante',this)">Iniciante</button>
+      <button class="btn btn-sm chess-level-btn" onclick="switchChessLevel('intermediario',this)">Intermediario</button>
+      <button class="btn btn-sm chess-level-btn" onclick="switchChessLevel('avancado',this)">Avancado</button>
+    </div>
+    <div class="card">
+      <div id="chess-topics-list"></div>
+      <div class="flex-between mt-12"><span class="text-secondary text-sm">Progresso</span><span class="fw-600 text-accent" id="chess-level-pct">0%</span></div>
+      <div class="module-progress mt-8"><div class="module-progress-fill" id="chess-level-bar" style="width:0%;background:var(--accent)"></div></div>
+    </div>
+  </div>
+  <div id="chess-diario-tab" class="hidden">
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-value" id="chess-wins">0</div><div class="stat-label">Vitorias</div></div>
+      <div class="stat-box"><div class="stat-value" id="chess-draws">0</div><div class="stat-label">Empates</div></div>
+      <div class="stat-box"><div class="stat-value" id="chess-losses">0</div><div class="stat-label">Derrotas</div></div>
+    </div>
+    <button class="btn btn-primary w-full mb-16" onclick="openModal('add-chess-game')">+ Registrar partida</button>
+    <div id="chess-games-list"></div>
+  </div>
+  <div id="chess-dicas-tab" class="hidden">
+    <div class="tips-section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Dicas para evoluir</h3></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">1</div><h4>Resolva taticas diariamente</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Puzzles taticos sao a forma mais rapida de melhorar</strong>. Dedique 15-30 minutos diarios.</p><ul><li>Use Chess.com ou Lichess para puzzles</li><li>Comece facil e aumente gradualmente</li><li>Calcule todas as variacoes antes de mover</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">2</div><h4>Estude finais de partida</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Finais sao a base do xadrez</strong>. Dominar finais basicos transforma empates em vitorias.</p><ul><li>Aprenda Rei+Dama vs Rei, Rei+Torre vs Rei</li><li>Estude oposicao e finais de peoes</li><li>Pratique posicoes de Lucena e Philidor</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">3</div><h4>Analise suas partidas</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Revisar partidas e essencial para corrigir erros</strong>. Use analise do computador depois de tentar sozinho.</p><ul><li>Anote o que pensou em cada lance critico</li><li>Identifique padroes de erros recorrentes</li><li>Foque em 1-2 aberturas e domine-as</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">4</div><h4>Jogue partidas lentas</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Partidas longas ensinam mais que blitz</strong>. Com mais tempo, voce pratica calculo profundo.</p><ul><li>Jogue pelo menos 15+10 ou 30 minutos</li><li>Pense antes de cada lance</li><li>Use o diario para registrar e revisar</li></ul></div></div>
+  </div>
+</div>
+
+<!-- ═══════════ PAGE: INVEST ═══════════ -->
+<div class="page" id="page-invest">
+  <h1 class="mb-16">Investimentos</h1>
+  <div class="safety-banner" style="border-color:rgba(96,165,250,0.3);color:#60a5fa;background:rgba(96,165,250,0.1)"><strong>Aviso:</strong> Conteudo educativo. Nao constitui recomendacao de investimento. Consulte um profissional certificado antes de investir.</div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchInvestTab('aprender',this)">Aprender</button>
+    <button class="tab" onclick="switchInvestTab('cofrinho',this)">Cofrinho</button>
+  </div>
+  <div id="invest-aprender-tab">
+    <div class="tips-section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Educacao financeira</h3></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(96,165,250,0.15);color:#60a5fa">1</div><h4>O que e renda fixa</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p>Na renda fixa voce <strong>empresta dinheiro para bancos ou governo e recebe juros</strong>. Mais segura que renda variavel.</p><ul><li><strong>CDB:</strong> Voce empresta ao banco e recebe % do CDI</li><li><strong>Tesouro Direto:</strong> Titulos do governo. Opcoes Selic, IPCA+ e prefixado</li><li><strong>LCI/LCA:</strong> Como CDB mas isentos de IR para pessoa fisica</li></ul><p>Exemplo: CDB 100% CDI rende aproximadamente a taxa Selic por ano.</p></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(96,165,250,0.15);color:#60a5fa">2</div><h4>O que e CDI e Selic</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>CDI</strong> e a taxa interbancaria que acompanha a <strong>Selic</strong> (taxa basica definida pelo Banco Central).</p><ul><li>Selic sobe → renda fixa rende mais</li><li>Selic cai → renda fixa rende menos, acoes tendem a subir</li><li>"100% do CDI" = voce recebe a taxa cheia</li></ul><p>O cofrinho deste app simula uma caixinha que rende a % do CDI.</p></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(96,165,250,0.15);color:#60a5fa">3</div><h4>Juros compostos: a magia do tempo</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Juros compostos fazem o dinheiro crescer exponencialmente</strong>. Os juros incidem sobre o valor acumulado.</p><ul><li>R$1.000 a 13% a.a.: 1 ano = R$1.130 / 5 anos = R$1.842 / 10 anos = R$3.395</li><li>Quanto mais cedo comecar, maior o efeito</li><li>Contribuicoes regulares potencializam o crescimento</li></ul><p>Use o cofrinho para simular o poder dos juros compostos.</p></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(96,165,250,0.15);color:#60a5fa">4</div><h4>Renda variavel: acoes e FIIs</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p>Na renda variavel o retorno <strong>nao e garantido</strong>.</p><ul><li><strong>Acoes:</strong> Pedacos de empresas. Lucra com valorizacao e dividendos</li><li><strong>FIIs:</strong> Fundos Imobiliarios. Recebe alugueis mensais</li><li><strong>ETFs:</strong> Fundos que replicam indices (ex: BOVA11)</li></ul><p><strong>Comece pela renda fixa</strong>. So invista em variavel com dinheiro que nao vai precisar no curto prazo.</p></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(34,197,94,0.15);color:var(--success)">$</div><h4>Dicas para comecar</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Reserva de emergencia primeiro:</strong> 3-6 meses de gastos em liquidez diaria</li><li><strong>Comece com pouco:</strong> Tesouro Direto aceita a partir de ~R$30</li><li><strong>Consistencia:</strong> Investir um pouco todo mes importa mais que o valor</li><li><strong>Diversifique:</strong> Nao coloque tudo em um so investimento</li><li><strong>Estude:</strong> Nunca invista no que nao entende</li></ul></div></div>
+  </div>
+  <div id="invest-cofrinho-tab" class="hidden">
+    <div class="card card-accent text-center" style="padding:24px">
+      <p class="label mb-8">Saldo do cofrinho</p>
+      <div style="font:700 42px/1 var(--font-display);color:var(--accent);font-variant-numeric:tabular-nums" id="piggy-balance">R$ 0,00</div>
+      <p class="text-secondary text-xs mt-8" id="piggy-interest-info">Rendendo a 13.65% a.a. (CDI)</p>
+    </div>
+    <div class="card">
+      <div class="flex-between mb-8"><span class="fw-600 text-sm">Taxa CDI anual</span><span class="text-accent fw-600" id="piggy-cdi-display">13.65%</span></div>
+      <div class="flex gap-8">
+        <input type="number" id="piggy-cdi-input" value="13.65" min="0" max="100" step="0.01" style="flex:1">
+        <button class="btn btn-sm btn-primary" onclick="updateCdiRate()">Atualizar</button>
+      </div>
+      <div class="flex gap-8 mt-8">
+        <button class="btn btn-sm btn-secondary" style="flex:1" onclick="fetchCdiRate()">Buscar CDI automatico</button>
+      </div>
+      <p class="text-secondary text-xs mt-8" id="cdi-last-update"></p>
+    </div>
+    <div class="flex gap-8 mb-12">
+      <button class="btn btn-primary" style="flex:1" onclick="openModal('piggy-deposit')">Depositar</button>
+      <button class="btn btn-secondary" style="flex:1" onclick="openModal('piggy-withdraw')">Retirar</button>
+    </div>
+    <div class="card">
+      <h3 class="mb-12">Projecao de crescimento</h3>
+      <div id="piggy-projections"></div>
+    </div>
+    <div class="card">
+      <h3 class="mb-12">Historico de transacoes</h3>
+      <div id="piggy-history"></div>
+    </div>
   </div>
 </div>
 
@@ -1008,6 +1212,14 @@ textarea { resize: vertical; min-height: 60px; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11M6.5 17.5h11M2 12h2M20 12h2M4 8v8M20 8v8M7 4v4M17 4v4M7 16v4M17 16v4"/></svg>
     <span>Treino</span>
   </button>
+  <button class="nav-item" onclick="navigate('xadrez')" data-page="xadrez">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2h6l-2 5h3l-4 6h2l-2 9-2-9h2L8 7h3z"/></svg>
+    <span>Xadrez</span>
+  </button>
+  <button class="nav-item" onclick="navigate('invest')" data-page="invest">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+    <span>Invest</span>
+  </button>
   <button class="nav-item" onclick="navigate('perfil')" data-page="perfil">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     <span>Perfil</span>
@@ -1039,7 +1251,7 @@ function save(key, val) {
   try { localStorage.setItem('lt_' + key, JSON.stringify(val)); } catch {}
 }
 
-const STATE_KEYS = ['profile','subjects','studySessions','fasts','currentFast','fastGoal','eatWindow','workouts','modalities','habits','streakDays'];
+const STATE_KEYS = ['profile','subjects','studySessions','fasts','currentFast','fastGoal','eatWindow','workouts','modalities','trainingFolders','chessGames','chessProgress','piggyBank','habits','streakDays'];
 const DEFAULT_STATE = {
   profile: { name: '', studyGoal: 4, trainGoal: 5 },
   subjects: [],
@@ -1050,6 +1262,10 @@ const DEFAULT_STATE = {
   eatWindow: { start: '12:00', end: '20:00' },
   workouts: [],
   modalities: ['Musculacao', 'Cardio', 'Funcional'],
+  trainingFolders: [],
+  chessGames: [],
+  chessProgress: {},
+  piggyBank: { balance: 0, cdiRate: 13.65, lastUpdate: null, transactions: [] },
   habits: [
     { id: 'h1', text: 'Estudar', done: false, date: '' },
     { id: 'h2', text: 'Treinar', done: false, date: '' },
@@ -1291,6 +1507,8 @@ function navigate(page) {
   if (page === 'estudos') refreshStudy();
   if (page === 'jejum') refreshFast();
   if (page === 'treino') refreshTrain();
+  if (page === 'xadrez') refreshChess();
+  if (page === 'invest') refreshInvest();
   if (page === 'perfil') refreshProfile();
 }
 
@@ -1739,7 +1957,7 @@ function switchTrainTab(tab, btn) {
   document.getElementById('train-workout-tab').classList.toggle('hidden', tab !== 'workout');
   document.getElementById('train-exercises-tab').classList.toggle('hidden', tab !== 'exercises');
   document.getElementById('train-history-tab').classList.toggle('hidden', tab !== 'history');
-  if (tab === 'exercises') renderModalities();
+  if (tab === 'exercises') renderFolders();
   if (tab === 'history') renderTrainHistory();
 }
 
@@ -1850,21 +2068,68 @@ function renderTrainWeekChart() {
   });
 }
 
-function renderModalities() {
-  const el = document.getElementById('modalities-list');
-  el.innerHTML = state.modalities.map(m => `
-    <div class="list-item">
-      <div class="dot" style="background:var(--accent)"></div>
-      <div style="flex:1"><span class="fw-600">${m}</span></div>
-      <button class="btn-icon" onclick="removeModality('${m}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-    </div>
-  `).join('');
+function renderFolders() {
+  const el = document.getElementById('folders-list');
+  if (!state.trainingFolders.length) {
+    el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma pasta criada</p><p class="text-secondary text-xs mt-8">Crie pastas para organizar seus treinos e exercicios</p></div>';
+    return;
+  }
+  el.innerHTML = state.trainingFolders.map((folder, fi) => {
+    const exCount = folder.exercises ? folder.exercises.length : 0;
+    return `
+    <div class="folder-card" id="folder-${fi}">
+      <div class="folder-header" onclick="document.getElementById('folder-${fi}').classList.toggle('open')">
+        <div class="folder-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="folder-info">
+          <h4>${folder.name}</h4>
+          <span>${exCount} exercicio${exCount !== 1 ? 's' : ''}</span>
+        </div>
+        <div class="folder-actions">
+          <button class="btn-icon" onclick="event.stopPropagation();removeFolder(${fi})" title="Excluir pasta"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          <svg class="folder-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="folder-body">
+        ${folder.exercises && folder.exercises.length ? folder.exercises.map((ex, ei) => `
+          <div class="folder-ex-item">
+            <div class="dot" style="background:var(--accent)"></div>
+            <div class="folder-ex-info">
+              <div class="ex-name">${ex.name}</div>
+              <div class="ex-detail">${ex.sets} series x ${ex.reps} reps${ex.weight ? ' · ' + ex.weight + 'kg' : ''}${ex.notes ? ' · ' + ex.notes : ''}</div>
+            </div>
+            <button class="btn-icon" style="width:28px;height:28px" onclick="removeFolderExercise(${fi},${ei})" title="Remover"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </div>
+        `).join('') : '<p class="text-secondary text-xs">Nenhum exercicio nesta pasta</p>'}
+        <div class="folder-footer">
+          <button class="btn btn-sm btn-secondary" style="flex:1" onclick="openModal('add-folder-exercise',${fi})">+ Exercicio</button>
+          <button class="btn btn-sm btn-primary" style="flex:1" onclick="loadFolderToWorkout(${fi})">Iniciar treino</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
-function removeModality(name) {
-  state.modalities = state.modalities.filter(m => m !== name);
+function removeFolder(fi) {
+  state.trainingFolders.splice(fi, 1);
   persist();
-  renderModalities();
+  renderFolders();
+}
+
+function removeFolderExercise(fi, ei) {
+  state.trainingFolders[fi].exercises.splice(ei, 1);
+  persist();
+  renderFolders();
+}
+
+function loadFolderToWorkout(fi) {
+  const folder = state.trainingFolders[fi];
+  if (!folder || !folder.exercises.length) return;
+  currentExercises = folder.exercises.map(ex => ({ ...ex }));
+  renderCurrentExercises();
+  switchTrainTab('workout', document.querySelector('#page-treino .tab'));
+  if (!workoutRunning) toggleWorkout();
 }
 
 function renderTrainHistory() {
@@ -1976,6 +2241,210 @@ function renderMonthlyChart() {
   });
 }
 
+// ══════════ CHESS MODULE ══════════
+const chessTopics = {
+  iniciante: ['Regras e movimentos das pecas','Xeque, xeque-mate e empate','Valor relativo das pecas','Principios basicos de abertura','Taticas: garfo e cravada','Finais basicos (Rei+Dama vs Rei)'],
+  intermediario: ['Aberturas classicas (Italiana, Siciliana)','Taticas: espeto, desvio, atracao','Estrutura de peoes','Jogo posicional e controle do centro','Finais de peoes','Ataque ao rei e seguranca'],
+  avancado: ['Repertorio de aberturas aprofundado','Combinacoes taticas complexas','Planejamento estrategico','Finais avancados (torre, bispo)','Analise de partidas magistrais','Preparacao para competicoes']
+};
+let currentChessLevel = 'iniciante';
+
+function switchChessTab(tab, btn) {
+  document.querySelectorAll('#page-xadrez .tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('chess-programa-tab').classList.toggle('hidden', tab !== 'programa');
+  document.getElementById('chess-diario-tab').classList.toggle('hidden', tab !== 'diario');
+  document.getElementById('chess-dicas-tab').classList.toggle('hidden', tab !== 'dicas');
+  if (tab === 'diario') renderChessGames();
+}
+
+function switchChessLevel(level, btn) {
+  currentChessLevel = level;
+  document.querySelectorAll('.chess-level-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderChessTopics();
+}
+
+function renderChessTopics() {
+  const topics = chessTopics[currentChessLevel];
+  const el = document.getElementById('chess-topics-list');
+  el.innerHTML = topics.map((t, i) => {
+    const key = currentChessLevel[0] + '-' + i;
+    const done = state.chessProgress[key] || false;
+    return '<div class="check-item"><div class="check-box ' + (done ? 'checked' : '') + '" onclick="toggleChessTopic(\'' + key + '\')"></div><span class="check-text ' + (done ? 'done' : '') + '">' + t + '</span></div>';
+  }).join('');
+  const done = topics.filter((_, i) => state.chessProgress[currentChessLevel[0] + '-' + i]).length;
+  const pct = Math.round((done / topics.length) * 100);
+  document.getElementById('chess-level-pct').textContent = pct + '%';
+  document.getElementById('chess-level-bar').style.width = pct + '%';
+}
+
+function toggleChessTopic(key) {
+  state.chessProgress[key] = !state.chessProgress[key];
+  persist();
+  renderChessTopics();
+}
+
+function refreshChess() { renderChessTopics(); renderChessStats(); }
+
+function renderChessStats() {
+  document.getElementById('chess-wins').textContent = state.chessGames.filter(g => g.result === 'win').length;
+  document.getElementById('chess-draws').textContent = state.chessGames.filter(g => g.result === 'draw').length;
+  document.getElementById('chess-losses').textContent = state.chessGames.filter(g => g.result === 'loss').length;
+}
+
+function renderChessGames() {
+  renderChessStats();
+  const el = document.getElementById('chess-games-list');
+  const games = [...state.chessGames].reverse().slice(0, 20);
+  if (!games.length) { el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma partida registrada</p></div>'; return; }
+  const rl = { win: 'Vitoria', draw: 'Empate', loss: 'Derrota' };
+  const rc = { win: 'var(--success)', draw: 'var(--warning)', loss: 'var(--danger)' };
+  el.innerHTML = games.map(g => '<div class="list-item"><div class="dot" style="background:' + rc[g.result] + '"></div><div style="flex:1"><span class="fw-600">' + rl[g.result] + '</span><p class="text-secondary text-xs">' + g.date + (g.opening ? ' \u00b7 ' + g.opening : '') + (g.opponent ? ' vs ' + g.opponent : '') + '</p>' + (g.notes ? '<p class="text-secondary text-xs" style="font-style:italic">' + g.notes + '</p>' : '') + '</div></div>').join('');
+}
+
+function addChessGame() {
+  const result = document.getElementById('cg-result').value;
+  if (!result) return;
+  state.chessGames.push({ date: today(), result, opponent: document.getElementById('cg-opponent').value.trim(), opening: document.getElementById('cg-opening').value.trim(), notes: document.getElementById('cg-notes').value.trim() });
+  persist();
+  closeModal({ target: document.getElementById('modal-overlay') });
+  renderChessGames();
+}
+
+// ══════════ INVESTMENT MODULE ══════════
+function switchInvestTab(tab, btn) {
+  document.querySelectorAll('#page-invest .tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('invest-aprender-tab').classList.toggle('hidden', tab !== 'aprender');
+  document.getElementById('invest-cofrinho-tab').classList.toggle('hidden', tab !== 'cofrinho');
+  if (tab === 'cofrinho') refreshPiggyBank();
+}
+
+function refreshInvest() { refreshPiggyBank(); }
+
+function updatePiggyInterest() {
+  const pb = state.piggyBank;
+  if (!pb.lastUpdate || pb.balance <= 0) { pb.lastUpdate = Date.now(); persist(); return; }
+  const wholeDays = Math.floor((Date.now() - pb.lastUpdate) / 86400000);
+  if (wholeDays < 1) return;
+  const dailyRate = Math.pow(1 + pb.cdiRate / 100, 1 / 365) - 1;
+  const interest = pb.balance * (Math.pow(1 + dailyRate, wholeDays) - 1);
+  if (interest >= 0.01) {
+    pb.balance = +(pb.balance + interest).toFixed(2);
+    pb.lastUpdate = Date.now();
+    persist();
+  }
+}
+
+function refreshPiggyBank() {
+  updatePiggyInterest();
+  const pb = state.piggyBank;
+  document.getElementById('piggy-balance').textContent = 'R$ ' + pb.balance.toFixed(2).replace('.', ',');
+  document.getElementById('piggy-cdi-display').textContent = pb.cdiRate + '%';
+  document.getElementById('piggy-cdi-input').value = pb.cdiRate;
+  document.getElementById('piggy-interest-info').textContent = 'Rendendo a ' + pb.cdiRate + '% a.a. (CDI)';
+  renderPiggyProjections();
+  renderPiggyHistory();
+}
+
+function updateCdiRate() {
+  const rate = +document.getElementById('piggy-cdi-input').value;
+  if (isNaN(rate) || rate < 0 || rate > 100) return;
+  updatePiggyInterest();
+  state.piggyBank.cdiRate = rate;
+  state.piggyBank.lastUpdate = Date.now();
+  persist();
+  refreshPiggyBank();
+}
+
+function renderPiggyProjections() {
+  const pb = state.piggyBank;
+  const el = document.getElementById('piggy-projections');
+  if (pb.balance <= 0) { el.innerHTML = '<p class="text-secondary text-sm">Faca um deposito para ver projecoes</p>'; return; }
+  const dailyRate = Math.pow(1 + pb.cdiRate / 100, 1 / 365) - 1;
+  el.innerHTML = [{ l: '1 mes', d: 30 }, { l: '6 meses', d: 180 }, { l: '1 ano', d: 365 }, { l: '2 anos', d: 730 }].map(p => {
+    const f = +(pb.balance * Math.pow(1 + dailyRate, p.d)).toFixed(2);
+    const g = +(f - pb.balance).toFixed(2);
+    return '<div class="flex-between" style="padding:6px 0;border-bottom:1px solid var(--border)"><span class="text-secondary text-sm">' + p.l + '</span><div style="text-align:right"><span class="fw-600 text-sm">R$ ' + f.toFixed(2).replace('.', ',') + '</span><p class="text-xs" style="color:var(--success)">+R$ ' + g.toFixed(2).replace('.', ',') + '</p></div></div>';
+  }).join('');
+}
+
+function renderPiggyHistory() {
+  const el = document.getElementById('piggy-history');
+  const txs = [...(state.piggyBank.transactions || [])].reverse().slice(0, 20);
+  if (!txs.length) { el.innerHTML = '<p class="text-secondary text-sm text-center">Nenhuma transacao</p>'; return; }
+  el.innerHTML = txs.map(tx => '<div class="list-item"><div class="dot" style="background:' + (tx.type === 'deposit' ? 'var(--success)' : 'var(--danger)') + '"></div><div style="flex:1"><span class="fw-600">' + (tx.type === 'deposit' ? 'Deposito' : 'Retirada') + '</span><p class="text-secondary text-xs">' + tx.date + '</p></div><span class="fw-600 text-sm" style="color:' + (tx.type === 'deposit' ? 'var(--success)' : 'var(--danger)') + '">' + (tx.type === 'deposit' ? '+' : '-') + 'R$ ' + tx.amount.toFixed(2).replace('.', ',') + '</span></div>').join('');
+}
+
+function piggyDeposit() {
+  const amount = +document.getElementById('piggy-amount').value;
+  if (!amount || amount <= 0) return;
+  updatePiggyInterest();
+  state.piggyBank.balance = +(state.piggyBank.balance + amount).toFixed(2);
+  state.piggyBank.transactions.push({ date: today(), type: 'deposit', amount });
+  state.piggyBank.lastUpdate = Date.now();
+  persist();
+  closeModal({ target: document.getElementById('modal-overlay') });
+  refreshPiggyBank();
+}
+
+function piggyWithdraw() {
+  const amount = +document.getElementById('piggy-amount').value;
+  if (!amount || amount <= 0 || amount > state.piggyBank.balance) { alert('Valor invalido ou maior que o saldo.'); return; }
+  updatePiggyInterest();
+  state.piggyBank.balance = +(state.piggyBank.balance - amount).toFixed(2);
+  state.piggyBank.transactions.push({ date: today(), type: 'withdraw', amount });
+  state.piggyBank.lastUpdate = Date.now();
+  persist();
+  closeModal({ target: document.getElementById('modal-overlay') });
+  refreshPiggyBank();
+}
+
+// ══════════ CDI AUTO-UPDATE ══════════
+function showCdiLastUpdate() {
+  const el = document.getElementById('cdi-last-update');
+  if (!el) return;
+  if (state.piggyBank.lastUpdate) {
+    const d = new Date(state.piggyBank.lastUpdate);
+    el.textContent = 'Ultima atualizacao: ' + d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'});
+  }
+}
+
+function fetchCdiRate() {
+  const el = document.getElementById('cdi-last-update');
+  if (el) el.textContent = 'Buscando CDI...';
+
+  function applyRate(annual) {
+    if (isNaN(annual) || annual <= 0) return false;
+    updatePiggyInterest();
+    state.piggyBank.cdiRate = annual;
+    state.piggyBank.lastUpdate = Date.now();
+    persist();
+    if (document.getElementById('page-invest') && !document.getElementById('page-invest').classList.contains('hidden')) refreshPiggyBank();
+    showCdiLastUpdate();
+    if (el) el.textContent = 'CDI atualizado: ' + annual + '% a.a.';
+    return true;
+  }
+
+  const bcbUrl = 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json';
+
+  fetch('https://brasilapi.com.br/api/taxas/v1')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(arr => {
+      const cdi = arr.find(t => t.nome === 'CDI' || t.nome === 'cdi');
+      if (cdi && cdi.valor > 0) return applyRate(+(+cdi.valor).toFixed(2));
+      throw new Error('x');
+    })
+    .catch(() => fetch(bcbUrl).then(r => r.json()).then(data => {
+      if (data && data[0] && data[0].valor) {
+        const annual = +((Math.pow(1 + parseFloat(data[0].valor) / 100, 252) - 1) * 100).toFixed(2);
+        applyRate(annual);
+      }
+    }))
+    .catch(() => { if (el) el.textContent = 'Falha ao buscar CDI. Tente novamente.'; });
+}
+
 // ══════════ MODALS ══════════
 function openModal(type) {
   const body = document.getElementById('modal-body');
@@ -1985,11 +2454,47 @@ function openModal(type) {
       <div class="input-group"><label>Nome da materia</label><input type="text" id="new-subject-name" placeholder="Ex: Matematica"></div>
       <button class="btn btn-primary w-full" onclick="addSubject()">Adicionar</button>
     `;
-  } else if (type === 'add-modality') {
+  } else if (type === 'add-folder') {
     body.innerHTML = `
-      <h2 class="mb-16">Nova modalidade</h2>
-      <div class="input-group"><label>Nome da modalidade</label><input type="text" id="new-modality-name" placeholder="Ex: Natacao"></div>
-      <button class="btn btn-primary w-full" onclick="addModality()">Adicionar</button>
+      <h2 class="mb-16">Nova pasta de treino</h2>
+      <div class="input-group"><label>Nome da pasta</label><input type="text" id="new-folder-name" placeholder="Ex: Peito e Triceps"></div>
+      <button class="btn btn-primary w-full" onclick="addFolder()">Criar pasta</button>
+    `;
+  } else if (type === 'add-folder-exercise') {
+    const fi = arguments[1];
+    body.innerHTML = `
+      <h2 class="mb-16">Adicionar exercicio</h2>
+      <p class="text-secondary text-sm mb-12">Pasta: ${state.trainingFolders[fi].name}</p>
+      <div class="input-group"><label>Nome do exercicio</label><input type="text" id="fe-name" placeholder="Ex: Supino reto"></div>
+      <div class="flex gap-8">
+        <div class="input-group" style="flex:1"><label>Series</label><input type="number" id="fe-sets" value="3" min="1"></div>
+        <div class="input-group" style="flex:1"><label>Reps</label><input type="number" id="fe-reps" value="12" min="1"></div>
+        <div class="input-group" style="flex:1"><label>Carga (kg)</label><input type="number" id="fe-weight" value="0" min="0" step="0.5"></div>
+      </div>
+      <div class="input-group"><label>Observacao (opcional)</label><input type="text" id="fe-notes" placeholder="Ex: Pegar pegada aberta"></div>
+      <button class="btn btn-primary w-full" onclick="addFolderExercise(${fi})">Adicionar</button>
+    `;
+  } else if (type === 'add-chess-game') {
+    body.innerHTML = `
+      <h2 class="mb-16">Registrar partida</h2>
+      <div class="input-group"><label>Resultado</label><select id="cg-result"><option value="">Selecione...</option><option value="win">Vitoria</option><option value="draw">Empate</option><option value="loss">Derrota</option></select></div>
+      <div class="input-group"><label>Oponente (opcional)</label><input type="text" id="cg-opponent" placeholder="Nome ou usuario"></div>
+      <div class="input-group"><label>Abertura (opcional)</label><input type="text" id="cg-opening" placeholder="Ex: Defesa Siciliana"></div>
+      <div class="input-group"><label>Observacoes</label><textarea id="cg-notes" placeholder="Como foi a partida?"></textarea></div>
+      <button class="btn btn-primary w-full" onclick="addChessGame()">Registrar</button>
+    `;
+  } else if (type === 'piggy-deposit') {
+    body.innerHTML = `
+      <h2 class="mb-16">Depositar no cofrinho</h2>
+      <div class="input-group"><label>Valor (R$)</label><input type="number" id="piggy-amount" placeholder="0.00" min="0.01" step="0.01"></div>
+      <button class="btn btn-primary w-full" onclick="piggyDeposit()">Depositar</button>
+    `;
+  } else if (type === 'piggy-withdraw') {
+    body.innerHTML = `
+      <h2 class="mb-16">Retirar do cofrinho</h2>
+      <p class="text-secondary text-sm mb-12">Saldo: R$ ${state.piggyBank.balance.toFixed(2).replace('.', ',')}</p>
+      <div class="input-group"><label>Valor (R$)</label><input type="number" id="piggy-amount" placeholder="0.00" min="0.01" step="0.01"></div>
+      <button class="btn btn-danger w-full" onclick="piggyWithdraw()">Retirar</button>
     `;
   }
   document.getElementById('modal-overlay').classList.add('open');
@@ -2010,13 +2515,28 @@ function addSubject() {
   refreshStudy();
 }
 
-function addModality() {
-  const name = document.getElementById('new-modality-name').value.trim();
-  if (!name || state.modalities.includes(name)) return;
-  state.modalities.push(name);
+function addFolder() {
+  const name = document.getElementById('new-folder-name').value.trim();
+  if (!name) return;
+  state.trainingFolders.push({ name, exercises: [] });
   persist();
   closeModal({ target: document.getElementById('modal-overlay') });
-  renderModalities();
+  renderFolders();
+}
+
+function addFolderExercise(fi) {
+  const name = document.getElementById('fe-name').value.trim();
+  if (!name) return;
+  state.trainingFolders[fi].exercises.push({
+    name,
+    sets: +document.getElementById('fe-sets').value || 3,
+    reps: +document.getElementById('fe-reps').value || 12,
+    weight: +document.getElementById('fe-weight').value || 0,
+    notes: document.getElementById('fe-notes').value.trim()
+  });
+  persist();
+  closeModal({ target: document.getElementById('modal-overlay') });
+  renderFolders();
 }
 
 // ══════════ DATA EXPORT / CLEAR ══════════
@@ -2044,16 +2564,12 @@ async function confirmClear() {
 
 // ══════════ INIT ══════════
 function init() {
-  refreshProfile();
   refreshHome();
   if (state.currentFast) startFastTimer();
   updateStudyDisplay();
-}
-
-function refreshProfile() {
-  document.getElementById('profile-name').value = state.profile.name || '';
-  document.getElementById('profile-study-goal').value = state.profile.studyGoal || 4;
-  document.getElementById('profile-train-goal').value = state.profile.trainGoal || 5;
+  updatePiggyInterest();
+  fetchCdiRate();
+  showCdiLastUpdate();
 }
 
 // Chart.js defaults
