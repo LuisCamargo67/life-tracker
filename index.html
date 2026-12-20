@@ -1151,11 +1151,11 @@ textarea { resize: vertical; min-height: 60px; }
     <div class="flex-center gap-8 mt-16">
       <button class="btn btn-primary" id="fast-toggle-btn" onclick="toggleFast()" style="background:#fb923c">Iniciar jejum</button>
     </div>
-    <div class="flex-center gap-8 mt-12">
-      <button class="btn btn-sm btn-secondary" onclick="setFastGoal(12)">12h</button>
-      <button class="btn btn-sm btn-secondary" onclick="setFastGoal(16)">16h</button>
-      <button class="btn btn-sm btn-secondary" onclick="setFastGoal(18)">18h</button>
-      <button class="btn btn-sm btn-secondary" onclick="setFastGoal(20)">20h</button>
+    <div class="flex-center gap-8 mt-12" id="fast-goal-btns">
+      <button class="schedule-chip" onclick="setFastGoal(12)">12h</button>
+      <button class="schedule-chip" onclick="setFastGoal(16)">16h</button>
+      <button class="schedule-chip" onclick="setFastGoal(18)">18h</button>
+      <button class="schedule-chip" onclick="setFastGoal(20)">20h</button>
     </div>
   </div>
 
@@ -2162,6 +2162,7 @@ function refreshFast() {
   document.getElementById('eat-start').value = state.eatWindow.start;
   document.getElementById('eat-end').value = state.eatWindow.end;
   updateFastDisplay();
+  updateFastGoalBtns();
   renderFastStats();
   renderFastWeekChart();
   renderFastHistory();
@@ -2217,6 +2218,15 @@ function setFastGoal(h) {
   state.fastGoal = h;
   save('fastGoal', h);
   updateFastDisplay();
+  updateFastGoalBtns();
+}
+
+function updateFastGoalBtns() {
+  const btns = document.querySelectorAll('#fast-goal-btns .schedule-chip');
+  const goals = [12, 16, 18, 20];
+  btns.forEach((btn, i) => {
+    btn.classList.toggle('active', goals[i] === state.fastGoal);
+  });
 }
 
 function saveEatWindow() {
