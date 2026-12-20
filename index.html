@@ -1028,6 +1028,7 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let currentUser = null;
 let syncTimeout = null;
 let isOfflineMode = false;
+let sessionHandled = false;
 
 // ── Storage helpers ──
 function load(key, fallback) {
@@ -1069,6 +1070,7 @@ initState();
 
 function persist() {
   for (const k of STATE_KEYS) save(k, state[k]);
+  save('lastUpdate', Date.now());
   if (currentUser && !isOfflineMode) debouncedSync();
 }
 
@@ -1090,6 +1092,7 @@ async function syncToSupabase() {
       updated_at: new Date().toISOString()
     }, { onConflict: 'user_id' });
     if (error) throw error;
+    save('lastUpdate', Date.now());
     setSyncStatus('synced');
   } catch (err) {
     console.error('Sync error:', err);
@@ -1100,9 +1103,15 @@ async function syncToSupabase() {
 async function loadFromSupabase() {
   if (!currentUser) return false;
   try {
-    const { data, error } = await sb.from('user_data').select('data').eq('user_id', currentUser.id).single();
+    const { data, error } = await sb.from('user_data').select('data, updated_at').eq('user_id', currentUser.id).single();
     if (error && error.code !== 'PGRST116') throw error;
     if (data && data.data) {
+      const localUpdate = load('lastUpdate', 0);
+      const cloudUpdate = new Date(data.updated_at).getTime();
+      if (localUpdate > cloudUpdate) {
+        await syncToSupabase();
+        return true;
+      }
       for (const k of STATE_KEYS) {
         if (data.data[k] !== undefined) {
           state[k] = data.data[k];
@@ -1117,6 +1126,22 @@ async function loadFromSupabase() {
     return false;
   }
 }
+
+window.addEventListener('beforeunload', () => {
+  if (currentUser && !isOfflineMode && syncTimeout) {
+    clearTimeout(syncTimeout);
+    const dataToSync = {};
+    for (const k of STATE_KEYS) dataToSync[k] = state[k];
+    navigator.sendBeacon(
+      SUPABASE_URL + '/rest/v1/user_data?on_conflict=user_id',
+      new Blob([JSON.stringify({
+        user_id: currentUser.id,
+        data: dataToSync,
+        updated_at: new Date().toISOString()
+      })], { type: 'application/json' })
+    );
+  }
+});
 
 function setSyncStatus(status) {
   const dot = document.getElementById('sync-dot');
@@ -1210,11 +1235,12 @@ function showApp() {
 }
 
 async function handleSession(session) {
+  if (sessionHandled) return;
   if (session && session.user) {
+    sessionHandled = true;
     currentUser = session.user;
-    const hasLocalData = STATE_KEYS.some(k => localStorage.getItem('lt_' + k));
     const hadCloudData = await loadFromSupabase();
-    if (!hadCloudData && hasLocalData) {
+    if (!hadCloudData) {
       await syncToSupabase();
     }
     showApp();
@@ -1228,6 +1254,7 @@ sb.auth.onAuthStateChange((event, session) => {
   if (event === 'SIGNED_IN' && session) handleSession(session);
   if (event === 'SIGNED_OUT') {
     currentUser = null;
+    sessionHandled = false;
     document.getElementById('app').style.display = 'none';
     document.getElementById('auth-screen').style.display = '';
   }
