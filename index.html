@@ -187,17 +187,55 @@ textarea { resize: vertical; min-height: 60px; }
 .stat-box {
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 12px;
+  border-radius: var(--radius);
+  padding: 14px 12px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
 }
+.stat-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.stat-box.warn::before { background: #f59e0b; }
+.stat-box.danger::before { background: #ef4444; }
 .stat-value {
-  font: 700 22px/1 var(--font-display);
+  font: 700 24px/1 var(--font-display);
   color: var(--accent);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   font-variant-numeric: tabular-nums;
 }
-.stat-label { font: 500 10px/1 var(--font-body); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-box.warn .stat-value { color: #f59e0b; }
+.stat-box.danger .stat-value { color: #ef4444; }
+.stat-label { font: 600 10px/1.2 var(--font-body); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ── Eating window ── */
+.eat-window-card h3 { text-align: center; }
+.eat-time-box {
+  flex: 1;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  text-align: center;
+  transition: border-color 0.15s;
+}
+.eat-time-box:focus-within { border-color: var(--accent); }
+.eat-time-label { display: block; font: 500 11px/1 var(--font-body); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+.eat-time-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font: 600 20px/1.2 var(--font-display);
+  color: var(--text-primary);
+  text-align: center;
+  padding: 0;
+}
+.eat-time-input:focus { outline: none; }
 
 /* ── Timer display ── */
 .timer-display {
@@ -1164,26 +1202,26 @@ textarea { resize: vertical; min-height: 60px; }
       <div class="stat-value" id="fast-completed">0</div>
       <div class="stat-label">Concluidos</div>
     </div>
-    <div class="stat-box">
+    <div class="stat-box warn">
       <div class="stat-value" id="fast-avg">0h</div>
       <div class="stat-label">Media</div>
     </div>
-    <div class="stat-box">
+    <div class="stat-box danger">
       <div class="stat-value" id="fast-longest">0h</div>
       <div class="stat-label">Maior</div>
     </div>
   </div>
 
-  <div class="card">
-    <h3 class="mb-8">Janela de alimentacao</h3>
+  <div class="card eat-window-card">
+    <h3 class="mb-12">Janela de alimentacao</h3>
     <div class="flex gap-12">
-      <div class="input-group" style="flex:1">
-        <label>Inicio</label>
-        <input type="time" id="eat-start" value="12:00" onchange="saveEatWindow()">
+      <div class="eat-time-box">
+        <span class="eat-time-label">Inicio</span>
+        <input type="time" id="eat-start" value="12:00" class="eat-time-input" onchange="saveEatWindow()">
       </div>
-      <div class="input-group" style="flex:1">
-        <label>Fim</label>
-        <input type="time" id="eat-end" value="20:00" onchange="saveEatWindow()">
+      <div class="eat-time-box">
+        <span class="eat-time-label">Fim</span>
+        <input type="time" id="eat-end" value="20:00" class="eat-time-input" onchange="saveEatWindow()">
       </div>
     </div>
   </div>
