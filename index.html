@@ -3800,7 +3800,7 @@ async function createTeam() {
   const { data: team, error } = await sb.from('teams').insert({
     team_tag: genTag('EQ'), name, description: desc, owner_id: currentUser.id, max_members: maxM, is_public: isPublic
   }).select().single();
-  if (error) { alert('Erro ao criar equipe'); console.error(error); return; }
+  if (error) { alert('Erro: ' + (error.message || error.code || JSON.stringify(error))); return; }
   await sb.from('team_members').insert({ team_id: team.id, user_id: currentUser.id, role: 'owner' });
   closeModal({ target: document.getElementById('modal-overlay') });
   await loadMyTeams();
