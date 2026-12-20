@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/chess.js@0.13.4/chess.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <style>
 /* ── Design tokens ── */
 /* Dark-only app: disciplined dark interface with lime accent */
@@ -2956,6 +2956,17 @@ function botMove() {
 }
 
 function newChessGame() {
+  if (typeof Chess === 'undefined') {
+    document.getElementById('chess-game-status').textContent = 'Carregando motor de xadrez...';
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js';
+    s.onload = () => newChessGame();
+    s.onerror = () => {
+      document.getElementById('chess-game-status').textContent = 'Erro ao carregar. Recarregue a pagina.';
+    };
+    document.head.appendChild(s);
+    return;
+  }
   chessGame = new Chess();
   selectedSquare = null;
   playerColor = 'w';
