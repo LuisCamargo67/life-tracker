@@ -128,12 +128,13 @@ html, body {
   background: none;
   border: none;
   color: var(--text-muted);
-  font: 500 10px/1 var(--font-body);
+  font: 500 9px/1 var(--font-body);
   cursor: pointer;
   transition: color 0.2s;
+  min-width: 0;
 }
 .nav-item.active { color: var(--accent); }
-.nav-item svg { width: 22px; height: 22px; }
+.nav-item svg { width: 20px; height: 20px; }
 
 /* ── Typography ── */
 h1 { font: 700 26px/1.2 var(--font-display); letter-spacing: -0.02em; }
@@ -441,6 +442,26 @@ textarea { resize: vertical; min-height: 60px; }
 .fw-600 { font-weight: 600; }
 .w-full { width: 100%; }
 .hidden { display: none !important; }
+
+/* ── Social ── */
+.friend-card, .team-card, .challenge-card { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; }
+.friend-card .friend-avatar, .team-card .team-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-dim); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.friend-card .friend-info, .team-card .team-info { flex: 1; min-width: 0; }
+.friend-card .friend-name, .team-card .team-name { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+.friend-card .friend-tag, .team-card .team-tag { font-size: 11px; color: var(--text-secondary); }
+.friend-card .friend-actions, .team-card .team-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.btn-accept { background: #22c55e; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+.btn-reject { background: var(--bg-elevated); color: var(--text-secondary); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+.challenge-card { flex-direction: column; align-items: stretch; }
+.challenge-header { display: flex; justify-content: space-between; align-items: center; }
+.challenge-type { font-size: 11px; color: var(--accent); font-weight: 600; text-transform: uppercase; }
+.challenge-target { font-size: 11px; color: var(--text-secondary); }
+.challenge-bar { height: 6px; background: var(--bg-input); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.challenge-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.3s; }
+.challenge-label { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: var(--text-secondary); }
+.team-members-row { display: flex; gap: -4px; margin-top: 4px; }
+.team-members-row .mini-avatar { width: 20px; height: 20px; border-radius: 50%; background: var(--accent-dim); display: flex; align-items: center; justify-content: center; font-size: 10px; border: 2px solid var(--bg-card); margin-left: -4px; }
+.team-members-row .mini-avatar:first-child { margin-left: 0; }
 
 /* ── Theme toggle ── */
 .theme-toggle {
@@ -1575,6 +1596,74 @@ textarea { resize: vertical; min-height: 60px; }
   </div>
 </div>
 
+<!-- ═══════════ PAGE: SOCIAL ═══════════ -->
+<div class="page" id="page-social">
+  <h1 class="mb-16">Social</h1>
+
+  <!-- User tag card -->
+  <div class="card card-accent text-center" id="social-profile-card" style="display:none">
+    <p class="label mb-8">Seu ID</p>
+    <div style="font:700 28px/1 var(--font-display);color:var(--accent)" id="my-user-tag">---</div>
+    <p class="text-secondary text-xs mt-8">Compartilhe para receber amizades</p>
+  </div>
+
+  <div class="tabs" style="overflow-x:auto">
+    <button class="tab active" onclick="switchSocialTab('amigos',this)">Amigos</button>
+    <button class="tab" onclick="switchSocialTab('equipes',this)">Equipes</button>
+    <button class="tab" onclick="switchSocialTab('desafios',this)">Desafios</button>
+    <button class="tab" onclick="switchSocialTab('buscar',this)">Buscar</button>
+  </div>
+
+  <!-- Friends tab -->
+  <div id="social-amigos-tab">
+    <div class="card" id="friend-requests-card" style="display:none">
+      <h3 class="mb-8">Pedidos de amizade</h3>
+      <div id="friend-requests-list"></div>
+    </div>
+    <div id="friends-list">
+      <div class="empty-state"><p class="text-secondary">Nenhum amigo ainda</p><p class="text-secondary text-xs mt-8">Busque pelo ID para adicionar</p></div>
+    </div>
+  </div>
+
+  <!-- Teams tab -->
+  <div id="social-equipes-tab" class="hidden">
+    <button class="btn btn-primary w-full mb-12" onclick="openModal('create-team')">+ Nova equipe</button>
+    <div id="my-teams-list">
+      <div class="empty-state"><p class="text-secondary">Nenhuma equipe</p></div>
+    </div>
+  </div>
+
+  <!-- Challenges tab -->
+  <div id="social-desafios-tab" class="hidden">
+    <div id="active-challenges-list">
+      <div class="empty-state"><p class="text-secondary">Nenhum desafio ativo</p><p class="text-secondary text-xs mt-8">Crie desafios dentro de uma equipe</p></div>
+    </div>
+  </div>
+
+  <!-- Search tab -->
+  <div id="social-buscar-tab" class="hidden">
+    <div class="card">
+      <div class="input-group mb-8">
+        <label>Adicionar amigo por ID</label>
+        <div class="flex gap-8">
+          <input type="text" id="search-user-input" placeholder="Ex: LT-1234" style="flex:1">
+          <button class="btn btn-primary" onclick="sendFriendRequest()">Adicionar</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="input-group mb-8">
+        <label>Entrar em equipe por ID</label>
+        <div class="flex gap-8">
+          <input type="text" id="search-team-input" placeholder="Ex: EQ-5678" style="flex:1">
+          <button class="btn btn-primary" onclick="requestJoinTeam()">Entrar</button>
+        </div>
+      </div>
+    </div>
+    <div id="search-results"></div>
+  </div>
+</div>
+
 <!-- ═══════════ MODALS ═══════════ -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
   <div class="modal-content" onclick="event.stopPropagation()">
@@ -1604,6 +1693,10 @@ textarea { resize: vertical; min-height: 60px; }
   <button class="nav-item" onclick="navigate('invest')" data-page="invest">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
     <span>Invest</span>
+  </button>
+  <button class="nav-item" onclick="navigate('social')" data-page="social">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+    <span>Social</span>
   </button>
   <button class="nav-item" onclick="navigate('perfil')" data-page="perfil">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -1902,6 +1995,7 @@ function navigate(page) {
   if (page === 'jejum') refreshFast();
   if (page === 'treino') refreshTrain();
   if (page === 'invest') refreshInvest();
+  if (page === 'social') refreshSocial();
   if (page === 'perfil') refreshProfile();
 }
 
@@ -3370,6 +3464,42 @@ function openModal(type) {
       <div class="input-group"><label>Valor (R$)</label><input type="number" id="piggy-amount" placeholder="0.00" min="0.01" step="0.01"></div>
       <button class="btn btn-primary w-full" onclick="piggyDeposit()">Depositar</button>
     `;
+  } else if (type === 'create-team') {
+    body.innerHTML = `
+      <h2 class="mb-16">Nova equipe</h2>
+      <div class="input-group"><label>Nome da equipe</label><input type="text" id="new-team-name" placeholder="Ex: Grupo de estudos"></div>
+      <div class="input-group"><label>Descricao (opcional)</label><input type="text" id="new-team-desc" placeholder="Sobre a equipe"></div>
+      <div class="input-group"><label>Maximo de membros</label><input type="number" id="new-team-max" value="10" min="2" max="50"></div>
+      <label class="flex gap-8 items-center mb-12" style="font-size:13px;color:var(--text-secondary)"><input type="checkbox" id="new-team-public" checked> Equipe publica (qualquer pessoa pode pedir para entrar)</label>
+      <button class="btn btn-primary w-full" onclick="createTeam()">Criar equipe</button>
+    `;
+  } else if (type === 'create-challenge') {
+    const teamId = arguments[1];
+    body.innerHTML = `
+      <h2 class="mb-16">Novo desafio</h2>
+      <div class="input-group"><label>Nome</label><input type="text" id="chal-name" placeholder="Ex: 30h de estudo"></div>
+      <div class="input-group"><label>Tipo</label>
+        <select id="chal-type" class="eat-time-input" style="width:100%">
+          <option value="study_hours">Horas de estudo</option>
+          <option value="fasts">Jejuns completos</option>
+          <option value="workouts">Treinos</option>
+          <option value="streak">Dias seguidos</option>
+        </select>
+      </div>
+      <div class="input-group"><label>Meta</label><input type="number" id="chal-target" value="10" min="1"></div>
+      <div class="flex gap-8">
+        <div class="input-group" style="flex:1"><label>Inicio</label><input type="date" id="chal-start"></div>
+        <div class="input-group" style="flex:1"><label>Fim</label><input type="date" id="chal-end"></div>
+      </div>
+      <button class="btn btn-primary w-full" onclick="createChallenge('${teamId}')">Criar desafio</button>
+    `;
+    document.getElementById('chal-start').value = new Date().toISOString().slice(0, 10);
+    const end = new Date(); end.setDate(end.getDate() + 30);
+    document.getElementById('chal-end').value = end.toISOString().slice(0, 10);
+  } else if (type === 'team-detail') {
+    const teamId = arguments[1];
+    showTeamDetail(teamId);
+    return;
   } else if (type === 'piggy-withdraw') {
     body.innerHTML = `
       <h2 class="mb-16">Retirar do cofrinho</h2>
@@ -3523,6 +3653,322 @@ function refreshAllCharts() {
   if (typeof renderFastWeekChart === 'function') try { renderFastWeekChart(); } catch {}
   if (typeof renderTrainWeekChart === 'function') try { renderTrainWeekChart(); } catch {}
   if (typeof renderMonthlyChart === 'function') try { renderMonthlyChart(); } catch {}
+}
+
+// ── Social System ──
+function switchSocialTab(tab, btn) {
+  ['amigos','equipes','desafios','buscar'].forEach(t => {
+    const el = document.getElementById('social-' + t + '-tab');
+    if (el) el.classList.toggle('hidden', t !== tab);
+  });
+  if (btn) {
+    btn.closest('.tabs').querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+async function ensureUserProfile() {
+  if (!currentUser) return null;
+  const { data, error } = await sb.from('user_profiles').select('*').eq('id', currentUser.id).single();
+  if (data) return data;
+  const name = state.profile.name || currentUser.email.split('@')[0];
+  const avatars = ['🦁','🐺','🦊','🐸','🐙','🦅','🐬','🦎','🐝','🦋'];
+  const { data: newProfile, error: err2 } = await sb.from('user_profiles').insert({
+    id: currentUser.id,
+    display_name: name,
+    avatar_emoji: avatars[Math.floor(Math.random() * avatars.length)]
+  }).select().single();
+  if (err2) { console.error('Profile create error:', err2); return null; }
+  return newProfile;
+}
+
+async function refreshSocial() {
+  if (!currentUser) return;
+  const profile = await ensureUserProfile();
+  const card = document.getElementById('social-profile-card');
+  if (profile && card) {
+    card.style.display = '';
+    document.getElementById('my-user-tag').textContent = '#' + profile.user_tag;
+  }
+  await loadFriends();
+  await loadFriendRequests();
+  await loadMyTeams();
+  await loadActiveChallenges();
+}
+
+async function loadFriends() {
+  if (!currentUser) return;
+  const { data: sent } = await sb.from('friendships').select('receiver_id').eq('requester_id', currentUser.id).eq('status', 'accepted');
+  const { data: received } = await sb.from('friendships').select('requester_id').eq('receiver_id', currentUser.id).eq('status', 'accepted');
+  const friendIds = [...(sent||[]).map(f => f.receiver_id), ...(received||[]).map(f => f.requester_id)];
+  const list = document.getElementById('friends-list');
+  if (!friendIds.length) {
+    list.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhum amigo ainda</p><p class="text-secondary text-xs mt-8">Busque pelo ID para adicionar</p></div>';
+    return;
+  }
+  const { data: profiles } = await sb.from('user_profiles').select('*').in('id', friendIds);
+  list.innerHTML = (profiles || []).map(p => `
+    <div class="friend-card">
+      <div class="friend-avatar">${p.avatar_emoji || '👤'}</div>
+      <div class="friend-info">
+        <div class="friend-name">${esc(p.display_name)}</div>
+        <div class="friend-tag">#${p.user_tag}</div>
+      </div>
+      <div class="friend-actions">
+        <button class="btn-reject" onclick="removeFriend('${p.id}')">Remover</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function loadFriendRequests() {
+  if (!currentUser) return;
+  const { data } = await sb.from('friendships').select('id, requester_id').eq('receiver_id', currentUser.id).eq('status', 'pending');
+  const card = document.getElementById('friend-requests-card');
+  if (!data || !data.length) { card.style.display = 'none'; return; }
+  const reqIds = data.map(r => r.requester_id);
+  const { data: profiles } = await sb.from('user_profiles').select('*').in('id', reqIds);
+  const profileMap = {};
+  (profiles || []).forEach(p => profileMap[p.id] = p);
+  card.style.display = '';
+  document.getElementById('friend-requests-list').innerHTML = data.map(r => {
+    const p = profileMap[r.requester_id] || {};
+    return `
+      <div class="friend-card">
+        <div class="friend-avatar">${p.avatar_emoji || '👤'}</div>
+        <div class="friend-info">
+          <div class="friend-name">${esc(p.display_name || 'Usuario')}</div>
+          <div class="friend-tag">#${p.user_tag || '???'}</div>
+        </div>
+        <div class="friend-actions">
+          <button class="btn-accept" onclick="acceptFriendRequest('${r.id}')">Aceitar</button>
+          <button class="btn-reject" onclick="rejectFriendRequest('${r.id}')">Recusar</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function sendFriendRequest() {
+  if (!currentUser) { alert('Faca login primeiro'); return; }
+  const tag = document.getElementById('search-user-input').value.trim().toUpperCase().replace('#', '');
+  if (!tag) return;
+  const { data: target } = await sb.from('user_profiles').select('id, display_name, user_tag').eq('user_tag', tag).single();
+  if (!target) { alert('Usuario nao encontrado'); return; }
+  if (target.id === currentUser.id) { alert('Voce nao pode adicionar a si mesmo'); return; }
+  const { data: existing } = await sb.from('friendships').select('id, status')
+    .or(`and(requester_id.eq.${currentUser.id},receiver_id.eq.${target.id}),and(requester_id.eq.${target.id},receiver_id.eq.${currentUser.id})`);
+  if (existing && existing.length) {
+    const s = existing[0].status;
+    if (s === 'accepted') { alert('Voces ja sao amigos!'); return; }
+    if (s === 'pending') { alert('Pedido ja enviado!'); return; }
+  }
+  const { error } = await sb.from('friendships').insert({ requester_id: currentUser.id, receiver_id: target.id });
+  if (error) { alert('Erro ao enviar pedido'); console.error(error); return; }
+  document.getElementById('search-user-input').value = '';
+  document.getElementById('search-results').innerHTML = '<p class="text-center text-secondary mt-12">Pedido enviado para ' + esc(target.display_name) + '!</p>';
+}
+
+async function acceptFriendRequest(friendshipId) {
+  await sb.from('friendships').update({ status: 'accepted' }).eq('id', friendshipId);
+  await refreshSocial();
+}
+
+async function rejectFriendRequest(friendshipId) {
+  await sb.from('friendships').update({ status: 'rejected' }).eq('id', friendshipId);
+  await loadFriendRequests();
+}
+
+async function removeFriend(friendId) {
+  if (!confirm('Remover amigo?')) return;
+  await sb.from('friendships').delete()
+    .or(`and(requester_id.eq.${currentUser.id},receiver_id.eq.${friendId}),and(requester_id.eq.${friendId},receiver_id.eq.${currentUser.id})`);
+  await loadFriends();
+}
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+async function createTeam() {
+  if (!currentUser) { alert('Faca login primeiro'); return; }
+  const name = document.getElementById('new-team-name').value.trim();
+  if (!name) { alert('Nome obrigatorio'); return; }
+  const desc = document.getElementById('new-team-desc').value.trim();
+  const maxM = parseInt(document.getElementById('new-team-max').value) || 10;
+  const isPublic = document.getElementById('new-team-public').checked;
+  const { data: team, error } = await sb.from('teams').insert({
+    name, description: desc, owner_id: currentUser.id, max_members: maxM, is_public: isPublic
+  }).select().single();
+  if (error) { alert('Erro ao criar equipe'); console.error(error); return; }
+  await sb.from('team_members').insert({ team_id: team.id, user_id: currentUser.id, role: 'owner' });
+  closeModal({ target: document.getElementById('modal-overlay') });
+  await loadMyTeams();
+}
+
+async function loadMyTeams() {
+  if (!currentUser) return;
+  const { data: memberships } = await sb.from('team_members').select('team_id, role').eq('user_id', currentUser.id);
+  const list = document.getElementById('my-teams-list');
+  if (!memberships || !memberships.length) {
+    list.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma equipe</p></div>';
+    return;
+  }
+  const teamIds = memberships.map(m => m.team_id);
+  const roleMap = {};
+  memberships.forEach(m => roleMap[m.team_id] = m.role);
+  const { data: teams } = await sb.from('teams').select('*').in('id', teamIds);
+  list.innerHTML = (teams || []).map(t => `
+    <div class="team-card" onclick="openModal('team-detail','${t.id}')" style="cursor:pointer">
+      <div class="team-icon">👥</div>
+      <div class="team-info">
+        <div class="team-name">${esc(t.name)}</div>
+        <div class="team-tag">#${t.team_tag} · ${roleMap[t.id] === 'owner' ? 'Dono' : roleMap[t.id] === 'admin' ? 'Admin' : 'Membro'}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function showTeamDetail(teamId) {
+  const { data: team } = await sb.from('teams').select('*').eq('id', teamId).single();
+  if (!team) return;
+  const { data: members } = await sb.from('team_members').select('user_id, role').eq('team_id', teamId);
+  const memberIds = (members || []).map(m => m.user_id);
+  const { data: profiles } = await sb.from('user_profiles').select('*').in('id', memberIds);
+  const profileMap = {};
+  (profiles || []).forEach(p => profileMap[p.id] = p);
+  const roleMap = {};
+  (members || []).forEach(m => roleMap[m.user_id] = m.role);
+  const isOwner = team.owner_id === currentUser.id;
+  const { data: requests } = isOwner ? await sb.from('team_requests').select('id, user_id').eq('team_id', teamId).eq('status', 'pending') : { data: [] };
+  let reqProfiles = {};
+  if (requests && requests.length) {
+    const { data: rp } = await sb.from('user_profiles').select('*').in('id', requests.map(r => r.user_id));
+    (rp || []).forEach(p => reqProfiles[p.id] = p);
+  }
+  const { data: challenges } = await sb.from('team_challenges').select('*').eq('team_id', teamId);
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <h2 class="mb-4">${esc(team.name)}</h2>
+    <p class="text-secondary text-sm mb-12">#${team.team_tag} · ${memberIds.length} membros</p>
+    ${team.description ? '<p class="text-secondary text-sm mb-12">' + esc(team.description) + '</p>' : ''}
+    ${requests && requests.length ? '<h3 class="mb-8">Pedidos de entrada</h3>' + requests.map(r => {
+      const p = reqProfiles[r.user_id] || {};
+      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'}</div></div><div class="friend-actions"><button class="btn-accept" onclick="acceptTeamRequest('${r.id}','${teamId}')">Aceitar</button><button class="btn-reject" onclick="rejectTeamRequest('${r.id}','${teamId}')">Recusar</button></div></div>`;
+    }).join('') : ''}
+    <h3 class="mb-8 mt-12">Membros</h3>
+    ${memberIds.map(uid => {
+      const p = profileMap[uid] || {};
+      const role = roleMap[uid];
+      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'} · ${role === 'owner' ? 'Dono' : role === 'admin' ? 'Admin' : 'Membro'}</div></div></div>`;
+    }).join('')}
+    ${challenges && challenges.length ? '<h3 class="mb-8 mt-12">Desafios</h3>' + challenges.map(c => `
+      <div class="challenge-card">
+        <div class="challenge-header"><span class="challenge-type">${challengeTypeLabel(c.type)}</span><span class="challenge-target">Meta: ${c.target_value}</span></div>
+        <p style="font-weight:600;font-size:14px">${esc(c.name)}</p>
+        <p class="text-secondary text-xs">${formatDate(c.start_date)} - ${formatDate(c.end_date)}</p>
+      </div>
+    `).join('') : ''}
+    <div class="flex gap-8 mt-12">
+      ${isOwner ? `<button class="btn btn-primary" style="flex:1" onclick="closeModal({target:document.getElementById('modal-overlay')});openModal('create-challenge','${teamId}')">+ Desafio</button>` : ''}
+      ${!isOwner ? `<button class="btn btn-danger" style="flex:1" onclick="leaveTeam('${teamId}')">Sair da equipe</button>` : ''}
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function challengeTypeLabel(t) {
+  const map = { study_hours: 'Horas de estudo', fasts: 'Jejuns completos', workouts: 'Treinos', streak: 'Dias seguidos' };
+  return map[t] || t;
+}
+
+function formatDate(d) {
+  if (!d) return '';
+  const dt = new Date(d);
+  return dt.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+}
+
+async function requestJoinTeam() {
+  if (!currentUser) { alert('Faca login primeiro'); return; }
+  const tag = document.getElementById('search-team-input').value.trim().toUpperCase().replace('#', '');
+  if (!tag) return;
+  const { data: team } = await sb.from('teams').select('id, name').eq('team_tag', tag).single();
+  if (!team) { alert('Equipe nao encontrada'); return; }
+  const { data: existing } = await sb.from('team_members').select('id').eq('team_id', team.id).eq('user_id', currentUser.id);
+  if (existing && existing.length) { alert('Voce ja esta nessa equipe!'); return; }
+  const { data: pendingReq } = await sb.from('team_requests').select('id').eq('team_id', team.id).eq('user_id', currentUser.id).eq('status', 'pending');
+  if (pendingReq && pendingReq.length) { alert('Pedido ja enviado!'); return; }
+  const { error } = await sb.from('team_requests').insert({ team_id: team.id, user_id: currentUser.id });
+  if (error) { alert('Erro ao pedir entrada'); console.error(error); return; }
+  document.getElementById('search-team-input').value = '';
+  document.getElementById('search-results').innerHTML = '<p class="text-center text-secondary mt-12">Pedido enviado para ' + esc(team.name) + '!</p>';
+}
+
+async function acceptTeamRequest(requestId, teamId) {
+  const { data: req } = await sb.from('team_requests').select('user_id').eq('id', requestId).single();
+  if (!req) return;
+  await sb.from('team_requests').update({ status: 'accepted' }).eq('id', requestId);
+  await sb.from('team_members').insert({ team_id: teamId, user_id: req.user_id, role: 'member' });
+  showTeamDetail(teamId);
+}
+
+async function rejectTeamRequest(requestId, teamId) {
+  await sb.from('team_requests').update({ status: 'rejected' }).eq('id', requestId);
+  showTeamDetail(teamId);
+}
+
+async function leaveTeam(teamId) {
+  if (!confirm('Sair da equipe?')) return;
+  await sb.from('team_members').delete().eq('team_id', teamId).eq('user_id', currentUser.id);
+  closeModal({ target: document.getElementById('modal-overlay') });
+  await loadMyTeams();
+}
+
+async function createChallenge(teamId) {
+  const name = document.getElementById('chal-name').value.trim();
+  if (!name) { alert('Nome obrigatorio'); return; }
+  const type = document.getElementById('chal-type').value;
+  const target = parseInt(document.getElementById('chal-target').value) || 10;
+  const start = document.getElementById('chal-start').value;
+  const end = document.getElementById('chal-end').value;
+  const { error } = await sb.from('team_challenges').insert({
+    team_id: teamId, name, type, target_value: target, start_date: start, end_date: end, created_by: currentUser.id
+  });
+  if (error) { alert('Erro ao criar desafio'); console.error(error); return; }
+  closeModal({ target: document.getElementById('modal-overlay') });
+  await loadActiveChallenges();
+}
+
+async function loadActiveChallenges() {
+  if (!currentUser) return;
+  const { data: memberships } = await sb.from('team_members').select('team_id').eq('user_id', currentUser.id);
+  const list = document.getElementById('active-challenges-list');
+  if (!memberships || !memberships.length) {
+    list.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhum desafio ativo</p><p class="text-secondary text-xs mt-8">Crie desafios dentro de uma equipe</p></div>';
+    return;
+  }
+  const teamIds = memberships.map(m => m.team_id);
+  const today = new Date().toISOString().slice(0, 10);
+  const { data: challenges } = await sb.from('team_challenges').select('*, teams(name)').in('team_id', teamIds).gte('end_date', today);
+  if (!challenges || !challenges.length) {
+    list.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhum desafio ativo</p></div>';
+    return;
+  }
+  const { data: progress } = await sb.from('challenge_progress').select('*').eq('user_id', currentUser.id).in('challenge_id', challenges.map(c => c.id));
+  const progressMap = {};
+  (progress || []).forEach(p => progressMap[p.challenge_id] = p);
+  list.innerHTML = challenges.map(c => {
+    const p = progressMap[c.id];
+    const val = p ? p.current_value : 0;
+    const pct = Math.min(100, (val / c.target_value) * 100);
+    return `
+      <div class="challenge-card">
+        <div class="challenge-header">
+          <span class="challenge-type">${challengeTypeLabel(c.type)}</span>
+          <span class="challenge-target">${c.teams ? esc(c.teams.name) : ''}</span>
+        </div>
+        <p style="font-weight:600;font-size:14px;margin:4px 0">${esc(c.name)}</p>
+        <div class="challenge-bar"><div class="challenge-bar-fill" style="width:${pct}%"></div></div>
+        <div class="challenge-label"><span>${val} / ${c.target_value}</span><span>${formatDate(c.end_date)}</span></div>
+      </div>`;
+  }).join('');
 }
 
 function init() {
