@@ -650,6 +650,8 @@ textarea { resize: vertical; min-height: 60px; }
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  font-family: serif;
+  line-height: 1;
 }
 .chess-piece svg { width: 100%; height: 100%; }
 .chess-controls { width: 100%; max-width: 400px; margin-top: 12px; }
@@ -3020,10 +3022,16 @@ function renderChessBoard() {
         const isBold = (state.chessTheme && state.chessTheme.pieces === 'bold');
         const isOutlined = (state.chessTheme && state.chessTheme.pieces === 'outlined');
         let style = `font-size:calc(min(100vw - 32px, 400px)/10)`;
-        if (isMinimal) style = `font-size:calc(min(100vw - 32px, 400px)/14);font-weight:900;font-family:var(--font-display);color:${piece.color === 'w' ? '#fff' : '#1a1a1a'};text-shadow:${piece.color === 'w' ? '0 1px 3px rgba(0,0,0,0.5)' : '0 1px 2px rgba(255,255,255,0.3)'}`;
-        if (isBold) style += `;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.4))`;
-        if (isOutlined) style += `;color:${piece.color === 'w' ? '#fff' : '#222'};-webkit-text-stroke:${piece.color === 'w' ? '1px #333' : '1px #888'}`;
-        pieceHtml = `<span class="chess-piece" style="${style}">${sym}</span>`;
+        const wc = piece.color === 'w';
+        if (isMinimal) {
+          style = `font-size:calc(min(100vw - 32px, 400px)/14);font-weight:900;font-family:var(--font-display);color:${wc ? '#fff' : '#1a1a1a'};text-shadow:${wc ? '0 1px 3px rgba(0,0,0,0.5)' : '0 1px 2px rgba(255,255,255,0.3)'}`;
+        } else if (isOutlined) {
+          style += `;color:${wc ? '#fff' : '#222'};-webkit-text-stroke:${wc ? '1px #333' : '1px #888'};text-shadow:${wc ? '0 0 4px rgba(0,0,0,0.6)' : '0 0 4px rgba(255,255,255,0.4)'}`;
+        } else {
+          style += `;color:${wc ? '#fff' : '#1a1a1a'};text-shadow:${wc ? '0 0 4px rgba(0,0,0,0.9),0 1px 3px rgba(0,0,0,0.7)' : '0 0 3px rgba(255,255,255,0.7),0 1px 2px rgba(255,255,255,0.4)'}`;
+          if (isBold) style += `;filter:drop-shadow(0 1px 3px rgba(0,0,0,0.5))`;
+        }
+        pieceHtml = `<span class="chess-piece" style="${style}">${sym}\uFE0E</span>`;
       }
       html += `<div class="${cls}" data-sq="${sq}" onclick="handleSquareClick('${sq}')">${pieceHtml}</div>`;
     }
