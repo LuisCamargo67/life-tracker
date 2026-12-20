@@ -201,6 +201,7 @@ textarea { resize: vertical; min-height: 60px; }
   background: var(--accent);
   border-radius: var(--radius) var(--radius) 0 0;
 }
+.stat-box.info::before { background: #60a5fa; }
 .stat-box.warn::before { background: #f59e0b; }
 .stat-box.danger::before { background: #ef4444; }
 .stat-value {
@@ -209,6 +210,7 @@ textarea { resize: vertical; min-height: 60px; }
   margin-bottom: 6px;
   font-variant-numeric: tabular-nums;
 }
+.stat-box.info .stat-value { color: #60a5fa; }
 .stat-box.warn .stat-value { color: #f59e0b; }
 .stat-box.danger .stat-value { color: #ef4444; }
 .stat-label { font: 600 10px/1.2 var(--font-body); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -980,11 +982,11 @@ textarea { resize: vertical; min-height: 60px; }
   </div>
 
   <div class="stats-row">
-    <div class="stat-box">
+    <div class="stat-box info">
       <div class="stat-value" id="home-hours">0h</div>
       <div class="stat-label">Estudos</div>
     </div>
-    <div class="stat-box">
+    <div class="stat-box warn">
       <div class="stat-value" id="home-fast">--:--</div>
       <div class="stat-label">Jejum</div>
     </div>
@@ -1093,10 +1095,10 @@ textarea { resize: vertical; min-height: 60px; }
         <button class="btn btn-primary" id="study-start-btn" onclick="toggleStudyTimer()">Iniciar</button>
         <button class="btn btn-secondary" onclick="resetStudyTimer()">Reiniciar</button>
       </div>
-      <div class="flex-center gap-8 mt-12">
-        <button class="btn btn-sm btn-secondary" onclick="setPomodoro(25)">25 min</button>
-        <button class="btn btn-sm btn-secondary" onclick="setPomodoro(45)">45 min</button>
-        <button class="btn btn-sm btn-secondary" onclick="setPomodoro(0)">Livre</button>
+      <div class="flex-center gap-8 mt-12" id="pomodoro-btns">
+        <button class="schedule-chip active" onclick="setPomodoro(25)">25 min</button>
+        <button class="schedule-chip" onclick="setPomodoro(45)">45 min</button>
+        <button class="schedule-chip" onclick="setPomodoro(0)">Livre</button>
       </div>
     </div>
 
@@ -1264,11 +1266,11 @@ textarea { resize: vertical; min-height: 60px; }
     <div class="card text-center hidden" id="rest-timer-card">
       <p class="label mb-8">Descanso</p>
       <div class="timer-small" id="rest-timer" style="color:var(--warning)">01:30</div>
-      <div class="flex-center gap-8 mt-8">
-        <button class="btn btn-sm btn-secondary" onclick="setRest(60)">1 min</button>
-        <button class="btn btn-sm btn-secondary" onclick="setRest(90)">1:30</button>
-        <button class="btn btn-sm btn-secondary" onclick="setRest(120)">2 min</button>
-        <button class="btn btn-sm btn-secondary" onclick="startRest()">Iniciar</button>
+      <div class="flex-center gap-8 mt-8" id="rest-btns">
+        <button class="schedule-chip" onclick="setRest(60)">1 min</button>
+        <button class="schedule-chip active" onclick="setRest(90)">1:30</button>
+        <button class="schedule-chip" onclick="setRest(120)">2 min</button>
+        <button class="btn btn-sm btn-primary" onclick="startRest()">Iniciar</button>
       </div>
     </div>
 
@@ -1343,8 +1345,8 @@ textarea { resize: vertical; min-height: 60px; }
     </div>
     <div class="stats-row mt-12">
       <div class="stat-box"><div class="stat-value" id="train-stat-total">0</div><div class="stat-label">Treinos</div></div>
-      <div class="stat-box"><div class="stat-value" id="train-stat-time">0h</div><div class="stat-label">Tempo total</div></div>
-      <div class="stat-box"><div class="stat-value" id="train-stat-avg">0</div><div class="stat-label">Media/sem</div></div>
+      <div class="stat-box warn"><div class="stat-value" id="train-stat-time">0h</div><div class="stat-label">Tempo total</div></div>
+      <div class="stat-box info"><div class="stat-value" id="train-stat-avg">0</div><div class="stat-label">Media/sem</div></div>
     </div>
   </div>
 
@@ -1463,11 +1465,11 @@ textarea { resize: vertical; min-height: 60px; }
   <div class="card">
     <h3 class="mb-12">Relatorio semanal</h3>
     <div class="stats-row">
-      <div class="stat-box">
+      <div class="stat-box info">
         <div class="stat-value" id="report-study">0h</div>
         <div class="stat-label">Estudo</div>
       </div>
-      <div class="stat-box">
+      <div class="stat-box warn">
         <div class="stat-value" id="report-fast">0</div>
         <div class="stat-label">Jejuns</div>
       </div>
@@ -2050,6 +2052,13 @@ function setPomodoro(mins) {
   if (mins === 0) { studyMode = 'free'; studySeconds = 0; pomodoroMin = 0; }
   else { studyMode = 'pomodoro'; pomodoroMin = mins; studySeconds = mins * 60; }
   updateStudyDisplay();
+  updatePomodoroBtns(mins);
+}
+
+function updatePomodoroBtns(active) {
+  const btns = document.querySelectorAll('#pomodoro-btns .schedule-chip');
+  const vals = [25, 45, 0];
+  btns.forEach((b, i) => b.classList.toggle('active', vals[i] === active));
 }
 
 function updateStudyDisplay() {
@@ -2436,7 +2445,13 @@ function finishWorkout() {
 }
 
 // Rest timer
-function setRest(s) { restSeconds = s; document.getElementById('rest-timer').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60); }
+function setRest(s) {
+  restSeconds = s;
+  document.getElementById('rest-timer').textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+  const btns = document.querySelectorAll('#rest-btns .schedule-chip');
+  const vals = [60, 90, 120];
+  btns.forEach((b, i) => b.classList.toggle('active', vals[i] === s));
+}
 function playRestDoneAlert() {
   try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch {}
   try {
