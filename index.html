@@ -6,6 +6,7 @@
 <title>Life Tracker</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 /* ── Design tokens ── */
 /* Dark-only app: disciplined dark interface with lime accent */
@@ -425,10 +426,170 @@ textarea { resize: vertical; min-height: 60px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ── Auth Screen ── */
+#auth-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+#auth-screen .auth-logo {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+#auth-screen .auth-subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+#auth-screen .auth-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 100%;
+  max-width: 380px;
+}
+#auth-screen .auth-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+#auth-screen .auth-tab {
+  flex: 1;
+  padding: 10px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+#auth-screen .auth-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+#auth-screen .auth-error {
+  background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: #ef4444;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: none;
+}
+#auth-screen .auth-success {
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.3);
+  color: #22c55e;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: none;
+}
+.auth-loading {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn-logout {
+  background: rgba(239,68,68,0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239,68,68,0.3);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s;
+}
+.btn-logout:active { opacity: 0.7; }
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+}
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+.sync-status {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.sync-dot.syncing { background: var(--warning); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.5; } }
 </style>
 </head>
 <body>
-<div id="app">
+
+<!-- ═══════════ AUTH SCREEN ═══════════ -->
+<div id="auth-screen">
+  <div class="auth-logo">Life Tracker</div>
+  <p class="auth-subtitle">Entre para sincronizar seus dados</p>
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuthTab('login')">Entrar</button>
+      <button class="auth-tab" onclick="switchAuthTab('signup')">Criar conta</button>
+    </div>
+    <div id="auth-error" class="auth-error"></div>
+    <div id="auth-success" class="auth-success"></div>
+    <form id="auth-form" onsubmit="handleAuth(event)">
+      <div class="input-group">
+        <label>E-mail</label>
+        <input type="email" id="auth-email" placeholder="seu@email.com" required>
+      </div>
+      <div class="input-group">
+        <label>Senha</label>
+        <input type="password" id="auth-password" placeholder="Minimo 6 caracteres" required minlength="6">
+      </div>
+      <button type="submit" class="btn btn-primary w-full" id="auth-submit-btn" style="margin-top:8px">Entrar</button>
+    </form>
+    <button class="btn btn-secondary w-full" style="margin-top:12px" onclick="continueOffline()">Continuar sem conta</button>
+  </div>
+</div>
+
+<div id="app" style="display:none">
 
 <!-- ═══════════ PAGE: HOME ═══════════ -->
 <div class="page active" id="page-home">
@@ -753,6 +914,18 @@ textarea { resize: vertical; min-height: 60px; }
 <div class="page" id="page-perfil">
   <h1 class="mb-16">Perfil</h1>
 
+  <!-- User account info -->
+  <div class="card" id="user-account-card" style="display:none">
+    <div class="user-info">
+      <div class="user-avatar" id="user-avatar">?</div>
+      <div style="flex:1">
+        <div class="fw-600 text-sm" id="user-email-display">-</div>
+        <div class="sync-status"><div class="sync-dot" id="sync-dot"></div><span id="sync-label">Sincronizado</span></div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="handleLogout()">Sair da conta</button>
+  </div>
+
   <div class="card">
     <div class="input-group">
       <label>Seu nome</label>
@@ -847,6 +1020,15 @@ textarea { resize: vertical; min-height: 60px; }
    LIFE TRACKER — Application Logic
    ══════════════════════════════════════════ */
 
+// ── Supabase Config ──
+const SUPABASE_URL = 'https://isnzlnqsrjntawykefhr.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzbnpsbnFzcmpudGF3eWtlZmhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3Mzc3MjEsImV4cCI6MjExMzMxMzcyMX0.cJvJgTAHfW3mlQHZxB3Ph-iA9JUMgNb2HyjoeyjSYaE';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentUser = null;
+let syncTimeout = null;
+let isOfflineMode = false;
+
 // ── Storage helpers ──
 function load(key, fallback) {
   try { const v = localStorage.getItem('lt_' + key); return v ? JSON.parse(v) : fallback; }
@@ -856,30 +1038,208 @@ function save(key, val) {
   try { localStorage.setItem('lt_' + key, JSON.stringify(val)); } catch {}
 }
 
-// ── State ──
-const state = {
-  profile: load('profile', { name: '', studyGoal: 4, trainGoal: 5 }),
-  subjects: load('subjects', []),
-  studySessions: load('studySessions', []),
-  fasts: load('fasts', []),
-  currentFast: load('currentFast', null),
-  fastGoal: load('fastGoal', 16),
-  eatWindow: load('eatWindow', { start: '12:00', end: '20:00' }),
-  workouts: load('workouts', []),
-  modalities: load('modalities', ['Musculacao', 'Cardio', 'Funcional']),
-  habits: load('habits', [
+const STATE_KEYS = ['profile','subjects','studySessions','fasts','currentFast','fastGoal','eatWindow','workouts','modalities','habits','streakDays'];
+const DEFAULT_STATE = {
+  profile: { name: '', studyGoal: 4, trainGoal: 5 },
+  subjects: [],
+  studySessions: [],
+  fasts: [],
+  currentFast: null,
+  fastGoal: 16,
+  eatWindow: { start: '12:00', end: '20:00' },
+  workouts: [],
+  modalities: ['Musculacao', 'Cardio', 'Funcional'],
+  habits: [
     { id: 'h1', text: 'Estudar', done: false, date: '' },
     { id: 'h2', text: 'Treinar', done: false, date: '' },
     { id: 'h3', text: 'Jejum completo', done: false, date: '' },
     { id: 'h4', text: 'Beber 2L de agua', done: false, date: '' },
-  ]),
-  streakDays: load('streakDays', []),
+  ],
+  streakDays: [],
 };
 
-function persist() {
-  for (const k of ['profile','subjects','studySessions','fasts','currentFast','fastGoal','eatWindow','workouts','modalities','habits','streakDays'])
-    save(k, state[k]);
+// ── State ──
+const state = {};
+function initState() {
+  for (const k of STATE_KEYS) {
+    state[k] = load(k, JSON.parse(JSON.stringify(DEFAULT_STATE[k])));
+  }
 }
+initState();
+
+function persist() {
+  for (const k of STATE_KEYS) save(k, state[k]);
+  if (currentUser && !isOfflineMode) debouncedSync();
+}
+
+// ── Supabase Sync ──
+function debouncedSync() {
+  clearTimeout(syncTimeout);
+  setSyncStatus('syncing');
+  syncTimeout = setTimeout(() => syncToSupabase(), 2000);
+}
+
+async function syncToSupabase() {
+  if (!currentUser) return;
+  try {
+    const dataToSync = {};
+    for (const k of STATE_KEYS) dataToSync[k] = state[k];
+    const { error } = await sb.from('user_data').upsert({
+      user_id: currentUser.id,
+      data: dataToSync,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+    if (error) throw error;
+    setSyncStatus('synced');
+  } catch (err) {
+    console.error('Sync error:', err);
+    setSyncStatus('error');
+  }
+}
+
+async function loadFromSupabase() {
+  if (!currentUser) return false;
+  try {
+    const { data, error } = await sb.from('user_data').select('data').eq('user_id', currentUser.id).single();
+    if (error && error.code !== 'PGRST116') throw error;
+    if (data && data.data) {
+      for (const k of STATE_KEYS) {
+        if (data.data[k] !== undefined) {
+          state[k] = data.data[k];
+          save(k, state[k]);
+        }
+      }
+      return true;
+    }
+    return false;
+  } catch (err) {
+    console.error('Load error:', err);
+    return false;
+  }
+}
+
+function setSyncStatus(status) {
+  const dot = document.getElementById('sync-dot');
+  const label = document.getElementById('sync-label');
+  if (!dot || !label) return;
+  dot.className = 'sync-dot';
+  if (status === 'syncing') { dot.classList.add('syncing'); label.textContent = 'Sincronizando...'; }
+  else if (status === 'synced') { label.textContent = 'Sincronizado'; }
+  else if (status === 'error') { dot.style.background = 'var(--danger)'; label.textContent = 'Erro ao sincronizar'; }
+}
+
+// ── Auth Functions ──
+let authMode = 'login';
+
+function switchAuthTab(mode) {
+  authMode = mode;
+  document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.textContent.trim() === (mode === 'login' ? 'Entrar' : 'Criar conta')));
+  document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'Entrar' : 'Criar conta';
+  document.getElementById('auth-error').style.display = 'none';
+  document.getElementById('auth-success').style.display = 'none';
+}
+
+async function handleAuth(e) {
+  e.preventDefault();
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+  const btn = document.getElementById('auth-submit-btn');
+  const errEl = document.getElementById('auth-error');
+  const successEl = document.getElementById('auth-success');
+  errEl.style.display = 'none';
+  successEl.style.display = 'none';
+  btn.disabled = true;
+  btn.innerHTML = '<span class="auth-loading"></span>' + (authMode === 'login' ? 'Entrando...' : 'Criando...');
+
+  try {
+    if (authMode === 'signup') {
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) throw error;
+      if (data.user && !data.session) {
+        successEl.textContent = 'Conta criada! Verifique seu e-mail para confirmar.';
+        successEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Criar conta';
+        return;
+      }
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+    }
+  } catch (err) {
+    errEl.textContent = translateAuthError(err.message);
+    errEl.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = authMode === 'login' ? 'Entrar' : 'Criar conta';
+  }
+}
+
+function translateAuthError(msg) {
+  if (msg.includes('Invalid login')) return 'E-mail ou senha incorretos.';
+  if (msg.includes('already registered')) return 'Este e-mail ja esta cadastrado.';
+  if (msg.includes('valid email')) return 'Digite um e-mail valido.';
+  if (msg.includes('at least 6')) return 'A senha deve ter pelo menos 6 caracteres.';
+  if (msg.includes('Email not confirmed')) return 'Confirme seu e-mail antes de entrar.';
+  return msg;
+}
+
+function continueOffline() {
+  isOfflineMode = true;
+  showApp();
+}
+
+async function handleLogout() {
+  await sb.auth.signOut();
+  currentUser = null;
+  isOfflineMode = false;
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('auth-screen').style.display = '';
+  document.getElementById('user-account-card').style.display = 'none';
+}
+
+function showApp() {
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app').style.display = '';
+  if (currentUser) {
+    const card = document.getElementById('user-account-card');
+    card.style.display = '';
+    document.getElementById('user-email-display').textContent = currentUser.email;
+    document.getElementById('user-avatar').textContent = (currentUser.email || '?')[0].toUpperCase();
+  }
+  init();
+}
+
+async function handleSession(session) {
+  if (session && session.user) {
+    currentUser = session.user;
+    const hasLocalData = STATE_KEYS.some(k => localStorage.getItem('lt_' + k));
+    const hadCloudData = await loadFromSupabase();
+    if (!hadCloudData && hasLocalData) {
+      await syncToSupabase();
+    }
+    showApp();
+  } else {
+    document.getElementById('auth-screen').style.display = '';
+  }
+}
+
+// ── Auth State Listener ──
+sb.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_IN' && session) handleSession(session);
+  if (event === 'SIGNED_OUT') {
+    currentUser = null;
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('auth-screen').style.display = '';
+  }
+});
+
+// ── Check existing session on load ──
+(async () => {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) {
+    await handleSession(session);
+  }
+})()
 
 // ── Date helpers ──
 const today = () => new Date().toISOString().slice(0, 10);
@@ -1643,10 +2003,13 @@ function exportData() {
   URL.revokeObjectURL(url);
 }
 
-function confirmClear() {
+async function confirmClear() {
   if (confirm('Tem certeza que deseja apagar todos os dados? Esta acao nao pode ser desfeita.')) {
-    for (const k of Object.keys(state)) {
+    for (const k of STATE_KEYS) {
       try { localStorage.removeItem('lt_' + k); } catch {}
+    }
+    if (currentUser) {
+      try { await sb.from('user_data').delete().eq('user_id', currentUser.id); } catch {}
     }
     location.reload();
   }
@@ -1654,16 +2017,21 @@ function confirmClear() {
 
 // ══════════ INIT ══════════
 function init() {
+  refreshProfile();
   refreshHome();
   if (state.currentFast) startFastTimer();
   updateStudyDisplay();
 }
 
+function refreshProfile() {
+  document.getElementById('profile-name').value = state.profile.name || '';
+  document.getElementById('profile-study-goal').value = state.profile.studyGoal || 4;
+  document.getElementById('profile-train-goal').value = state.profile.trainGoal || 5;
+}
+
 // Chart.js defaults
 Chart.defaults.font.family = "'Inter', sans-serif";
 Chart.defaults.color = '#888';
-
-init();
 </script>
 </body>
 </html>
