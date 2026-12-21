@@ -411,7 +411,6 @@ textarea { resize: vertical; min-height: 60px; }
   justify-content: center;
 }
 .modal-overlay.open { display: flex; }
-.modal-overlay.fullscreen-open { background: none; backdrop-filter: none; }
 .modal-content {
   position: relative;
   background: var(--bg-card);
@@ -422,37 +421,36 @@ textarea { resize: vertical; min-height: 60px; }
   max-width: 480px;
   max-height: 85vh;
   overflow-y: auto;
-  transition: max-height 0.3s ease, border-radius 0.3s ease;
 }
-.modal-content.modal-fullscreen {
-  max-height: 100vh;
-  height: 100vh;
-  border-radius: 0;
-  padding-top: 16px;
+.modal-content.modal-tall {
+  max-height: 92vh;
 }
 .modal-handle {
   width: 32px; height: 4px;
   background: var(--modal-handle);
   border-radius: 2px;
-  margin: 0 auto 16px;
+  margin: 0 auto 12px;
   cursor: grab;
 }
-.modal-close-btn {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 32px;
-  height: 32px;
+.modal-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.modal-close-x {
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   color: var(--text-primary);
-  font-size: 18px;
+  font-size: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 10;
+  flex-shrink: 0;
 }
 
 /* ── Helpers ── */
@@ -1990,7 +1988,6 @@ textarea { resize: vertical; min-height: 60px; }
 <!-- ═══════════ MODALS ═══════════ -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
   <div class="modal-content" onclick="event.stopPropagation()">
-    <button class="modal-close-btn" onclick="closeModal({target:document.getElementById('modal-overlay')})">&times;</button>
     <div class="modal-handle"></div>
     <div id="modal-body"></div>
   </div>
@@ -3870,14 +3867,28 @@ function openModal(type) {
     openCotacoesConfig();
     return;
   }
+  // Add close button to all modals if no header-row present
+  if (!body.querySelector('.modal-header-row')) {
+    const firstH2 = body.querySelector('h2');
+    if (firstH2) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'modal-header-row';
+      firstH2.parentNode.insertBefore(wrapper, firstH2);
+      wrapper.appendChild(firstH2);
+      const xBtn = document.createElement('button');
+      xBtn.className = 'modal-close-x';
+      xBtn.innerHTML = '&times;';
+      xBtn.onclick = () => closeModal({target:document.getElementById('modal-overlay')});
+      wrapper.appendChild(xBtn);
+    }
+  }
   document.getElementById('modal-overlay').classList.add('open');
 }
 
 function closeModal(e) {
   if (e && e.target !== document.getElementById('modal-overlay')) return;
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('open', 'fullscreen-open');
-  document.querySelector('.modal-content').classList.remove('modal-fullscreen');
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.querySelector('.modal-content').classList.remove('modal-tall');
 }
 
 // ── Modal swipe handle ──
@@ -3889,7 +3900,7 @@ function closeModal(e) {
   handle.addEventListener('touchend', e => {
     const dy = e.changedTouches[0].clientY - startY;
     if (dy > 60) closeModal({ target: document.getElementById('modal-overlay') });
-    else if (dy < -60) document.querySelector('.modal-content').classList.add('modal-fullscreen');
+    else if (dy < -60) document.querySelector('.modal-content').classList.add('modal-tall');
   });
 })();
 
@@ -4610,8 +4621,13 @@ async function showTeamDetail(teamId) {
 
   const body = document.getElementById('modal-body');
   body.innerHTML = `
-    <h2 class="mb-4">${esc(team.name)}</h2>
-    <p class="text-secondary text-sm mb-8">#${team.team_tag} · ${memberIds.length} membros</p>
+    <div class="modal-header-row">
+      <div>
+        <h2 style="margin:0">${esc(team.name)}</h2>
+        <p class="text-secondary text-sm" style="margin:2px 0 0">#${team.team_tag} · ${memberIds.length} membros</p>
+      </div>
+      <button class="modal-close-x" onclick="closeModal({target:document.getElementById('modal-overlay')})">&times;</button>
+    </div>
     <div class="team-tabs">
       <button class="team-tab active" onclick="switchTeamTab('mural',this,'${teamId}')">Mural</button>
       <button class="team-tab" onclick="switchTeamTab('agenda',this,'${teamId}')">Agenda</button>
@@ -4627,9 +4643,8 @@ async function showTeamDetail(teamId) {
     </div>
   `;
   const mc = document.querySelector('.modal-content');
-  mc.classList.add('modal-fullscreen');
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.add('open', 'fullscreen-open');
+  mc.classList.add('modal-tall');
+  document.getElementById('modal-overlay').classList.add('open');
   loadTeamMural(teamId);
 }
 
