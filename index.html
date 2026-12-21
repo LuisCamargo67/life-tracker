@@ -411,7 +411,9 @@ textarea { resize: vertical; min-height: 60px; }
   justify-content: center;
 }
 .modal-overlay.open { display: flex; }
+.modal-overlay.fullscreen-open { background: none; backdrop-filter: none; }
 .modal-content {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius) var(--radius) 0 0;
@@ -426,6 +428,7 @@ textarea { resize: vertical; min-height: 60px; }
   max-height: 100vh;
   height: 100vh;
   border-radius: 0;
+  padding-top: 16px;
 }
 .modal-handle {
   width: 32px; height: 4px;
@@ -433,6 +436,23 @@ textarea { resize: vertical; min-height: 60px; }
   border-radius: 2px;
   margin: 0 auto 16px;
   cursor: grab;
+}
+.modal-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
 }
 
 /* ── Helpers ── */
@@ -1970,6 +1990,7 @@ textarea { resize: vertical; min-height: 60px; }
 <!-- ═══════════ MODALS ═══════════ -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
   <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close-btn" onclick="closeModal({target:document.getElementById('modal-overlay')})">&times;</button>
     <div class="modal-handle"></div>
     <div id="modal-body"></div>
   </div>
@@ -3854,7 +3875,8 @@ function openModal(type) {
 
 function closeModal(e) {
   if (e && e.target !== document.getElementById('modal-overlay')) return;
-  document.getElementById('modal-overlay').classList.remove('open');
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.remove('open', 'fullscreen-open');
   document.querySelector('.modal-content').classList.remove('modal-fullscreen');
 }
 
@@ -4606,7 +4628,8 @@ async function showTeamDetail(teamId) {
   `;
   const mc = document.querySelector('.modal-content');
   mc.classList.add('modal-fullscreen');
-  document.getElementById('modal-overlay').classList.add('open');
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('open', 'fullscreen-open');
   loadTeamMural(teamId);
 }
 
