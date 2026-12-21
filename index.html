@@ -1272,6 +1272,9 @@ textarea { resize: vertical; min-height: 60px; }
         <label>Senha</label>
         <input type="password" id="auth-password" placeholder="Minimo 6 caracteres" required minlength="6">
       </div>
+      <label class="remember-device" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--text-secondary);cursor:pointer">
+        <input type="checkbox" id="auth-remember" checked style="accent-color:var(--accent);width:16px;height:16px"> Lembrar deste dispositivo
+      </label>
       <button type="submit" class="btn btn-primary w-full" id="auth-submit-btn" style="margin-top:8px">Entrar</button>
     </form>
     <button class="btn btn-secondary w-full" style="margin-top:12px" onclick="continueOffline()">Continuar sem conta</button>
@@ -2010,7 +2013,15 @@ textarea { resize: vertical; min-height: 60px; }
 // ── Supabase Config ──
 const SUPABASE_URL = 'https://isnzlnqsrjntawykefhr.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlzbnpsbnFzcmpudGF3eWtlZmhyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3Mzc3MjEsImV4cCI6MjExMzMxMzcyMX0.cJvJgTAHfW3mlQHZxB3Ph-iA9JUMgNb2HyjoeyjSYaE';
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const rememberDevice = localStorage.getItem('lt_remember') !== 'false';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: {
+    persistSession: rememberDevice,
+    autoRefreshToken: true,
+    storageKey: 'lt_supabase_auth',
+    storage: window.localStorage
+  }
+});
 
 let currentUser = null;
 let syncTimeout = null;
@@ -2168,6 +2179,7 @@ async function handleAuth(e) {
   e.preventDefault();
   const email = document.getElementById('auth-email').value.trim();
   const password = document.getElementById('auth-password').value;
+  const remember = document.getElementById('auth-remember').checked;
   const btn = document.getElementById('auth-submit-btn');
   const errEl = document.getElementById('auth-error');
   const successEl = document.getElementById('auth-success');
@@ -2175,6 +2187,8 @@ async function handleAuth(e) {
   successEl.style.display = 'none';
   btn.disabled = true;
   btn.innerHTML = '<span class="auth-loading"></span>' + (authMode === 'login' ? 'Entrando...' : 'Criando...');
+
+  localStorage.setItem('lt_remember', remember ? 'true' : 'false');
 
   try {
     if (authMode === 'signup') {
@@ -2215,6 +2229,7 @@ function continueOffline() {
 
 async function handleLogout() {
   await sb.auth.signOut();
+  localStorage.removeItem('lt_supabase_auth');
   currentUser = null;
   isOfflineMode = false;
   document.getElementById('app').style.display = 'none';
@@ -2251,7 +2266,7 @@ async function handleSession(session) {
 
 // ── Auth State Listener ──
 sb.auth.onAuthStateChange((event, session) => {
-  if (event === 'SIGNED_IN' && session) handleSession(session);
+  if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') && session) handleSession(session);
   if (event === 'SIGNED_OUT') {
     currentUser = null;
     sessionHandled = false;
