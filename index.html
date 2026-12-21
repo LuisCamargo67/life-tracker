@@ -3948,28 +3948,95 @@ const NEWS_FEEDS = {
   esportes: 'https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNRFp1ZEdvU0JYQjBMVUpTR2dKQ1VpZ0FQAQ?hl=pt-BR&gl=BR&ceid=BR:pt-419'
 };
 
-const ALL_COTACOES = [
-  { key: 'USD', name: 'Dolar', icon: '🇺🇸', apiId: 'USD-BRL' },
-  { key: 'EUR', name: 'Euro', icon: '🇪🇺', apiId: 'EUR-BRL' },
-  { key: 'GBP', name: 'Libra', icon: '🇬🇧', apiId: 'GBP-BRL' },
-  { key: 'BTC', name: 'Bitcoin', icon: '₿', apiId: 'BTC-BRL' },
-  { key: 'ETH', name: 'Ethereum', icon: 'Ξ', apiId: 'ETH-BRL' },
-  { key: 'ARS', name: 'Peso Arg.', icon: '🇦🇷', apiId: 'ARS-BRL' },
-  { key: 'JPY', name: 'Iene', icon: '🇯🇵', apiId: 'JPY-BRL' },
-  { key: 'CNY', name: 'Yuan', icon: '🇨🇳', apiId: 'CNY-BRL' }
+const COTACAO_GROUPS = [
+  { label: 'Moedas', items: [
+    { key: 'USD', name: 'Dolar', icon: '🇺🇸', apiId: 'USD-BRL', src: 'awesome' },
+    { key: 'EUR', name: 'Euro', icon: '🇪🇺', apiId: 'EUR-BRL', src: 'awesome' },
+    { key: 'GBP', name: 'Libra', icon: '🇬🇧', apiId: 'GBP-BRL', src: 'awesome' },
+    { key: 'ARS', name: 'Peso Arg.', icon: '🇦🇷', apiId: 'ARS-BRL', src: 'awesome' },
+    { key: 'JPY', name: 'Iene', icon: '🇯🇵', apiId: 'JPY-BRL', src: 'awesome' },
+    { key: 'CNY', name: 'Yuan', icon: '🇨🇳', apiId: 'CNY-BRL', src: 'awesome' },
+    { key: 'CAD', name: 'Dolar Can.', icon: '🇨🇦', apiId: 'CAD-BRL', src: 'awesome' },
+    { key: 'AUD', name: 'Dolar Aus.', icon: '🇦🇺', apiId: 'AUD-BRL', src: 'awesome' },
+    { key: 'CHF', name: 'Franco Sui.', icon: '🇨🇭', apiId: 'CHF-BRL', src: 'awesome' },
+    { key: 'MXN', name: 'Peso Mex.', icon: '🇲🇽', apiId: 'MXN-BRL', src: 'awesome' },
+    { key: 'ILS', name: 'Shekel', icon: '🇮🇱', apiId: 'ILS-BRL', src: 'awesome' },
+    { key: 'TRY', name: 'Lira Turca', icon: '🇹🇷', apiId: 'TRY-BRL', src: 'awesome' },
+  ]},
+  { label: 'Criptomoedas', items: [
+    { key: 'BTC', name: 'Bitcoin', icon: '₿', apiId: 'BTC-BRL', src: 'awesome' },
+    { key: 'ETH', name: 'Ethereum', icon: 'Ξ', apiId: 'ETH-BRL', src: 'awesome' },
+    { key: 'SOL', name: 'Solana', icon: '◎', apiId: 'SOL-BRL', src: 'awesome' },
+    { key: 'XRP', name: 'Ripple', icon: '✕', apiId: 'XRP-BRL', src: 'awesome' },
+    { key: 'DOGE', name: 'Dogecoin', icon: '🐕', apiId: 'DOGE-BRL', src: 'awesome' },
+    { key: 'LTC', name: 'Litecoin', icon: 'Ł', apiId: 'LTC-BRL', src: 'awesome' },
+    { key: 'USDT', name: 'Tether', icon: '₮', apiId: 'USDT-BRL', src: 'awesome' },
+    { key: 'ADA', name: 'Cardano', icon: '₳', apiId: 'ADA-BRL', src: 'awesome' },
+    { key: 'AVAX', name: 'Avalanche', icon: '🔺', apiId: 'AVAX-BRL', src: 'awesome' },
+    { key: 'DOT', name: 'Polkadot', icon: '●', apiId: 'DOT-BRL', src: 'awesome' },
+    { key: 'MATIC', name: 'Polygon', icon: '⬡', apiId: 'MATIC-BRL', src: 'awesome' },
+    { key: 'LINK', name: 'Chainlink', icon: '⬡', apiId: 'LINK-BRL', src: 'awesome' },
+    { key: 'SHIB', name: 'Shiba Inu', icon: '🐕', apiId: 'SHIB-BRL', src: 'awesome' },
+    { key: 'UNI', name: 'Uniswap', icon: '🦄', apiId: 'UNI-BRL', src: 'awesome' },
+    { key: 'ATOM', name: 'Cosmos', icon: '⚛', apiId: 'ATOM-BRL', src: 'awesome' },
+    { key: 'FIL', name: 'Filecoin', icon: '⨍', apiId: 'FIL-BRL', src: 'awesome' },
+  ]},
+  { label: 'Acoes BR', items: [
+    { key: 'PETR4', name: 'Petrobras', icon: '🛢', ticker: 'PETR4', src: 'brapi' },
+    { key: 'VALE3', name: 'Vale', icon: '⛏', ticker: 'VALE3', src: 'brapi' },
+    { key: 'ITUB4', name: 'Itau', icon: '🏦', ticker: 'ITUB4', src: 'brapi' },
+    { key: 'BBDC4', name: 'Bradesco', icon: '🏦', ticker: 'BBDC4', src: 'brapi' },
+    { key: 'BBAS3', name: 'Banco Brasil', icon: '🏦', ticker: 'BBAS3', src: 'brapi' },
+    { key: 'ABEV3', name: 'Ambev', icon: '🍺', ticker: 'ABEV3', src: 'brapi' },
+    { key: 'WEGE3', name: 'Weg', icon: '⚡', ticker: 'WEGE3', src: 'brapi' },
+    { key: 'MGLU3', name: 'Magalu', icon: '🛒', ticker: 'MGLU3', src: 'brapi' },
+    { key: 'RENT3', name: 'Localiza', icon: '🚗', ticker: 'RENT3', src: 'brapi' },
+    { key: 'SUZB3', name: 'Suzano', icon: '🌲', ticker: 'SUZB3', src: 'brapi' },
+    { key: 'JBSS3', name: 'JBS', icon: '🥩', ticker: 'JBSS3', src: 'brapi' },
+    { key: 'ELET3', name: 'Eletrobras', icon: '⚡', ticker: 'ELET3', src: 'brapi' },
+    { key: 'B3SA3', name: 'B3', icon: '📊', ticker: 'B3SA3', src: 'brapi' },
+    { key: 'CSAN3', name: 'Cosan', icon: '⛽', ticker: 'CSAN3', src: 'brapi' },
+    { key: 'RAIL3', name: 'Rumo', icon: '🚂', ticker: 'RAIL3', src: 'brapi' },
+    { key: 'HAPV3', name: 'Hapvida', icon: '🏥', ticker: 'HAPV3', src: 'brapi' },
+    { key: 'RADL3', name: 'Raia Drogasil', icon: '💊', ticker: 'RADL3', src: 'brapi' },
+    { key: 'VIVT3', name: 'Vivo', icon: '📱', ticker: 'VIVT3', src: 'brapi' },
+    { key: 'TOTS3', name: 'Totvs', icon: '💻', ticker: 'TOTS3', src: 'brapi' },
+    { key: 'EMBR3', name: 'Embraer', icon: '✈', ticker: 'EMBR3', src: 'brapi' },
+  ]},
+  { label: 'Acoes EUA', items: [
+    { key: 'AAPL', name: 'Apple', icon: '🍎', ticker: 'AAPL', src: 'brapi' },
+    { key: 'GOOGL', name: 'Google', icon: '🔍', ticker: 'GOOGL', src: 'brapi' },
+    { key: 'MSFT', name: 'Microsoft', icon: '🪟', ticker: 'MSFT', src: 'brapi' },
+    { key: 'AMZN', name: 'Amazon', icon: '📦', ticker: 'AMZN', src: 'brapi' },
+    { key: 'TSLA', name: 'Tesla', icon: '🚗', ticker: 'TSLA', src: 'brapi' },
+    { key: 'META', name: 'Meta', icon: '👤', ticker: 'META', src: 'brapi' },
+    { key: 'NVDA', name: 'Nvidia', icon: '🎮', ticker: 'NVDA', src: 'brapi' },
+    { key: 'NFLX', name: 'Netflix', icon: '🎬', ticker: 'NFLX', src: 'brapi' },
+    { key: 'DIS', name: 'Disney', icon: '🏰', ticker: 'DIS', src: 'brapi' },
+    { key: 'COIN', name: 'Coinbase', icon: '🪙', ticker: 'COIN', src: 'brapi' },
+  ]},
+  { label: 'Indices', items: [
+    { key: 'IBOV', name: 'Ibovespa', icon: '📈', ticker: '^BVSP', src: 'brapi' },
+    { key: 'IFIX', name: 'IFIX', icon: '🏢', ticker: 'IFIX', src: 'brapi' },
+    { key: 'SP500', name: 'S&P 500', icon: '📊', ticker: '^GSPC', src: 'brapi' },
+    { key: 'DJI', name: 'Dow Jones', icon: '📊', ticker: '^DJI', src: 'brapi' },
+    { key: 'NASD', name: 'Nasdaq', icon: '📊', ticker: '^IXIC', src: 'brapi' },
+  ]},
 ];
+
+const ALL_COTACOES = COTACAO_GROUPS.flatMap(g => g.items);
 
 function getEnabledCotacoes() {
   const saved = localStorage.getItem('lt_cotacoes');
   if (saved) return JSON.parse(saved);
-  return ['USD', 'EUR', 'BTC'];
+  return ['USD', 'EUR', 'BTC', 'PETR4', 'VALE3'];
 }
 
 function saveEnabledCotacoes(keys) {
   localStorage.setItem('lt_cotacoes', JSON.stringify(keys));
 }
 
-let cotacoesCache = null;
+let cotacoesCache = { awesome: null, brapi: null };
 
 async function loadCotacoes() {
   const panel = document.getElementById('cotacoes-panel');
@@ -3978,39 +4045,77 @@ async function loadCotacoes() {
   if (!enabled.length) { panel.classList.add('hidden'); return; }
   panel.classList.remove('hidden');
 
-  if (cotacoesCache && (Date.now() - cotacoesCache.time < 5 * 60 * 1000)) {
-    renderCotacoes(cotacoesCache.data, enabled);
-    return;
-  }
+  const now = Date.now();
+  const awCached = cotacoesCache.awesome && (now - cotacoesCache.awesome.time < 5 * 60 * 1000);
+  const brCached = cotacoesCache.brapi && (now - cotacoesCache.brapi.time < 5 * 60 * 1000);
+  if (awCached && brCached) { renderCotacoes(enabled); return; }
 
   list.innerHTML = '<div class="cotacao-loading"><div class="spinner" style="width:20px;height:20px;border-width:2px"></div></div>';
 
-  try {
-    const ids = ALL_COTACOES.filter(c => enabled.includes(c.key)).map(c => c.apiId).join(',');
-    const res = await fetch('https://economia.awesomeapi.com.br/last/' + ids);
-    if (!res.ok) throw new Error('API error');
-    const data = await res.json();
-    cotacoesCache = { data, time: Date.now() };
-    renderCotacoes(data, enabled);
-  } catch (e) {
-    console.error('Cotacoes error:', e);
-    list.innerHTML = '<p class="text-secondary text-sm" style="padding:8px">Erro ao carregar cotacoes</p>';
+  const enabledItems = ALL_COTACOES.filter(c => enabled.includes(c.key));
+  const awItems = enabledItems.filter(c => c.src === 'awesome');
+  const brItems = enabledItems.filter(c => c.src === 'brapi');
+
+  const promises = [];
+
+  if (awItems.length && !awCached) {
+    promises.push(
+      fetch('https://economia.awesomeapi.com.br/last/' + awItems.map(c => c.apiId).join(','))
+        .then(r => r.ok ? r.json() : {})
+        .then(d => { cotacoesCache.awesome = { data: d, time: Date.now() }; })
+        .catch(() => { if (!cotacoesCache.awesome) cotacoesCache.awesome = { data: {}, time: Date.now() }; })
+    );
   }
+
+  if (brItems.length && !brCached) {
+    const tickers = brItems.map(c => c.ticker).join(',');
+    promises.push(
+      fetch('https://brapi.dev/api/quote/' + encodeURIComponent(tickers) + '?fundamental=false')
+        .then(r => r.ok ? r.json() : { results: [] })
+        .then(d => {
+          const map = {};
+          (d.results || []).forEach(r => { map[r.symbol] = r; });
+          cotacoesCache.brapi = { data: map, time: Date.now() };
+        })
+        .catch(() => { if (!cotacoesCache.brapi) cotacoesCache.brapi = { data: {}, time: Date.now() }; })
+    );
+  }
+
+  if (promises.length) await Promise.all(promises);
+  renderCotacoes(enabled);
 }
 
-function renderCotacoes(data, enabled) {
+function renderCotacoes(enabled) {
   const list = document.getElementById('cotacoes-list');
+  const awData = cotacoesCache.awesome?.data || {};
+  const brData = cotacoesCache.brapi?.data || {};
+
   list.innerHTML = ALL_COTACOES.filter(c => enabled.includes(c.key)).map(c => {
-    const key = c.apiId.replace('-', '');
-    const q = data[key];
-    if (!q) return '';
-    const val = parseFloat(q.bid);
-    const pct = parseFloat(q.pctChange);
+    let val, pct;
+    if (c.src === 'awesome') {
+      const key = c.apiId.replace('-', '');
+      const q = awData[key];
+      if (!q) return '';
+      val = parseFloat(q.bid);
+      pct = parseFloat(q.pctChange);
+    } else {
+      const q = brData[c.ticker];
+      if (!q) return '';
+      val = q.regularMarketPrice;
+      pct = q.regularMarketChangePercent;
+    }
     const dir = pct > 0 ? 'up' : pct < 0 ? 'down' : 'neutral';
     const arrow = pct > 0 ? '▲' : pct < 0 ? '▼' : '—';
-    const formatted = val >= 1000 ? val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                    : val >= 1 ? 'R$ ' + val.toFixed(2)
-                    : 'R$ ' + val.toFixed(4);
+    let formatted;
+    if (c.src === 'brapi' && !c.ticker.startsWith('^')) {
+      formatted = 'R$ ' + val.toFixed(2);
+    } else if (val >= 10000) {
+      formatted = val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    } else if (val >= 1) {
+      formatted = 'R$ ' + val.toFixed(2);
+    } else {
+      formatted = 'R$ ' + val.toFixed(4);
+    }
     return `<div class="cotacao-card">
       <div class="cotacao-name"><span class="cotacao-name-icon">${c.icon}</span> ${c.name}</div>
       <div class="cotacao-value">${formatted}</div>
@@ -4025,14 +4130,17 @@ function openCotacoesConfig() {
   body.innerHTML = `
     <h2 class="mb-12">Cotacoes</h2>
     <p class="text-secondary text-sm mb-16">Escolha quais cotacoes mostrar na aba Economia</p>
-    <div class="cotacoes-config-list">
-      ${ALL_COTACOES.map(c => `
-        <div class="cotacao-toggle">
-          <span class="cotacao-toggle-label">${c.icon} ${c.name} (${c.key})</span>
-          <input type="checkbox" id="cot-${c.key}" ${enabled.includes(c.key) ? 'checked' : ''} onchange="toggleCotacao('${c.key}', this.checked)">
-        </div>
-      `).join('')}
-    </div>
+    ${COTACAO_GROUPS.map(g => `
+      <h3 class="mb-8 mt-12" style="font-size:13px;color:var(--accent)">${g.label}</h3>
+      <div class="cotacoes-config-list">
+        ${g.items.map(c => `
+          <div class="cotacao-toggle">
+            <span class="cotacao-toggle-label">${c.icon} ${c.name} <span style="color:var(--text-muted);font-size:11px">${c.key}</span></span>
+            <input type="checkbox" id="cot-${c.key}" ${enabled.includes(c.key) ? 'checked' : ''} onchange="toggleCotacao('${c.key}', this.checked)">
+          </div>
+        `).join('')}
+      </div>
+    `).join('')}
   `;
   document.getElementById('modal-overlay').classList.add('open');
 }
@@ -4042,7 +4150,7 @@ function toggleCotacao(key, on) {
   if (on && !enabled.includes(key)) enabled.push(key);
   if (!on) enabled = enabled.filter(k => k !== key);
   saveEnabledCotacoes(enabled);
-  cotacoesCache = null;
+  cotacoesCache = { awesome: null, brapi: null };
   if (newsCurrentCategory === 'economia') loadCotacoes();
 }
 
