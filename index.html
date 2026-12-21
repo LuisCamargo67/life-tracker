@@ -468,6 +468,8 @@ textarea { resize: vertical; min-height: 60px; }
 .team-members-row { display: flex; gap: -4px; margin-top: 4px; }
 .team-members-row .mini-avatar { width: 20px; height: 20px; border-radius: 50%; background: var(--accent-dim); display: flex; align-items: center; justify-content: center; font-size: 10px; border: 2px solid var(--bg-card); margin-left: -4px; }
 .team-members-row .mini-avatar:first-child { margin-left: 0; }
+.pedidos-badge { background: #ef4444; color: #fff; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; margin-left: 4px; }
+.pending-tag { font-size: 10px; color: #f59e0b; font-weight: 600; }
 
 /* ── Theme toggle ── */
 .theme-toggle {
@@ -1615,6 +1617,7 @@ textarea { resize: vertical; min-height: 60px; }
 
   <div class="tabs" style="overflow-x:auto">
     <button class="tab active" onclick="switchSocialTab('amigos',this)">Amigos</button>
+    <button class="tab" onclick="switchSocialTab('pedidos',this)">Pedidos <span id="pedidos-badge" class="pedidos-badge" style="display:none">0</span></button>
     <button class="tab" onclick="switchSocialTab('equipes',this)">Equipes</button>
     <button class="tab" onclick="switchSocialTab('desafios',this)">Desafios</button>
     <button class="tab" onclick="switchSocialTab('buscar',this)">Buscar</button>
@@ -1622,12 +1625,33 @@ textarea { resize: vertical; min-height: 60px; }
 
   <!-- Friends tab -->
   <div id="social-amigos-tab">
-    <div class="card" id="friend-requests-card" style="display:none">
-      <h3 class="mb-8">Pedidos de amizade</h3>
-      <div id="friend-requests-list"></div>
-    </div>
     <div id="friends-list">
       <div class="empty-state"><p class="text-secondary">Nenhum amigo ainda</p><p class="text-secondary text-xs mt-8">Busque pelo ID para adicionar</p></div>
+    </div>
+  </div>
+
+  <!-- Pedidos tab -->
+  <div id="social-pedidos-tab" class="hidden">
+    <div class="card">
+      <h3 class="mb-12">Pedidos recebidos</h3>
+      <p class="text-secondary text-xs mb-8">Pessoas que querem ser seus amigos</p>
+      <div id="received-requests-list">
+        <div class="empty-state"><p class="text-secondary text-sm">Nenhum pedido recebido</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="mb-12">Pedidos enviados</h3>
+      <p class="text-secondary text-xs mb-8">Aguardando resposta</p>
+      <div id="sent-requests-list">
+        <div class="empty-state"><p class="text-secondary text-sm">Nenhum pedido enviado</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="mb-12">Pedidos de equipe</h3>
+      <p class="text-secondary text-xs mb-8">Pessoas pedindo para entrar nas suas equipes</p>
+      <div id="team-requests-list">
+        <div class="empty-state"><p class="text-secondary text-sm">Nenhum pedido de equipe</p></div>
+      </div>
     </div>
   </div>
 
@@ -3663,7 +3687,7 @@ function refreshAllCharts() {
 
 // ── Social System ──
 function switchSocialTab(tab, btn) {
-  ['amigos','equipes','desafios','buscar'].forEach(t => {
+  ['amigos','pedidos','equipes','desafios','buscar'].forEach(t => {
     const el = document.getElementById('social-' + t + '-tab');
     if (el) el.classList.toggle('hidden', t !== tab);
   });
@@ -3698,7 +3722,7 @@ async function refreshSocial() {
     document.getElementById('my-user-tag').textContent = '#' + profile.user_tag;
   }
   await loadFriends();
-  await loadFriendRequests();
+  await loadPedidos();
   await loadMyTeams();
   await loadActiveChallenges();
 }
@@ -3728,31 +3752,77 @@ async function loadFriends() {
   `).join('');
 }
 
-async function loadFriendRequests() {
+async function loadPedidos() {
   if (!currentUser) return;
-  const { data } = await sb.from('friendships').select('id, requester_id').eq('receiver_id', currentUser.id).eq('status', 'pending');
-  const card = document.getElementById('friend-requests-card');
-  if (!data || !data.length) { card.style.display = 'none'; return; }
-  const reqIds = data.map(r => r.requester_id);
-  const { data: profiles } = await sb.from('user_profiles').select('*').in('user_id', reqIds);
-  const profileMap = {};
-  (profiles || []).forEach(p => profileMap[p.user_id] = p);
-  card.style.display = '';
-  document.getElementById('friend-requests-list').innerHTML = data.map(r => {
-    const p = profileMap[r.requester_id] || {};
-    return `
-      <div class="friend-card">
-        <div class="friend-avatar">${p.avatar_emoji || '👤'}</div>
-        <div class="friend-info">
-          <div class="friend-name">${esc(p.display_name || 'Usuario')}</div>
-          <div class="friend-tag">#${p.user_tag || '???'}</div>
-        </div>
-        <div class="friend-actions">
-          <button class="btn-accept" onclick="acceptFriendRequest('${r.id}')">Aceitar</button>
-          <button class="btn-reject" onclick="rejectFriendRequest('${r.id}')">Recusar</button>
-        </div>
-      </div>`;
-  }).join('');
+  let totalPending = 0;
+
+  // 1. Received friend requests
+  const { data: received } = await sb.from('friendships').select('id, requester_id').eq('receiver_id', currentUser.id).eq('status', 'pending');
+  const recList = document.getElementById('received-requests-list');
+  if (received && received.length) {
+    totalPending += received.length;
+    const recIds = received.map(r => r.requester_id);
+    const { data: recProfiles } = await sb.from('user_profiles').select('*').in('user_id', recIds);
+    const pm = {};
+    (recProfiles || []).forEach(p => pm[p.user_id] = p);
+    recList.innerHTML = received.map(r => {
+      const p = pm[r.requester_id] || {};
+      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'}</div></div><div class="friend-actions"><button class="btn-accept" onclick="acceptFriendRequest('${r.id}')">Aceitar</button><button class="btn-reject" onclick="rejectFriendRequest('${r.id}')">Recusar</button></div></div>`;
+    }).join('');
+  } else {
+    recList.innerHTML = '<div class="empty-state"><p class="text-secondary text-sm">Nenhum pedido recebido</p></div>';
+  }
+
+  // 2. Sent friend requests (pending)
+  const { data: sent } = await sb.from('friendships').select('id, receiver_id').eq('requester_id', currentUser.id).eq('status', 'pending');
+  const sentList = document.getElementById('sent-requests-list');
+  if (sent && sent.length) {
+    const sentIds = sent.map(r => r.receiver_id);
+    const { data: sentProfiles } = await sb.from('user_profiles').select('*').in('user_id', sentIds);
+    const sm = {};
+    (sentProfiles || []).forEach(p => sm[p.user_id] = p);
+    sentList.innerHTML = sent.map(r => {
+      const p = sm[r.receiver_id] || {};
+      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'} · <span class="pending-tag">Pendente</span></div></div><div class="friend-actions"><button class="btn-reject" onclick="cancelFriendRequest('${r.id}')">Cancelar</button></div></div>`;
+    }).join('');
+  } else {
+    sentList.innerHTML = '<div class="empty-state"><p class="text-secondary text-sm">Nenhum pedido enviado</p></div>';
+  }
+
+  // 3. Team join requests (for teams I own)
+  const { data: myTeams } = await sb.from('teams').select('id, name').eq('owner_id', currentUser.id);
+  const teamReqList = document.getElementById('team-requests-list');
+  if (myTeams && myTeams.length) {
+    const teamIds = myTeams.map(t => t.id);
+    const teamNameMap = {};
+    myTeams.forEach(t => teamNameMap[t.id] = t.name);
+    const { data: teamReqs } = await sb.from('team_requests').select('id, team_id, user_id').in('team_id', teamIds).eq('status', 'pending');
+    if (teamReqs && teamReqs.length) {
+      totalPending += teamReqs.length;
+      const trIds = teamReqs.map(r => r.user_id);
+      const { data: trProfiles } = await sb.from('user_profiles').select('*').in('user_id', trIds);
+      const tm = {};
+      (trProfiles || []).forEach(p => tm[p.user_id] = p);
+      teamReqList.innerHTML = teamReqs.map(r => {
+        const p = tm[r.user_id] || {};
+        return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'} → ${esc(teamNameMap[r.team_id] || '')}</div></div><div class="friend-actions"><button class="btn-accept" onclick="acceptTeamRequest('${r.id}','${r.team_id}')">Aceitar</button><button class="btn-reject" onclick="rejectTeamRequest('${r.id}','${r.team_id}')">Recusar</button></div></div>`;
+      }).join('');
+    } else {
+      teamReqList.innerHTML = '<div class="empty-state"><p class="text-secondary text-sm">Nenhum pedido de equipe</p></div>';
+    }
+  } else {
+    teamReqList.innerHTML = '<div class="empty-state"><p class="text-secondary text-sm">Nenhum pedido de equipe</p></div>';
+  }
+
+  // Update badge
+  const badge = document.getElementById('pedidos-badge');
+  if (totalPending > 0) { badge.textContent = totalPending; badge.style.display = ''; }
+  else { badge.style.display = 'none'; }
+}
+
+async function cancelFriendRequest(friendshipId) {
+  await sb.from('friendships').delete().eq('id', friendshipId);
+  await loadPedidos();
 }
 
 async function sendFriendRequest() {
@@ -3777,12 +3847,13 @@ async function sendFriendRequest() {
 
 async function acceptFriendRequest(friendshipId) {
   await sb.from('friendships').update({ status: 'accepted' }).eq('id', friendshipId);
-  await refreshSocial();
+  await loadFriends();
+  await loadPedidos();
 }
 
 async function rejectFriendRequest(friendshipId) {
-  await sb.from('friendships').update({ status: 'rejected' }).eq('id', friendshipId);
-  await loadFriendRequests();
+  await sb.from('friendships').delete().eq('id', friendshipId);
+  await loadPedidos();
 }
 
 async function removeFriend(friendId) {
@@ -3875,8 +3946,9 @@ async function showTeamDetail(teamId) {
         <p class="text-secondary text-xs">${formatDate(c.start_date)} - ${formatDate(c.end_date)}</p>
       </div>
     `).join('') : ''}
-    <div class="flex gap-8 mt-12">
+    <div class="flex gap-8 mt-12" style="flex-wrap:wrap">
       ${isOwner ? `<button class="btn btn-primary" style="flex:1" onclick="closeModal({target:document.getElementById('modal-overlay')});openModal('create-challenge','${teamId}')">+ Desafio</button>` : ''}
+      ${isOwner ? `<button class="btn btn-danger" style="flex:1" onclick="deleteTeam('${teamId}')">Deletar equipe</button>` : ''}
       ${!isOwner ? `<button class="btn btn-danger" style="flex:1" onclick="leaveTeam('${teamId}')">Sair da equipe</button>` : ''}
     </div>
   `;
@@ -3915,12 +3987,28 @@ async function acceptTeamRequest(requestId, teamId) {
   if (!req) return;
   await sb.from('team_requests').update({ status: 'accepted' }).eq('id', requestId);
   await sb.from('team_members').insert({ team_id: teamId, user_id: req.user_id, role: 'member' });
+  await loadPedidos();
   showTeamDetail(teamId);
 }
 
 async function rejectTeamRequest(requestId, teamId) {
   await sb.from('team_requests').update({ status: 'rejected' }).eq('id', requestId);
+  await loadPedidos();
   showTeamDetail(teamId);
+}
+
+async function deleteTeam(teamId) {
+  if (!confirm('Tem certeza que quer deletar essa equipe? Isso nao pode ser desfeito.')) return;
+  await sb.from('challenge_progress').delete().in('challenge_id',
+    (await sb.from('team_challenges').select('id').eq('team_id', teamId)).data?.map(c => c.id) || []);
+  await sb.from('team_challenges').delete().eq('team_id', teamId);
+  await sb.from('team_requests').delete().eq('team_id', teamId);
+  await sb.from('team_members').delete().eq('team_id', teamId);
+  const { error } = await sb.from('teams').delete().eq('id', teamId).eq('owner_id', currentUser.id);
+  if (error) { alert('Erro ao deletar: ' + error.message); return; }
+  closeModal({ target: document.getElementById('modal-overlay') });
+  await loadMyTeams();
+  await loadPedidos();
 }
 
 async function leaveTeam(teamId) {

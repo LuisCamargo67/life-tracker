@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-tracker-v1';
+const CACHE_NAME = 'life-tracker-v2';
 const ASSETS = [
   '/life-tracker/',
   '/life-tracker/index.html',
