@@ -420,12 +420,19 @@ textarea { resize: vertical; min-height: 60px; }
   max-width: 480px;
   max-height: 85vh;
   overflow-y: auto;
+  transition: max-height 0.3s ease, border-radius 0.3s ease;
+}
+.modal-content.modal-fullscreen {
+  max-height: 100vh;
+  height: 100vh;
+  border-radius: 0;
 }
 .modal-handle {
   width: 32px; height: 4px;
   background: var(--modal-handle);
   border-radius: 2px;
   margin: 0 auto 16px;
+  cursor: grab;
 }
 
 /* ── Helpers ── */
@@ -3848,7 +3855,21 @@ function openModal(type) {
 function closeModal(e) {
   if (e && e.target !== document.getElementById('modal-overlay')) return;
   document.getElementById('modal-overlay').classList.remove('open');
+  document.querySelector('.modal-content').classList.remove('modal-fullscreen');
 }
+
+// ── Modal swipe handle ──
+(function() {
+  let startY = 0;
+  const handle = document.querySelector('.modal-handle');
+  if (!handle) return;
+  handle.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, { passive: true });
+  handle.addEventListener('touchend', e => {
+    const dy = e.changedTouches[0].clientY - startY;
+    if (dy > 60) closeModal({ target: document.getElementById('modal-overlay') });
+    else if (dy < -60) document.querySelector('.modal-content').classList.add('modal-fullscreen');
+  });
+})();
 
 function addSubject() {
   const name = document.getElementById('new-subject-name').value.trim();
@@ -4583,6 +4604,8 @@ async function showTeamDetail(teamId) {
       ${!isOwner ? `<button class="btn btn-danger" style="flex:1" onclick="leaveTeam('${teamId}')">Sair da equipe</button>` : ''}
     </div>
   `;
+  const mc = document.querySelector('.modal-content');
+  mc.classList.add('modal-fullscreen');
   document.getElementById('modal-overlay').classList.add('open');
   loadTeamMural(teamId);
 }
