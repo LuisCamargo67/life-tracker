@@ -134,13 +134,13 @@ html, body {
   background: none;
   border: none;
   color: var(--text-muted);
-  font: 500 9px/1 var(--font-body);
+  font: 500 8px/1 var(--font-body);
   cursor: pointer;
   transition: color 0.2s;
   min-width: 0;
 }
 .nav-item.active { color: var(--accent); }
-.nav-item svg { width: 20px; height: 20px; }
+.nav-item svg { width: 18px; height: 18px; }
 
 /* ── Typography ── */
 h1 { font: 700 26px/1.2 var(--font-display); letter-spacing: -0.02em; }
@@ -470,6 +470,104 @@ textarea { resize: vertical; min-height: 60px; }
 .team-members-row .mini-avatar:first-child { margin-left: 0; }
 .pedidos-badge { background: #ef4444; color: #fff; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; margin-left: 4px; }
 .pending-tag { font-size: 10px; color: #f59e0b; font-weight: 600; }
+
+/* ── News Feed ── */
+.news-categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.news-categories::-webkit-scrollbar { display: none; }
+.news-cat {
+  flex-shrink: 0;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font: 500 12px/1 var(--font-body);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.news-cat.active {
+  background: var(--accent);
+  color: var(--check-contrast);
+  border-color: var(--accent);
+}
+.news-card {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  text-decoration: none;
+  color: inherit;
+}
+.news-card:active { border-color: var(--accent); }
+.news-card-body { flex: 1; min-width: 0; }
+.news-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11px/1 var(--font-body);
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.news-source-icon {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  background: var(--accent-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px;
+}
+.news-title {
+  font: 600 14px/1.3 var(--font-body);
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-desc {
+  font: 400 12px/1.4 var(--font-body);
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.news-img {
+  width: 90px;
+  height: 90px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+}
+.news-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0;
+}
+.spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ── Theme toggle ── */
 .theme-toggle {
@@ -1694,6 +1792,29 @@ textarea { resize: vertical; min-height: 60px; }
   </div>
 </div>
 
+<!-- ═══════════ NEWS PAGE ═══════════ -->
+<div class="page" id="page-news">
+  <h1 class="mb-16">Noticias</h1>
+
+  <div class="news-categories" id="news-categories">
+    <button class="news-cat active" onclick="switchNewsCategory('tudo',this)">Tudo</button>
+    <button class="news-cat" onclick="switchNewsCategory('economia',this)">Economia</button>
+    <button class="news-cat" onclick="switchNewsCategory('mundo',this)">Mundo</button>
+    <button class="news-cat" onclick="switchNewsCategory('saude',this)">Saude</button>
+    <button class="news-cat" onclick="switchNewsCategory('fitness',this)">Fitness</button>
+    <button class="news-cat" onclick="switchNewsCategory('educacao',this)">Educacao</button>
+    <button class="news-cat" onclick="switchNewsCategory('tecnologia',this)">Tech</button>
+    <button class="news-cat" onclick="switchNewsCategory('esportes',this)">Esportes</button>
+  </div>
+
+  <div id="news-feed">
+    <div class="news-loading" id="news-loading">
+      <div class="spinner"></div>
+      <p class="text-secondary text-sm mt-8">Carregando noticias...</p>
+    </div>
+  </div>
+</div>
+
 <!-- ═══════════ MODALS ═══════════ -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
   <div class="modal-content" onclick="event.stopPropagation()">
@@ -1723,6 +1844,10 @@ textarea { resize: vertical; min-height: 60px; }
   <button class="nav-item" onclick="navigate('invest')" data-page="invest">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
     <span>Invest</span>
+  </button>
+  <button class="nav-item" onclick="navigate('news')" data-page="news">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/><line x1="10" y1="6" x2="18" y2="6"/><line x1="10" y1="10" x2="18" y2="10"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+    <span>News</span>
   </button>
   <button class="nav-item" onclick="navigate('social')" data-page="social">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
@@ -2025,6 +2150,7 @@ function navigate(page) {
   if (page === 'jejum') refreshFast();
   if (page === 'treino') refreshTrain();
   if (page === 'invest') refreshInvest();
+  if (page === 'news') refreshNews();
   if (page === 'social') refreshSocial();
   if (page === 'perfil') refreshProfile();
 }
@@ -3711,6 +3837,135 @@ async function ensureUserProfile() {
   }).select().single();
   if (err2) { console.error('Profile create error:', err2); return null; }
   return newProfile;
+}
+
+// ── News Feed ──
+let newsCache = {};
+let newsCurrentCategory = 'tudo';
+
+const NEWS_FEEDS = {
+  tudo: 'https://news.google.com/rss?hl=pt-BR&gl=BR&ceid=BR:pt-419',
+  economia: 'https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNRGx6TVdZU0JYQjBMVUpTR2dKQ1VpZ0FQAQ?hl=pt-BR&gl=BR&ceid=BR:pt-419',
+  mundo: 'https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNRGx1YlY4U0JYQjBMVUpTR2dKQ1VpZ0FQAQ?hl=pt-BR&gl=BR&ceid=BR:pt-419',
+  saude: 'https://news.google.com/rss/topics/CAAqJQgKIh9DQkFTRVFvSUwyMHZNR3QwTlRFU0JYQjBMVUpTS0FBUAE?hl=pt-BR&gl=BR&ceid=BR:pt-419',
+  fitness: 'https://news.google.com/rss/search?q=fitness+treino+exercicio&hl=pt-BR&gl=BR&ceid=BR:pt-419',
+  educacao: 'https://news.google.com/rss/search?q=educacao+estudos+vestibular+enem&hl=pt-BR&gl=BR&ceid=BR:pt-419',
+  tecnologia: 'https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNRGRqTVhZU0JYQjBMVUpTR2dKQ1VpZ0FQAQ?hl=pt-BR&gl=BR&ceid=BR:pt-419',
+  esportes: 'https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNRFp1ZEdvU0JYQjBMVUpTR2dKQ1VpZ0FQAQ?hl=pt-BR&gl=BR&ceid=BR:pt-419'
+};
+
+function switchNewsCategory(cat, btn) {
+  newsCurrentCategory = cat;
+  document.querySelectorAll('.news-cat').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  loadNews(cat);
+}
+
+async function refreshNews() {
+  loadNews(newsCurrentCategory);
+}
+
+async function loadNews(category) {
+  const feed = document.getElementById('news-feed');
+  const loading = document.getElementById('news-loading');
+
+  if (newsCache[category] && (Date.now() - newsCache[category].time < 5 * 60 * 1000)) {
+    feed.innerHTML = newsCache[category].html;
+    return;
+  }
+
+  feed.innerHTML = '<div class="news-loading" id="news-loading"><div class="spinner"></div><p class="text-secondary text-sm mt-8">Carregando noticias...</p></div>';
+
+  try {
+    const rssUrl = NEWS_FEEDS[category] || NEWS_FEEDS.tudo;
+    const proxies = [
+      u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+      u => 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(u)
+    ];
+    let res, useRss2json = false;
+    for (let i = 0; i < proxies.length; i++) {
+      try {
+        res = await fetch(proxies[i](rssUrl));
+        if (res.ok) { useRss2json = (i === 1); break; }
+      } catch(e) { continue; }
+    }
+    if (!res || !res.ok) throw new Error('All proxies failed');
+    let newsItems = [];
+
+    if (useRss2json) {
+      const json = await res.json();
+      newsItems = (json.items || []).map(it => ({
+        title: it.title || '',
+        link: it.link || '#',
+        pubDate: it.pubDate || '',
+        description: it.description || '',
+        thumbnail: it.thumbnail || it.enclosure?.link || ''
+      }));
+    } else {
+      const text = await res.text();
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(text, 'text/xml');
+      xml.querySelectorAll('item').forEach(item => {
+        const desc = item.querySelector('description')?.textContent || '';
+        const imgMatch = desc.match(/<img[^>]+src="([^"]+)"/);
+        newsItems.push({
+          title: item.querySelector('title')?.textContent || '',
+          link: item.querySelector('link')?.textContent || '#',
+          pubDate: item.querySelector('pubDate')?.textContent || '',
+          description: desc,
+          thumbnail: imgMatch ? imgMatch[1] : ''
+        });
+      });
+    }
+
+    if (!newsItems.length) {
+      feed.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma noticia encontrada</p></div>';
+      return;
+    }
+
+    let html = '';
+    newsItems.slice(0, 30).forEach(item => {
+      const sourceMatch = item.title.match(/\s-\s([^-]+)$/);
+      const source = sourceMatch ? sourceMatch[1].trim() : 'Google News';
+      const cleanTitle = sourceMatch ? item.title.replace(/\s-\s[^-]+$/, '').trim() : item.title;
+      const descText = item.description.replace(/<[^>]*>/g, '').trim();
+      const timeAgo = getTimeAgo(item.pubDate);
+      const sourceInitial = source.charAt(0).toUpperCase();
+
+      html += `<a class="news-card" href="${escAttr(item.link)}" target="_blank" rel="noopener">
+        <div class="news-card-body">
+          <div class="news-source">
+            <span class="news-source-icon">${sourceInitial}</span>
+            <span>${esc(source)}</span>
+            <span>· ${timeAgo}</span>
+          </div>
+          <div class="news-title">${esc(cleanTitle)}</div>
+          ${descText ? '<div class="news-desc">' + esc(descText.substring(0, 150)) + '</div>' : ''}
+        </div>
+        ${item.thumbnail ? '<img class="news-img" src="' + escAttr(item.thumbnail) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : ''}
+      </a>`;
+    });
+
+    feed.innerHTML = html;
+    newsCache[category] = { html, time: Date.now() };
+  } catch (e) {
+    console.error('News fetch error:', e);
+    feed.innerHTML = '<div class="empty-state"><p class="text-secondary">Erro ao carregar noticias</p><p class="text-secondary text-xs mt-8">Verifique sua conexao</p><button class="btn btn-primary mt-12" onclick="loadNews(\'' + category + '\')">Tentar novamente</button></div>';
+  }
+}
+
+function escAttr(s) { return (s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+function getTimeAgo(dateStr) {
+  if (!dateStr) return '';
+  const date = new Date(dateStr);
+  const now = new Date();
+  const diff = Math.floor((now - date) / 1000);
+  if (diff < 60) return 'agora';
+  if (diff < 3600) return Math.floor(diff / 60) + ' min.';
+  if (diff < 86400) return Math.floor(diff / 3600) + ' h';
+  if (diff < 604800) return Math.floor(diff / 86400) + ' d';
+  return date.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
 }
 
 async function refreshSocial() {
