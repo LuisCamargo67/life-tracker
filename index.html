@@ -569,6 +569,84 @@ textarea { resize: vertical; min-height: 60px; }
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ── Cotações ── */
+.cotacoes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.cotacoes-title {
+  font: 600 14px/1 var(--font-display);
+  color: var(--text-primary);
+}
+.cotacoes-config-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+}
+.cotacoes-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+.cotacoes-scroll::-webkit-scrollbar { display: none; }
+.cotacao-card {
+  flex-shrink: 0;
+  min-width: 130px;
+  padding: 12px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.cotacao-name {
+  font: 500 11px/1 var(--font-body);
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cotacao-name-icon { font-size: 14px; }
+.cotacao-value {
+  font: 700 18px/1 var(--font-display);
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.cotacao-change {
+  font: 600 11px/1 var(--font-body);
+}
+.cotacao-change.up { color: var(--success); }
+.cotacao-change.down { color: var(--danger); }
+.cotacao-change.neutral { color: var(--text-muted); }
+.cotacao-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 0;
+}
+.cotacoes-config-list { display: flex; flex-direction: column; gap: 8px; }
+.cotacao-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+}
+.cotacao-toggle-label { font: 500 13px/1 var(--font-body); color: var(--text-primary); }
+.cotacao-toggle input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
 /* ── Theme toggle ── */
 .theme-toggle {
   display: flex;
@@ -1805,6 +1883,19 @@ textarea { resize: vertical; min-height: 60px; }
     <button class="news-cat" onclick="switchNewsCategory('educacao',this)">Educacao</button>
     <button class="news-cat" onclick="switchNewsCategory('tecnologia',this)">Tech</button>
     <button class="news-cat" onclick="switchNewsCategory('esportes',this)">Esportes</button>
+  </div>
+
+  <!-- Cotações panel (visible on Economia) -->
+  <div id="cotacoes-panel" class="hidden">
+    <div class="cotacoes-header">
+      <span class="cotacoes-title">Cotacoes</span>
+      <button class="cotacoes-config-btn" onclick="openModal('cotacoes-config')">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+    </div>
+    <div class="cotacoes-scroll" id="cotacoes-list">
+      <div class="cotacao-loading"><div class="spinner" style="width:20px;height:20px;border-width:2px"></div></div>
+    </div>
   </div>
 
   <div id="news-feed">
@@ -3663,6 +3754,9 @@ function openModal(type) {
       <div class="input-group"><label>Valor (R$)</label><input type="number" id="piggy-amount" placeholder="0.00" min="0.01" step="0.01"></div>
       <button class="btn btn-danger w-full" onclick="piggyWithdraw()">Retirar</button>
     `;
+  } else if (type === 'cotacoes-config') {
+    openCotacoesConfig();
+    return;
   }
   document.getElementById('modal-overlay').classList.add('open');
 }
@@ -3854,14 +3948,117 @@ const NEWS_FEEDS = {
   esportes: 'https://news.google.com/rss/topics/CAAqKggKIiRDQkFTRlFvSUwyMHZNRFp1ZEdvU0JYQjBMVUpTR2dKQ1VpZ0FQAQ?hl=pt-BR&gl=BR&ceid=BR:pt-419'
 };
 
+const ALL_COTACOES = [
+  { key: 'USD', name: 'Dolar', icon: '🇺🇸', apiId: 'USD-BRL' },
+  { key: 'EUR', name: 'Euro', icon: '🇪🇺', apiId: 'EUR-BRL' },
+  { key: 'GBP', name: 'Libra', icon: '🇬🇧', apiId: 'GBP-BRL' },
+  { key: 'BTC', name: 'Bitcoin', icon: '₿', apiId: 'BTC-BRL' },
+  { key: 'ETH', name: 'Ethereum', icon: 'Ξ', apiId: 'ETH-BRL' },
+  { key: 'ARS', name: 'Peso Arg.', icon: '🇦🇷', apiId: 'ARS-BRL' },
+  { key: 'JPY', name: 'Iene', icon: '🇯🇵', apiId: 'JPY-BRL' },
+  { key: 'CNY', name: 'Yuan', icon: '🇨🇳', apiId: 'CNY-BRL' }
+];
+
+function getEnabledCotacoes() {
+  const saved = localStorage.getItem('lt_cotacoes');
+  if (saved) return JSON.parse(saved);
+  return ['USD', 'EUR', 'BTC'];
+}
+
+function saveEnabledCotacoes(keys) {
+  localStorage.setItem('lt_cotacoes', JSON.stringify(keys));
+}
+
+let cotacoesCache = null;
+
+async function loadCotacoes() {
+  const panel = document.getElementById('cotacoes-panel');
+  const list = document.getElementById('cotacoes-list');
+  const enabled = getEnabledCotacoes();
+  if (!enabled.length) { panel.classList.add('hidden'); return; }
+  panel.classList.remove('hidden');
+
+  if (cotacoesCache && (Date.now() - cotacoesCache.time < 5 * 60 * 1000)) {
+    renderCotacoes(cotacoesCache.data, enabled);
+    return;
+  }
+
+  list.innerHTML = '<div class="cotacao-loading"><div class="spinner" style="width:20px;height:20px;border-width:2px"></div></div>';
+
+  try {
+    const ids = ALL_COTACOES.filter(c => enabled.includes(c.key)).map(c => c.apiId).join(',');
+    const res = await fetch('https://economia.awesomeapi.com.br/last/' + ids);
+    if (!res.ok) throw new Error('API error');
+    const data = await res.json();
+    cotacoesCache = { data, time: Date.now() };
+    renderCotacoes(data, enabled);
+  } catch (e) {
+    console.error('Cotacoes error:', e);
+    list.innerHTML = '<p class="text-secondary text-sm" style="padding:8px">Erro ao carregar cotacoes</p>';
+  }
+}
+
+function renderCotacoes(data, enabled) {
+  const list = document.getElementById('cotacoes-list');
+  list.innerHTML = ALL_COTACOES.filter(c => enabled.includes(c.key)).map(c => {
+    const key = c.apiId.replace('-', '');
+    const q = data[key];
+    if (!q) return '';
+    const val = parseFloat(q.bid);
+    const pct = parseFloat(q.pctChange);
+    const dir = pct > 0 ? 'up' : pct < 0 ? 'down' : 'neutral';
+    const arrow = pct > 0 ? '▲' : pct < 0 ? '▼' : '—';
+    const formatted = val >= 1000 ? val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                    : val >= 1 ? 'R$ ' + val.toFixed(2)
+                    : 'R$ ' + val.toFixed(4);
+    return `<div class="cotacao-card">
+      <div class="cotacao-name"><span class="cotacao-name-icon">${c.icon}</span> ${c.name}</div>
+      <div class="cotacao-value">${formatted}</div>
+      <div class="cotacao-change ${dir}">${arrow} ${Math.abs(pct).toFixed(2)}%</div>
+    </div>`;
+  }).join('');
+}
+
+function openCotacoesConfig() {
+  const enabled = getEnabledCotacoes();
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <h2 class="mb-12">Cotacoes</h2>
+    <p class="text-secondary text-sm mb-16">Escolha quais cotacoes mostrar na aba Economia</p>
+    <div class="cotacoes-config-list">
+      ${ALL_COTACOES.map(c => `
+        <div class="cotacao-toggle">
+          <span class="cotacao-toggle-label">${c.icon} ${c.name} (${c.key})</span>
+          <input type="checkbox" id="cot-${c.key}" ${enabled.includes(c.key) ? 'checked' : ''} onchange="toggleCotacao('${c.key}', this.checked)">
+        </div>
+      `).join('')}
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function toggleCotacao(key, on) {
+  let enabled = getEnabledCotacoes();
+  if (on && !enabled.includes(key)) enabled.push(key);
+  if (!on) enabled = enabled.filter(k => k !== key);
+  saveEnabledCotacoes(enabled);
+  cotacoesCache = null;
+  if (newsCurrentCategory === 'economia') loadCotacoes();
+}
+
 function switchNewsCategory(cat, btn) {
   newsCurrentCategory = cat;
   document.querySelectorAll('.news-cat').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  const panel = document.getElementById('cotacoes-panel');
+  if (cat === 'economia') { loadCotacoes(); }
+  else { panel.classList.add('hidden'); }
   loadNews(cat);
 }
 
 async function refreshNews() {
+  if (newsCurrentCategory === 'economia') loadCotacoes();
+  else document.getElementById('cotacoes-panel').classList.add('hidden');
   loadNews(newsCurrentCategory);
 }
 
