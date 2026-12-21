@@ -469,6 +469,57 @@ textarea { resize: vertical; min-height: 60px; }
 .team-members-row .mini-avatar { width: 20px; height: 20px; border-radius: 50%; background: var(--accent-dim); display: flex; align-items: center; justify-content: center; font-size: 10px; border: 2px solid var(--bg-card); margin-left: -4px; }
 .team-members-row .mini-avatar:first-child { margin-left: 0; }
 .pedidos-badge { background: #ef4444; color: #fff; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; margin-left: 4px; }
+
+/* ── Team detail tabs ── */
+.team-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin: 0 -16px 12px; padding: 0 16px; overflow-x: auto; }
+.team-tab { padding: 8px 12px; font: 500 12px/1 var(--font-body); color: var(--text-secondary); border: none; background: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+.team-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Mural (activity feed) ── */
+.mural-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.mural-item:last-child { border-bottom: none; }
+.mural-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-dim); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.mural-body { flex: 1; min-width: 0; }
+.mural-user { font-weight: 600; font-size: 13px; }
+.mural-text { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+.mural-time { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+.mural-type-icon { font-size: 14px; }
+
+/* ── Shared agenda ── */
+.agenda-day { margin-bottom: 12px; }
+.agenda-day-header { font: 600 12px/1 var(--font-body); color: var(--accent); margin-bottom: 6px; text-transform: uppercase; }
+.agenda-event { display: flex; gap: 8px; align-items: center; padding: 8px 10px; background: var(--bg-input); border-radius: var(--radius-sm); margin-bottom: 4px; font-size: 13px; }
+.agenda-event-time { font: 600 11px/1 var(--font-body); color: var(--accent); min-width: 42px; }
+.agenda-event-title { flex: 1; }
+.agenda-event-author { font-size: 10px; color: var(--text-muted); }
+
+/* ── Shared workouts ── */
+.shared-workout-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; margin-bottom: 8px; cursor: pointer; }
+.shared-workout-card:active { transform: scale(0.98); }
+.shared-workout-name { font-weight: 600; font-size: 14px; }
+.shared-workout-meta { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+.shared-workout-exercises { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+/* ── Enhanced streak (ofensiva) ── */
+.streak-badge { cursor: pointer; transition: transform 0.15s; }
+.streak-badge:active { transform: scale(0.95); }
+.streak-flame { display: inline-block; animation: flame-pulse 1.5s ease-in-out infinite; }
+@keyframes flame-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.ofensiva-modal .ofensiva-big { text-align: center; margin-bottom: 16px; }
+.ofensiva-modal .ofensiva-num { font: 800 56px/1 var(--font-display); color: var(--accent); }
+.ofensiva-modal .ofensiva-label { font: 500 14px/1 var(--font-body); color: var(--text-secondary); margin-top: 4px; }
+.ofensiva-week { display: flex; justify-content: center; gap: 6px; margin: 16px 0; }
+.ofensiva-day { width: 36px; text-align: center; }
+.ofensiva-day-label { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; }
+.ofensiva-day-circle { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 14px; margin: 0 auto; }
+.ofensiva-day-circle.done { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+.ofensiva-day-circle.today { border-color: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+.ofensiva-milestones { margin-top: 12px; }
+.ofensiva-milestone { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 13px; }
+.ofensiva-milestone-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-input); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.ofensiva-milestone-icon.earned { background: var(--accent-dim); }
+.ofensiva-milestone-text { flex: 1; }
+.ofensiva-milestone-check { color: var(--accent); font-weight: 700; }
 .pending-tag { font-size: 10px; color: #f59e0b; font-weight: 600; }
 
 /* ── News Feed ── */
@@ -1238,8 +1289,8 @@ textarea { resize: vertical; min-height: 60px; }
       <p class="text-secondary text-sm mb-8" id="greeting"></p>
       <h1>Life Tracker</h1>
     </div>
-    <div class="streak-badge" id="streak-badge">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26z"/></svg>
+    <div class="streak-badge" id="streak-badge" onclick="openModal('ofensiva')">
+      <span class="streak-flame">🔥</span>
       <span id="streak-count">0</span> dias
     </div>
   </div>
@@ -2354,6 +2405,11 @@ function updateStreak() {
     if (checks.filter(Boolean).length >= 2) {
       state.streakDays.push(d);
       persist();
+      const streak = calculateStreak();
+      const milestones = [3, 7, 14, 30, 50, 100, 365];
+      if (milestones.includes(streak)) {
+        postTeamActivity('streak', { days: streak });
+      }
     }
   }
 }
@@ -2546,6 +2602,7 @@ function logStudySession() {
   studyStartTime = null;
   refreshStudy();
   showToast(`${mins} min de ${subject} registrado!`, 'success');
+  postTeamActivity('study', { minutes: mins, subject });
 }
 
 function refreshStudy() {
@@ -2668,6 +2725,7 @@ function toggleFast() {
     clearInterval(fastInterval);
     persist();
     showToast(`Jejum de ${hours}h concluido!`, 'success');
+    postTeamActivity('fast', { hours });
   } else {
     state.currentFast = { start: Date.now() };
     persist();
@@ -2848,10 +2906,12 @@ function finishWorkout() {
     updateWorkoutDisplay();
     return;
   }
+  const savedExercises = [...currentExercises];
+  const savedDuration = workoutSeconds;
   state.workouts.push({
     date: today(),
-    duration: workoutSeconds,
-    exercises: [...currentExercises],
+    duration: savedDuration,
+    exercises: savedExercises,
     notes: document.getElementById('workout-notes').value,
     time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
   });
@@ -2867,6 +2927,7 @@ function finishWorkout() {
   renderCurrentExercises();
   renderTrainWeekChart();
   showToast('Treino finalizado! Bom trabalho!', 'success');
+  postTeamActivity('workout', { duration: savedDuration, exercises: savedExercises.map(e => ({ name: e.name, sets: e.sets, reps: e.reps, weight: e.weight })) });
 }
 
 // Rest timer
@@ -3743,9 +3804,17 @@ function openModal(type) {
     document.getElementById('chal-start').value = new Date().toISOString().slice(0, 10);
     const end = new Date(); end.setDate(end.getDate() + 30);
     document.getElementById('chal-end').value = end.toISOString().slice(0, 10);
+  } else if (type === 'ofensiva') {
+    showOfensivaModal();
+    return;
   } else if (type === 'team-detail') {
     const teamId = arguments[1];
     showTeamDetail(teamId);
+    return;
+  } else if (type === 'shared-workout-detail') {
+    const wid = arguments[1];
+    const tid = arguments[2];
+    showSharedWorkoutDetail(wid, tid);
     return;
   } else if (type === 'piggy-withdraw') {
     body.innerHTML = `
@@ -4466,6 +4535,8 @@ async function loadMyTeams() {
   `).join('');
 }
 
+let teamDetailCache = {};
+
 async function showTeamDetail(teamId) {
   const { data: team } = await sb.from('teams').select('*').eq('id', teamId).single();
   if (!team) return;
@@ -4477,39 +4548,391 @@ async function showTeamDetail(teamId) {
   const roleMap = {};
   (members || []).forEach(m => roleMap[m.user_id] = m.role);
   const isOwner = team.owner_id === currentUser.id;
+  teamDetailCache = { teamId, team, memberIds, profileMap, roleMap, isOwner };
+
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <h2 class="mb-4">${esc(team.name)}</h2>
+    <p class="text-secondary text-sm mb-8">#${team.team_tag} · ${memberIds.length} membros</p>
+    <div class="team-tabs">
+      <button class="team-tab active" onclick="switchTeamTab('mural',this,'${teamId}')">Mural</button>
+      <button class="team-tab" onclick="switchTeamTab('agenda',this,'${teamId}')">Agenda</button>
+      <button class="team-tab" onclick="switchTeamTab('treinos',this,'${teamId}')">Treinos</button>
+      <button class="team-tab" onclick="switchTeamTab('desafios-t',this,'${teamId}')">Desafios</button>
+      <button class="team-tab" onclick="switchTeamTab('membros',this,'${teamId}')">Membros</button>
+    </div>
+    <div id="team-tab-content"></div>
+    <div class="flex gap-8 mt-12" style="flex-wrap:wrap">
+      ${isOwner ? `<button class="btn btn-primary" style="flex:1" onclick="closeModal({target:document.getElementById('modal-overlay')});openModal('create-challenge','${teamId}')">+ Desafio</button>` : ''}
+      ${isOwner ? `<button class="btn btn-danger" style="flex:1" onclick="deleteTeam('${teamId}')">Deletar equipe</button>` : ''}
+      ${!isOwner ? `<button class="btn btn-danger" style="flex:1" onclick="leaveTeam('${teamId}')">Sair da equipe</button>` : ''}
+    </div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  loadTeamMural(teamId);
+}
+
+function switchTeamTab(tab, btn, teamId) {
+  btn.parentElement.querySelectorAll('.team-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (tab === 'mural') loadTeamMural(teamId);
+  else if (tab === 'agenda') loadTeamAgenda(teamId);
+  else if (tab === 'treinos') loadTeamWorkouts(teamId);
+  else if (tab === 'desafios-t') loadTeamChallengesTab(teamId);
+  else if (tab === 'membros') loadTeamMembersTab(teamId);
+}
+
+async function loadTeamMural(teamId) {
+  const el = document.getElementById('team-tab-content');
+  el.innerHTML = '<div class="text-center" style="padding:20px"><div class="spinner" style="width:20px;height:20px;border-width:2px;margin:auto"></div></div>';
+  const { data: activities } = await sb.from('team_activities').select('*').eq('team_id', teamId).order('created_at', { ascending: false }).limit(50);
+  const { profileMap } = teamDetailCache;
+  if (!activities || !activities.length) {
+    el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma atividade ainda</p><p class="text-secondary text-xs mt-8">Quando membros treinarem, estudarem ou completarem desafios, vai aparecer aqui</p></div>';
+    return;
+  }
+  el.innerHTML = activities.map(a => {
+    const p = profileMap[a.user_id] || {};
+    const name = esc(p.display_name || 'Usuario');
+    const avatar = p.avatar_emoji || '👤';
+    const d = a.data || {};
+    let icon = '📋', text = '';
+    if (a.type === 'workout') {
+      icon = '💪';
+      const dur = d.duration ? Math.round(d.duration / 60) : 0;
+      text = `Completou treino${d.name ? ' <b>' + esc(d.name) + '</b>' : ''} · ${dur} min`;
+      if (d.exercises && d.exercises.length) {
+        text += '<div class="mural-exercises" style="margin-top:4px;font-size:11px;color:var(--text-muted)">' + d.exercises.map(e => esc(e.name || e)).join(', ') + '</div>';
+      }
+    } else if (a.type === 'study') {
+      icon = '📚';
+      text = `Estudou <b>${d.minutes || 0} min</b>${d.subject ? ' de ' + esc(d.subject) : ''}`;
+    } else if (a.type === 'fast') {
+      icon = '⏱';
+      text = `Completou jejum de <b>${d.hours || 0}h</b>`;
+    } else if (a.type === 'challenge') {
+      icon = '🏆';
+      text = `Completou o desafio <b>${esc(d.title || '')}</b>`;
+    } else if (a.type === 'streak') {
+      icon = '🔥';
+      text = `Alcancou ofensiva de <b>${d.days || 0} dias</b> seguidos!`;
+    }
+    const timeAgo = getTimeAgo(a.created_at);
+    return `<div class="mural-item">
+      <div class="mural-avatar">${avatar}</div>
+      <div class="mural-body">
+        <div class="mural-user">${name} <span class="mural-type-icon">${icon}</span></div>
+        <div class="mural-text">${text}</div>
+        <div class="mural-time">${timeAgo}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function getTimeAgo(dateStr) {
+  const diff = (Date.now() - new Date(dateStr).getTime()) / 1000;
+  if (diff < 60) return 'agora';
+  if (diff < 3600) return Math.floor(diff / 60) + ' min atras';
+  if (diff < 86400) return Math.floor(diff / 3600) + 'h atras';
+  if (diff < 604800) return Math.floor(diff / 86400) + 'd atras';
+  return new Date(dateStr).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' });
+}
+
+async function postTeamActivity(type, data) {
+  if (!currentUser) return;
+  const { data: memberships } = await sb.from('team_members').select('team_id').eq('user_id', currentUser.id);
+  if (!memberships || !memberships.length) return;
+  const rows = memberships.map(m => ({ team_id: m.team_id, user_id: currentUser.id, type, data }));
+  await sb.from('team_activities').insert(rows).catch(() => {});
+}
+
+async function loadTeamAgenda(teamId) {
+  const el = document.getElementById('team-tab-content');
+  el.innerHTML = '<div class="text-center" style="padding:20px"><div class="spinner" style="width:20px;height:20px;border-width:2px;margin:auto"></div></div>';
+  const startDate = new Date(); startDate.setDate(startDate.getDate() - 1);
+  const endDate = new Date(); endDate.setDate(endDate.getDate() + 14);
+  const { data: events } = await sb.from('team_agenda').select('*').eq('team_id', teamId)
+    .gte('event_date', startDate.toISOString().slice(0, 10))
+    .lte('event_date', endDate.toISOString().slice(0, 10))
+    .order('event_date').order('event_time');
+  const { profileMap } = teamDetailCache;
+
+  let html = `<button class="btn btn-primary w-full mb-12" onclick="openAddAgendaEvent('${teamId}')">+ Novo evento</button>`;
+  if (!events || !events.length) {
+    html += '<div class="empty-state"><p class="text-secondary">Nenhum evento na agenda</p></div>';
+  } else {
+    const grouped = {};
+    events.forEach(e => {
+      if (!grouped[e.event_date]) grouped[e.event_date] = [];
+      grouped[e.event_date].push(e);
+    });
+    Object.keys(grouped).sort().forEach(date => {
+      const dayLabel = new Date(date + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' });
+      const isToday = date === today();
+      html += `<div class="agenda-day"><div class="agenda-day-header">${isToday ? '📌 Hoje' : dayLabel}</div>`;
+      grouped[date].forEach(e => {
+        const p = profileMap[e.created_by] || {};
+        const canDelete = e.created_by === currentUser.id || teamDetailCache.isOwner;
+        html += `<div class="agenda-event">
+          <span class="agenda-event-time">${e.event_time || '--:--'}</span>
+          <span class="agenda-event-title">${esc(e.title)}</span>
+          <span class="agenda-event-author">${esc(p.display_name || '?')}</span>
+          ${canDelete ? `<button style="background:none;border:none;color:var(--danger);font-size:14px;cursor:pointer;padding:2px" onclick="deleteAgendaEvent('${e.id}','${teamId}')">✕</button>` : ''}
+        </div>`;
+      });
+      html += '</div>';
+    });
+  }
+  el.innerHTML = html;
+}
+
+function openAddAgendaEvent(teamId) {
+  const el = document.getElementById('team-tab-content');
+  const existing = el.innerHTML;
+  const todayStr = today();
+  el.insertAdjacentHTML('afterbegin', `
+    <div class="card mb-12" id="add-agenda-form">
+      <h3 class="mb-8">Novo evento</h3>
+      <div class="input-group"><label>Titulo</label><input type="text" id="agenda-title" placeholder="Ex: Treino em grupo"></div>
+      <div class="flex gap-8">
+        <div class="input-group" style="flex:1"><label>Data</label><input type="date" id="agenda-date" value="${todayStr}"></div>
+        <div class="input-group" style="flex:1"><label>Hora</label><input type="time" id="agenda-time" value="08:00"></div>
+      </div>
+      <div class="flex gap-8">
+        <button class="btn btn-primary" style="flex:1" onclick="saveAgendaEvent('${teamId}')">Salvar</button>
+        <button class="btn" style="flex:1" onclick="document.getElementById('add-agenda-form').remove()">Cancelar</button>
+      </div>
+    </div>
+  `);
+}
+
+async function saveAgendaEvent(teamId) {
+  const title = document.getElementById('agenda-title').value.trim();
+  if (!title) { alert('Titulo obrigatorio'); return; }
+  const date = document.getElementById('agenda-date').value;
+  const time = document.getElementById('agenda-time').value;
+  const { error } = await sb.from('team_agenda').insert({ team_id: teamId, title, event_date: date, event_time: time, created_by: currentUser.id });
+  if (error) { alert('Erro: ' + error.message); return; }
+  loadTeamAgenda(teamId);
+}
+
+async function deleteAgendaEvent(eventId, teamId) {
+  await sb.from('team_agenda').delete().eq('id', eventId);
+  loadTeamAgenda(teamId);
+}
+
+async function loadTeamWorkouts(teamId) {
+  const el = document.getElementById('team-tab-content');
+  el.innerHTML = '<div class="text-center" style="padding:20px"><div class="spinner" style="width:20px;height:20px;border-width:2px;margin:auto"></div></div>';
+  const { data: workouts } = await sb.from('team_shared_workouts').select('*').eq('team_id', teamId).order('created_at', { ascending: false });
+  const { profileMap } = teamDetailCache;
+
+  let html = `<button class="btn btn-primary w-full mb-12" onclick="openAddSharedWorkout('${teamId}')">+ Novo treino</button>`;
+  if (!workouts || !workouts.length) {
+    html += '<div class="empty-state"><p class="text-secondary">Nenhum treino compartilhado</p><p class="text-secondary text-xs mt-8">Crie treinos para a equipe usar</p></div>';
+  } else {
+    html += workouts.map(w => {
+      const p = profileMap[w.created_by] || {};
+      const exCount = (w.exercises || []).length;
+      return `<div class="shared-workout-card" onclick="openModal('shared-workout-detail','${w.id}','${teamId}')">
+        <div class="shared-workout-name">${esc(w.name)}</div>
+        <div class="shared-workout-meta">${exCount} exercicio${exCount !== 1 ? 's' : ''} · por ${esc(p.display_name || '?')}</div>
+        ${w.description ? '<div class="shared-workout-exercises">' + esc(w.description) + '</div>' : ''}
+      </div>`;
+    }).join('');
+  }
+  el.innerHTML = html;
+}
+
+function openAddSharedWorkout(teamId) {
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <h2 class="mb-12">Novo treino compartilhado</h2>
+    <div class="input-group"><label>Nome do treino</label><input type="text" id="sw-name" placeholder="Ex: Costas e Biceps"></div>
+    <div class="input-group"><label>Descricao (opcional)</label><input type="text" id="sw-desc" placeholder="Ex: Treino pesado para hipertrofia"></div>
+    <h3 class="mb-8 mt-12">Exercicios</h3>
+    <div id="sw-exercises-list"></div>
+    <button class="btn w-full mb-12" onclick="addSharedWorkoutExercise()">+ Exercicio</button>
+    <div class="flex gap-8">
+      <button class="btn btn-primary" style="flex:1" onclick="saveSharedWorkout('${teamId}')">Salvar treino</button>
+      <button class="btn" style="flex:1" onclick="showTeamDetail('${teamId}')">Voltar</button>
+    </div>
+  `;
+  addSharedWorkoutExercise();
+}
+
+let swExerciseCount = 0;
+function addSharedWorkoutExercise() {
+  const i = swExerciseCount++;
+  document.getElementById('sw-exercises-list').insertAdjacentHTML('beforeend', `
+    <div class="card mb-8" id="sw-ex-${i}" style="padding:10px">
+      <div class="input-group mb-4"><input type="text" id="sw-ex-name-${i}" placeholder="Nome do exercicio"></div>
+      <div class="flex gap-8">
+        <div class="input-group" style="flex:1"><label style="font-size:10px">Series</label><input type="number" id="sw-ex-sets-${i}" value="3" min="1"></div>
+        <div class="input-group" style="flex:1"><label style="font-size:10px">Reps</label><input type="number" id="sw-ex-reps-${i}" value="12" min="1"></div>
+        <button style="background:none;border:none;color:var(--danger);font-size:18px;cursor:pointer;align-self:flex-end;padding:4px" onclick="document.getElementById('sw-ex-${i}').remove()">✕</button>
+      </div>
+    </div>
+  `);
+}
+
+async function saveSharedWorkout(teamId) {
+  const name = document.getElementById('sw-name').value.trim();
+  if (!name) { alert('Nome obrigatorio'); return; }
+  const desc = document.getElementById('sw-desc').value.trim();
+  const exercises = [];
+  document.querySelectorAll('[id^="sw-ex-name-"]').forEach(el => {
+    const idx = el.id.replace('sw-ex-name-', '');
+    const n = el.value.trim();
+    if (!n) return;
+    exercises.push({
+      name: n,
+      sets: parseInt(document.getElementById('sw-ex-sets-' + idx)?.value) || 3,
+      reps: parseInt(document.getElementById('sw-ex-reps-' + idx)?.value) || 12
+    });
+  });
+  const { error } = await sb.from('team_shared_workouts').insert({
+    team_id: teamId, name, description: desc, exercises, created_by: currentUser.id
+  });
+  if (error) { alert('Erro: ' + error.message); return; }
+  swExerciseCount = 0;
+  showTeamDetail(teamId);
+}
+
+async function showSharedWorkoutDetail(workoutId, teamId) {
+  const { data: w } = await sb.from('team_shared_workouts').select('*').eq('id', workoutId).single();
+  if (!w) return;
+  const { profileMap, isOwner } = teamDetailCache;
+  const p = profileMap[w.created_by] || {};
+  const canEdit = w.created_by === currentUser.id || isOwner;
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <h2 class="mb-4">${esc(w.name)}</h2>
+    <p class="text-secondary text-sm mb-12">Criado por ${esc(p.display_name || '?')}</p>
+    ${w.description ? '<p class="text-secondary text-sm mb-12">' + esc(w.description) + '</p>' : ''}
+    <h3 class="mb-8">Exercicios</h3>
+    ${(w.exercises || []).map(e => `
+      <div class="agenda-event mb-4">
+        <span style="flex:1;font-weight:600">${esc(e.name)}</span>
+        <span class="text-secondary text-xs">${e.sets}x${e.reps}</span>
+      </div>
+    `).join('') || '<p class="text-secondary text-sm">Nenhum exercicio</p>'}
+    <div class="flex gap-8 mt-12">
+      <button class="btn btn-primary" style="flex:1" onclick="useSharedWorkout(${JSON.stringify(w.exercises || []).replace(/"/g, '&quot;')})">Usar no meu treino</button>
+      ${canEdit ? `<button class="btn btn-danger" style="flex:1" onclick="deleteSharedWorkout('${w.id}','${teamId}')">Deletar</button>` : ''}
+    </div>
+    <button class="btn w-full mt-8" onclick="showTeamDetail('${teamId}')">Voltar</button>
+  `;
+}
+
+function useSharedWorkout(exercises) {
+  if (!exercises || !exercises.length) return;
+  exercises.forEach(e => {
+    currentExercises.push({ name: e.name, sets: e.sets, reps: e.reps, weight: 0, notes: '' });
+  });
+  closeModal({ target: document.getElementById('modal-overlay') });
+  navigate('treino');
+  renderCurrentExercises();
+  showToast('Exercicios adicionados ao treino!', 'success');
+}
+
+async function deleteSharedWorkout(wid, teamId) {
+  if (!confirm('Deletar este treino compartilhado?')) return;
+  await sb.from('team_shared_workouts').delete().eq('id', wid);
+  showTeamDetail(teamId);
+}
+
+async function loadTeamChallengesTab(teamId) {
+  const el = document.getElementById('team-tab-content');
+  const { data: challenges } = await sb.from('team_challenges').select('*').eq('team_id', teamId);
+  if (!challenges || !challenges.length) {
+    el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhum desafio</p></div>';
+    return;
+  }
+  el.innerHTML = challenges.map(c => `
+    <div class="challenge-card">
+      <div class="challenge-header"><span class="challenge-type">${challengeTypeLabel(c.type)}</span><span class="challenge-target">Meta: ${c.target_value}</span></div>
+      <p style="font-weight:600;font-size:14px">${esc(c.title)}</p>
+      <p class="text-secondary text-xs">${formatDate(c.start_date)} - ${formatDate(c.end_date)}</p>
+    </div>
+  `).join('');
+}
+
+async function loadTeamMembersTab(teamId) {
+  const { memberIds, profileMap, roleMap, isOwner } = teamDetailCache;
   const { data: requests } = isOwner ? await sb.from('team_requests').select('id, user_id').eq('team_id', teamId).eq('status', 'pending') : { data: [] };
   let reqProfiles = {};
   if (requests && requests.length) {
     const { data: rp } = await sb.from('user_profiles').select('*').in('user_id', requests.map(r => r.user_id));
     (rp || []).forEach(p => reqProfiles[p.user_id] = p);
   }
-  const { data: challenges } = await sb.from('team_challenges').select('*').eq('team_id', teamId);
-  const body = document.getElementById('modal-body');
-  body.innerHTML = `
-    <h2 class="mb-4">${esc(team.name)}</h2>
-    <p class="text-secondary text-sm mb-12">#${team.team_tag} · ${memberIds.length} membros</p>
-    ${team.description ? '<p class="text-secondary text-sm mb-12">' + esc(team.description) + '</p>' : ''}
-    ${requests && requests.length ? '<h3 class="mb-8">Pedidos de entrada</h3>' + requests.map(r => {
+  const el = document.getElementById('team-tab-content');
+  let html = '';
+  if (requests && requests.length) {
+    html += '<h3 class="mb-8">Pedidos de entrada</h3>' + requests.map(r => {
       const p = reqProfiles[r.user_id] || {};
       return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'}</div></div><div class="friend-actions"><button class="btn-accept" onclick="acceptTeamRequest('${r.id}','${teamId}')">Aceitar</button><button class="btn-reject" onclick="rejectTeamRequest('${r.id}','${teamId}')">Recusar</button></div></div>`;
-    }).join('') : ''}
-    <h3 class="mb-8 mt-12">Membros</h3>
-    ${memberIds.map(uid => {
-      const p = profileMap[uid] || {};
-      const role = roleMap[uid];
-      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'} · ${role === 'owner' ? 'Dono' : role === 'admin' ? 'Admin' : 'Membro'}</div></div></div>`;
-    }).join('')}
-    ${challenges && challenges.length ? '<h3 class="mb-8 mt-12">Desafios</h3>' + challenges.map(c => `
-      <div class="challenge-card">
-        <div class="challenge-header"><span class="challenge-type">${challengeTypeLabel(c.type)}</span><span class="challenge-target">Meta: ${c.target_value}</span></div>
-        <p style="font-weight:600;font-size:14px">${esc(c.title)}</p>
-        <p class="text-secondary text-xs">${formatDate(c.start_date)} - ${formatDate(c.end_date)}</p>
+    }).join('');
+  }
+  html += '<h3 class="mb-8 mt-12">Membros</h3>';
+  html += memberIds.map(uid => {
+    const p = profileMap[uid] || {};
+    const role = roleMap[uid];
+    return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'} · ${role === 'owner' ? 'Dono' : role === 'admin' ? 'Admin' : 'Membro'}</div></div></div>`;
+  }).join('');
+  el.innerHTML = html;
+}
+
+function showOfensivaModal() {
+  const streak = calculateStreak();
+  const body = document.getElementById('modal-body');
+  const weekDays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab'];
+  const todayDate = new Date();
+  const startOfWeek = new Date(todayDate);
+  startOfWeek.setDate(todayDate.getDate() - todayDate.getDay());
+
+  let weekHtml = '';
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(startOfWeek);
+    d.setDate(startOfWeek.getDate() + i);
+    const ds = d.toISOString().slice(0, 10);
+    const done = state.streakDays.includes(ds);
+    const isToday = ds === today();
+    weekHtml += `<div class="ofensiva-day">
+      <div class="ofensiva-day-label">${weekDays[i]}</div>
+      <div class="ofensiva-day-circle ${done ? 'done' : ''} ${isToday ? 'today' : ''}">${done ? '🔥' : isToday ? '•' : ''}</div>
+    </div>`;
+  }
+
+  const milestones = [
+    { days: 3, label: 'Foco de 3 dias', icon: '⭐' },
+    { days: 7, label: 'Semana perfeita', icon: '🌟' },
+    { days: 14, label: 'Duas semanas', icon: '💫' },
+    { days: 30, label: 'Mes consistente', icon: '🏅' },
+    { days: 50, label: 'Meio centenario', icon: '🥇' },
+    { days: 100, label: 'Lenda', icon: '👑' },
+    { days: 365, label: 'Um ano inteiro', icon: '🏆' },
+  ];
+
+  body.innerHTML = `
+    <div class="ofensiva-modal">
+      <div class="ofensiva-big">
+        <div style="font-size:48px;margin-bottom:4px" class="streak-flame">🔥</div>
+        <div class="ofensiva-num">${streak}</div>
+        <div class="ofensiva-label">dia${streak !== 1 ? 's' : ''} de ofensiva</div>
       </div>
-    `).join('') : ''}
-    <div class="flex gap-8 mt-12" style="flex-wrap:wrap">
-      ${isOwner ? `<button class="btn btn-primary" style="flex:1" onclick="closeModal({target:document.getElementById('modal-overlay')});openModal('create-challenge','${teamId}')">+ Desafio</button>` : ''}
-      ${isOwner ? `<button class="btn btn-danger" style="flex:1" onclick="deleteTeam('${teamId}')">Deletar equipe</button>` : ''}
-      ${!isOwner ? `<button class="btn btn-danger" style="flex:1" onclick="leaveTeam('${teamId}')">Sair da equipe</button>` : ''}
+      <p class="text-secondary text-xs text-center mb-12">Complete 2+ atividades por dia para manter</p>
+      <div class="ofensiva-week">${weekHtml}</div>
+      <div class="ofensiva-milestones">
+        <h3 class="mb-8" style="font-size:13px">Marcos</h3>
+        ${milestones.map(m => `
+          <div class="ofensiva-milestone">
+            <div class="ofensiva-milestone-icon ${streak >= m.days ? 'earned' : ''}">${m.icon}</div>
+            <div class="ofensiva-milestone-text">${m.label} <span class="text-muted text-xs">(${m.days} dias)</span></div>
+            ${streak >= m.days ? '<span class="ofensiva-milestone-check">✓</span>' : `<span class="text-muted text-xs">${Math.max(0, m.days - streak)} restam</span>`}
+          </div>
+        `).join('')}
+      </div>
     </div>
   `;
   document.getElementById('modal-overlay').classList.add('open');
@@ -4559,6 +4982,9 @@ async function rejectTeamRequest(requestId, teamId) {
 
 async function deleteTeam(teamId) {
   if (!confirm('Tem certeza que quer deletar essa equipe? Isso nao pode ser desfeito.')) return;
+  await sb.from('team_activities').delete().eq('team_id', teamId);
+  await sb.from('team_agenda').delete().eq('team_id', teamId);
+  await sb.from('team_shared_workouts').delete().eq('team_id', teamId);
   await sb.from('challenge_progress').delete().in('challenge_id',
     (await sb.from('team_challenges').select('id').eq('team_id', teamId)).data?.map(c => c.id) || []);
   await sb.from('team_challenges').delete().eq('team_id', teamId);
