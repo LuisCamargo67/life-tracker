@@ -99,7 +99,7 @@ html, body {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 16px 16px 100px;
+  padding: max(40px, env(safe-area-inset-top)) 16px 80px;
   display: none;
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar) transparent;
@@ -121,7 +121,7 @@ html, body {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid var(--border);
-  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  padding: 4px 0 max(4px, env(safe-area-inset-bottom));
   z-index: 100;
 }
 .nav-item {
@@ -129,8 +129,8 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 6px 0;
+  gap: 2px;
+  padding: 3px 0;
   background: none;
   border: none;
   color: var(--text-muted);
@@ -140,7 +140,7 @@ html, body {
   min-width: 0;
 }
 .nav-item.active { color: var(--accent); }
-.nav-item svg { width: 18px; height: 18px; }
+.nav-item svg { width: 16px; height: 16px; }
 
 /* ── Typography ── */
 h1 { font: 700 26px/1.2 var(--font-display); letter-spacing: -0.02em; }
