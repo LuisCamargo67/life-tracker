@@ -892,6 +892,7 @@ textarea { resize: vertical; min-height: 60px; }
   transition: all 0.15s;
 }
 .schedule-chip.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+.badge { display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:500; background:var(--accent-dim); color:var(--accent); }
 .schedule-week-grid { display: flex; flex-direction: column; gap: 8px; }
 .schedule-day-card {
   background: var(--bg-card);
@@ -1599,6 +1600,7 @@ textarea { resize: vertical; min-height: 60px; }
   <div class="tabs">
     <button class="tab active" onclick="switchTrainTab('workout',this)">Treino</button>
     <button class="tab" onclick="switchTrainTab('agenda',this)">Agenda</button>
+    <button class="tab" onclick="switchTrainTab('ai',this)">IA</button>
     <button class="tab" onclick="switchTrainTab('exercises',this)">Pastas</button>
     <button class="tab" onclick="switchTrainTab('library',this)">Biblioteca</button>
     <button class="tab" onclick="switchTrainTab('stats',this)">Graficos</button>
@@ -1706,6 +1708,111 @@ textarea { resize: vertical; min-height: 60px; }
   <!-- Training history -->
   <div id="train-history-tab" class="hidden">
     <div id="train-history-list"></div>
+  </div>
+
+  <!-- AI Workout Generator tab -->
+  <div id="train-ai-tab" class="hidden">
+    <div class="card" style="text-align:center;padding:20px">
+      <div style="font-size:32px;margin-bottom:8px">🤖</div>
+      <h3 style="margin:0 0 4px">Assistente de Treino</h3>
+      <p class="text-secondary text-sm">Gere uma rotina de treino personalizada automaticamente</p>
+    </div>
+
+    <div class="card" id="ai-wizard">
+      <h3 class="mb-12">Monte sua rotina</h3>
+
+      <div class="input-group">
+        <label>Dias por semana</label>
+        <div class="flex gap-8" id="ai-days-row" style="flex-wrap:wrap">
+          <button class="schedule-chip" onclick="aiSelectDays(2)">2</button>
+          <button class="schedule-chip" onclick="aiSelectDays(3)">3</button>
+          <button class="schedule-chip active" onclick="aiSelectDays(4)">4</button>
+          <button class="schedule-chip" onclick="aiSelectDays(5)">5</button>
+          <button class="schedule-chip" onclick="aiSelectDays(6)">6</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Objetivo</label>
+        <select id="ai-goal">
+          <option value="hipertrofia">Hipertrofia (ganho muscular)</option>
+          <option value="forca">Forca (cargas pesadas)</option>
+          <option value="emagrecimento">Emagrecimento (queima de gordura)</option>
+          <option value="condicionamento">Condicionamento fisico geral</option>
+          <option value="resistencia">Resistencia muscular</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Nivel</label>
+        <select id="ai-level">
+          <option value="iniciante">Iniciante (0-6 meses)</option>
+          <option value="intermediario">Intermediario (6 meses - 2 anos)</option>
+          <option value="avancado">Avancado (2+ anos)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Duracao por sessao</label>
+        <select id="ai-duration">
+          <option value="30">30 minutos (rapido)</option>
+          <option value="45">45 minutos</option>
+          <option value="60" selected>60 minutos</option>
+          <option value="90">90 minutos (longo)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Incluir cardio?</label>
+        <select id="ai-cardio">
+          <option value="no">Nao</option>
+          <option value="light">Leve (5-10 min aquecimento)</option>
+          <option value="moderate" selected>Moderado (10-15 min no final)</option>
+          <option value="heavy">Intenso (sessoes dedicadas)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>Foco especial (opcional)</label>
+        <select id="ai-focus">
+          <option value="">Equilibrado</option>
+          <option value="peito">Mais peito</option>
+          <option value="costas">Mais costas</option>
+          <option value="pernas">Mais pernas</option>
+          <option value="bracos">Mais bracos</option>
+          <option value="ombros">Mais ombros</option>
+          <option value="gluteos">Mais gluteos</option>
+          <option value="abdomen">Mais abdomen</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary w-full" onclick="generateAIWorkout()" style="margin-top:12px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:6px"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Gerar rotina de treino
+      </button>
+    </div>
+
+    <div id="ai-result" class="hidden"></div>
+
+    <!-- Chat style input -->
+    <div class="card" style="margin-top:12px">
+      <h3 class="mb-8">Ou descreva o que voce quer</h3>
+      <p class="text-secondary text-xs mb-12">Ex: "treino de 5 dias focado em pernas", "treino rapido de 30 min para iniciante", "divisao push pull legs"</p>
+      <div class="flex gap-8">
+        <input type="text" id="ai-chat-input" placeholder="Descreva seu treino ideal..." style="flex:1" onkeydown="if(event.key==='Enter')parseAIChat()">
+        <button class="btn btn-primary" onclick="parseAIChat()">Enviar</button>
+      </div>
+    </div>
+
+    <!-- Quick suggestions -->
+    <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px">
+      <button class="schedule-chip" onclick="aiQuick('treino full body 3x semana para iniciante')">Full Body 3x</button>
+      <button class="schedule-chip" onclick="aiQuick('push pull legs 6 dias')">PPL 6 dias</button>
+      <button class="schedule-chip" onclick="aiQuick('upper lower 4 dias intermediario')">Upper/Lower 4x</button>
+      <button class="schedule-chip" onclick="aiQuick('treino rapido 30 min')">Rapido 30min</button>
+      <button class="schedule-chip" onclick="aiQuick('treino para emagrecer 5 dias')">Emagrecer 5x</button>
+      <button class="schedule-chip" onclick="aiQuick('treino de forca pesado 4 dias')">Forca 4x</button>
+    </div>
   </div>
 </div>
 
@@ -2872,7 +2979,7 @@ let restSeconds = 90;
 function switchTrainTab(tab, btn) {
   document.querySelectorAll('#page-treino > .tabs:first-of-type .tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-  ['workout','agenda','exercises','library','stats','history'].forEach(t => {
+  ['workout','agenda','exercises','library','stats','history','ai'].forEach(t => {
     const el = document.getElementById('train-' + t + '-tab');
     if (el) el.classList.toggle('hidden', tab !== t);
   });
@@ -4537,6 +4644,327 @@ function addFolderExercise(fi) {
   persist();
   closeModal({ target: document.getElementById('modal-overlay') });
   renderFolders();
+}
+
+// ══════════ AI WORKOUT GENERATOR ══════════
+let aiSelectedDays = 4;
+
+function aiSelectDays(n) {
+  aiSelectedDays = n;
+  document.querySelectorAll('#ai-days-row .schedule-chip').forEach(b => {
+    b.classList.toggle('active', +b.textContent === n);
+  });
+}
+
+function aiQuick(text) {
+  document.getElementById('ai-chat-input').value = text;
+  parseAIChat();
+}
+
+function parseAIChat() {
+  const input = document.getElementById('ai-chat-input').value.trim().toLowerCase();
+  if (!input) return;
+
+  const daysMatch = input.match(/(\d)\s*(x|dias|vezes)/);
+  if (daysMatch) aiSelectedDays = Math.max(2, Math.min(6, +daysMatch[1]));
+
+  const goalEl = document.getElementById('ai-goal');
+  if (input.includes('emagrec') || input.includes('perder peso') || input.includes('queima') || input.includes('definic')) goalEl.value = 'emagrecimento';
+  else if (input.includes('forc') || input.includes('pesado') || input.includes('powerl')) goalEl.value = 'forca';
+  else if (input.includes('condicion') || input.includes('funcional')) goalEl.value = 'condicionamento';
+  else if (input.includes('resist')) goalEl.value = 'resistencia';
+  else goalEl.value = 'hipertrofia';
+
+  const levelEl = document.getElementById('ai-level');
+  if (input.includes('iniciant') || input.includes('comecan')) levelEl.value = 'iniciante';
+  else if (input.includes('avanc') || input.includes('expert') || input.includes('pro')) levelEl.value = 'avancado';
+  else levelEl.value = 'intermediario';
+
+  const durEl = document.getElementById('ai-duration');
+  const durMatch = input.match(/(\d{2,3})\s*min/);
+  if (durMatch) {
+    const m = +durMatch[1];
+    if (m <= 30) durEl.value = '30';
+    else if (m <= 45) durEl.value = '45';
+    else if (m <= 60) durEl.value = '60';
+    else durEl.value = '90';
+  }
+
+  const focusEl = document.getElementById('ai-focus');
+  if (input.includes('perna') || input.includes('leg')) focusEl.value = 'pernas';
+  else if (input.includes('peito') || input.includes('chest')) focusEl.value = 'peito';
+  else if (input.includes('costa') || input.includes('back')) focusEl.value = 'costas';
+  else if (input.includes('brac') || input.includes('arm')) focusEl.value = 'bracos';
+  else if (input.includes('ombro') || input.includes('shoulder')) focusEl.value = 'ombros';
+  else if (input.includes('glut') || input.includes('bum')) focusEl.value = 'gluteos';
+  else if (input.includes('abdom') || input.includes('core') || input.includes('barrig')) focusEl.value = 'abdomen';
+  else focusEl.value = '';
+
+  if (input.includes('ppl') || input.includes('push pull') || input.includes('push/pull')) {
+    aiSelectedDays = daysMatch ? aiSelectedDays : 6;
+  } else if (input.includes('upper') || input.includes('lower')) {
+    aiSelectedDays = daysMatch ? aiSelectedDays : 4;
+  } else if (input.includes('full body') || input.includes('corpo inteiro')) {
+    aiSelectedDays = daysMatch ? aiSelectedDays : 3;
+  }
+
+  aiSelectDays(aiSelectedDays);
+  generateAIWorkout();
+  document.getElementById('ai-chat-input').value = '';
+}
+
+function getExercisesForMuscle(muscle, level, count) {
+  const cat = EXERCISE_LIBRARY.find(c => c.muscle === muscle);
+  if (!cat) return [];
+  let pool = cat.exercises;
+  if (level === 'iniciante') pool = pool.filter(e => e.level === 'iniciante' || e.level === 'intermediario');
+  else if (level === 'intermediario') pool = pool.filter(e => e.level !== 'avancado' || Math.random() > 0.5);
+
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
+}
+
+function generateAIWorkout() {
+  const days = aiSelectedDays;
+  const goal = document.getElementById('ai-goal').value;
+  const level = document.getElementById('ai-level').value;
+  const duration = +document.getElementById('ai-duration').value;
+  const cardio = document.getElementById('ai-cardio').value;
+  const focus = document.getElementById('ai-focus').value;
+
+  const splits = buildSplit(days, goal, focus);
+  const plan = [];
+
+  for (const day of splits) {
+    const exercises = [];
+    const exPerMuscle = getExPerMuscle(day.muscles.length, duration, goal);
+
+    for (const muscle of day.muscles) {
+      const isFocus = focus && muscleMatchesFocus(muscle, focus);
+      const count = isFocus ? exPerMuscle + 1 : exPerMuscle;
+      const exs = getExercisesForMuscle(muscle, level, count);
+      for (const ex of exs) {
+        const adjusted = adjustForGoal(ex, goal, level);
+        exercises.push(adjusted);
+      }
+    }
+
+    if (cardio !== 'no' && day.cardio) {
+      const cardioExs = getExercisesForMuscle('cardio', level, 1);
+      if (cardioExs.length) {
+        const c = { ...cardioExs[0] };
+        if (cardio === 'light') { c.sets = 1; c.reps = 1; c.notes = '5-10 min aquecimento'; }
+        else if (cardio === 'moderate') { c.sets = 1; c.reps = 1; c.notes = '10-15 min pos-treino'; }
+        else { c.sets = 1; c.reps = 1; c.notes = '20-30 min intenso'; }
+        exercises.push(c);
+      }
+    }
+
+    if (goal !== 'forca' || day.muscles.some(m => m === 'abdomen')) {
+      const absExs = getExercisesForMuscle('abdomen', level, 2);
+      if (absExs.length && !day.muscles.includes('abdomen')) {
+        exercises.push({ ...absExs[0], sets: 3, reps: 15, notes: 'finalizacao' });
+      }
+    }
+
+    plan.push({ name: day.name, exercises });
+  }
+
+  renderAIPlan(plan, { days, goal, level, duration, cardio, focus });
+}
+
+function buildSplit(days, goal, focus) {
+  if (days === 2) return [
+    { name: 'Treino A - Full Body', muscles: ['peito','costas','quadriceps','ombros','biceps','triceps'], cardio: true },
+    { name: 'Treino B - Full Body', muscles: ['costas','peito','posterior','gluteos','ombros','antebraco'], cardio: true },
+  ];
+  if (days === 3) {
+    if (goal === 'condicionamento' || goal === 'emagrecimento') return [
+      { name: 'Treino A - Full Body', muscles: ['peito','costas','quadriceps','ombros','abdomen'], cardio: true },
+      { name: 'Treino B - Full Body', muscles: ['costas','peito','posterior','gluteos','biceps','triceps'], cardio: true },
+      { name: 'Treino C - Full Body', muscles: ['ombros','quadriceps','posterior','panturrilha','abdomen'], cardio: true },
+    ];
+    return [
+      { name: 'Treino A - Push (empurrar)', muscles: ['peito','ombros','triceps'], cardio: false },
+      { name: 'Treino B - Pull (puxar)', muscles: ['costas','biceps','antebraco','trapezio'], cardio: false },
+      { name: 'Treino C - Legs (pernas)', muscles: ['quadriceps','posterior','gluteos','panturrilha'], cardio: true },
+    ];
+  }
+  if (days === 4) return [
+    { name: 'Treino A - Superior', muscles: ['peito','costas','ombros','biceps','triceps'], cardio: false },
+    { name: 'Treino B - Inferior', muscles: ['quadriceps','posterior','gluteos','panturrilha','abdomen'], cardio: true },
+    { name: 'Treino C - Superior', muscles: ['costas','peito','ombros','trapezio','antebraco'], cardio: false },
+    { name: 'Treino D - Inferior', muscles: ['posterior','quadriceps','gluteos','panturrilha','abdomen'], cardio: true },
+  ];
+  if (days === 5) return [
+    { name: 'Treino A - Peito + Triceps', muscles: ['peito','triceps'], cardio: false },
+    { name: 'Treino B - Costas + Biceps', muscles: ['costas','biceps','antebraco'], cardio: false },
+    { name: 'Treino C - Pernas (Quadriceps)', muscles: ['quadriceps','panturrilha','abdomen'], cardio: true },
+    { name: 'Treino D - Ombros + Trapezio', muscles: ['ombros','trapezio'], cardio: false },
+    { name: 'Treino E - Pernas (Posterior) + Gluteos', muscles: ['posterior','gluteos','panturrilha','abdomen'], cardio: true },
+  ];
+  return [
+    { name: 'Treino A - Push', muscles: ['peito','ombros','triceps'], cardio: false },
+    { name: 'Treino B - Pull', muscles: ['costas','biceps','antebraco','trapezio'], cardio: false },
+    { name: 'Treino C - Legs', muscles: ['quadriceps','posterior','gluteos','panturrilha'], cardio: true },
+    { name: 'Treino D - Push', muscles: ['peito','ombros','triceps'], cardio: false },
+    { name: 'Treino E - Pull', muscles: ['costas','biceps','trapezio'], cardio: false },
+    { name: 'Treino F - Legs', muscles: ['posterior','quadriceps','gluteos','panturrilha','abdomen'], cardio: true },
+  ];
+}
+
+function getExPerMuscle(muscleCount, duration, goal) {
+  const totalEx = goal === 'forca' ? Math.floor(duration / 12) : Math.floor(duration / 8);
+  return Math.max(2, Math.min(5, Math.round(totalEx / muscleCount)));
+}
+
+function muscleMatchesFocus(muscle, focus) {
+  const map = {
+    peito: ['peito'], costas: ['costas'], pernas: ['quadriceps','posterior','gluteos','panturrilha'],
+    bracos: ['biceps','triceps','antebraco'], ombros: ['ombros','trapezio'],
+    gluteos: ['gluteos','posterior'], abdomen: ['abdomen']
+  };
+  return (map[focus] || []).includes(muscle);
+}
+
+function adjustForGoal(ex, goal, level) {
+  const e = { ...ex };
+  if (goal === 'forca') {
+    e.sets = level === 'avancado' ? 5 : 4;
+    e.reps = Math.min(6, e.reps);
+  } else if (goal === 'emagrecimento' || goal === 'resistencia') {
+    e.sets = 3;
+    e.reps = Math.max(15, e.reps);
+  } else if (goal === 'condicionamento') {
+    e.sets = 3;
+    e.reps = 12;
+  }
+  if (level === 'iniciante') e.sets = Math.min(3, e.sets);
+  e.weight = 0;
+  e.notes = '';
+  return e;
+}
+
+function renderAIPlan(plan, config) {
+  const el = document.getElementById('ai-result');
+  el.classList.remove('hidden');
+
+  const goalLabels = { hipertrofia: 'Hipertrofia', forca: 'Forca', emagrecimento: 'Emagrecimento', condicionamento: 'Condicionamento', resistencia: 'Resistencia' };
+  const levelLabels = { iniciante: 'Iniciante', intermediario: 'Intermediario', avancado: 'Avancado' };
+
+  let totalEx = 0;
+  plan.forEach(d => totalEx += d.exercises.length);
+
+  el.innerHTML = `
+    <div class="card" style="border-left:3px solid var(--accent);margin-top:12px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <span style="font-size:20px">✨</span>
+        <h3 style="margin:0">Rotina gerada com sucesso!</h3>
+      </div>
+      <div class="flex gap-8" style="flex-wrap:wrap;margin-bottom:12px">
+        <span class="badge">${config.days} dias/semana</span>
+        <span class="badge">${goalLabels[config.goal]}</span>
+        <span class="badge">${levelLabels[config.level]}</span>
+        <span class="badge">${config.duration} min</span>
+        <span class="badge">${totalEx} exercicios</span>
+      </div>
+      <button class="btn btn-primary w-full" onclick="saveAIPlanToFolders()" style="margin-bottom:8px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+        Salvar como pastas de treino
+      </button>
+      <button class="btn btn-secondary w-full" onclick="saveAIPlanAsSchedule()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Salvar e criar agenda semanal
+      </button>
+    </div>
+
+    ${plan.map((day, di) => `
+      <div class="card" style="margin-top:8px" id="ai-day-${di}">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3 style="margin:0;font-size:14px">${esc(day.name)}</h3>
+          <span class="text-secondary text-xs">${day.exercises.length} exercicios</span>
+        </div>
+        ${day.exercises.map((ex, ei) => `
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border)">
+            <span style="color:var(--accent);font-weight:600;font-size:12px;min-width:20px">${ei + 1}.</span>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:13px;font-weight:500">${esc(ex.name)}</div>
+              <div class="text-secondary" style="font-size:11px">${ex.sets} series x ${ex.reps} reps${ex.notes ? ' · ' + esc(ex.notes) : ''}</div>
+            </div>
+            <button class="btn-icon" style="width:24px;height:24px;flex-shrink:0" onclick="swapAIExercise(${di},${ei})" title="Trocar exercicio">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+            </button>
+          </div>
+        `).join('')}
+      </div>
+    `).join('')}
+
+    <div class="card text-center" style="margin-top:12px;padding:16px">
+      <button class="btn btn-primary" onclick="generateAIWorkout()" style="margin-bottom:8px">🔄 Gerar nova rotina</button>
+      <p class="text-secondary text-xs">Cada geracao seleciona exercicios diferentes</p>
+    </div>
+  `;
+
+  window._aiPlan = plan;
+  window._aiConfig = config;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function swapAIExercise(dayIdx, exIdx) {
+  if (!window._aiPlan) return;
+  const day = window._aiPlan[dayIdx];
+  const ex = day.exercises[exIdx];
+  const cat = EXERCISE_LIBRARY.find(c => c.exercises.some(e => e.name === ex.name));
+  if (!cat) return;
+  const usedNames = day.exercises.map(e => e.name);
+  const pool = cat.exercises.filter(e => !usedNames.includes(e.name));
+  if (!pool.length) { showToast('Nenhum exercicio alternativo disponivel', 'info'); return; }
+  const newEx = pool[Math.floor(Math.random() * pool.length)];
+  const adjusted = adjustForGoal(newEx, window._aiConfig.goal, window._aiConfig.level);
+  day.exercises[exIdx] = adjusted;
+  renderAIPlan(window._aiPlan, window._aiConfig);
+  showToast(`Trocado para: ${adjusted.name}`, 'success');
+}
+
+function saveAIPlanToFolders() {
+  if (!window._aiPlan) return;
+  const existing = state.trainingFolders.map(f => f.name);
+  for (const day of window._aiPlan) {
+    let folderName = day.name;
+    if (existing.includes(folderName)) folderName = day.name + ' (IA)';
+    const exercises = day.exercises.map(ex => ({
+      name: ex.name, sets: ex.sets, reps: ex.reps, weight: ex.weight || 0, notes: ex.notes || ''
+    }));
+    state.trainingFolders.push({ name: folderName, exercises });
+    existing.push(folderName);
+  }
+  persist();
+  showToast(`${window._aiPlan.length} pastas de treino criadas!`, 'success');
+  renderFolders();
+}
+
+function saveAIPlanAsSchedule() {
+  if (!window._aiPlan) return;
+  saveAIPlanToFolders();
+
+  const dayMap = { 2: [1,3], 3: [1,3,5], 4: [1,2,4,5], 5: [1,2,3,4,5], 6: [1,2,3,4,5,6] };
+  const slots = dayMap[window._aiConfig.days] || [1,2,3,4,5];
+  const days = [null, null, null, null, null, null, null];
+  window._aiPlan.forEach((day, i) => {
+    if (i < slots.length) {
+      let folderName = day.name;
+      const folder = state.trainingFolders.find(f => f.name === folderName || f.name === folderName + ' (IA)');
+      if (folder) days[slots[i]] = folder.name;
+    }
+  });
+
+  state.trainSchedules.push({
+    name: 'Rotina IA - ' + new Date().toLocaleDateString('pt-BR'),
+    days: days,
+    active: state.trainSchedules.length === 0
+  });
+  persist();
+  showToast('Agenda semanal criada!', 'success');
 }
 
 // ══════════ DATA EXPORT / CLEAR ══════════
