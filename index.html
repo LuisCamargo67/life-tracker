@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Life Tracker</title>
+<meta name="claude:search" content="Aplicativo de celular para acompanhar estudos, jejum, treino, dinheiro guardado e amigos em um só lugar. A pessoa cronometra estudos e treinos, monta pastas de treino com mais de 1.700 exercícios, cada um com um boneco 3D animado que mostra o movimento, e vê gráficos do progresso. Tema escuro preto e roxo ou tema claro, com menu embaixo. Também: life tracker, app de hábitos, diário de treino, biblioteca de exercícios de academia, planner de estudos.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Life Tracker">
@@ -5736,7 +5737,7 @@ function exClick(b, e) {
   else if (a === 'create') openModal('ex-create', b.q.trim(), b.view === 'cat' ? b.cat : '');
   else if (!ex) return;
   else if (a === 'star') exToggleFav(ex.name);
-  else if (a === 'del') exDeleteCustom(ex.name);
+  else if (a === 'del') openModal('ex-del', ex.name);
   else if (b.target) exPick(b, ex);
   else if (a === 'add') openModal('ex-dest', ex.name);
   else exDemo(ex.name, 'lib');
@@ -5795,11 +5796,19 @@ function exToggleFav(name) {
   exSync(name);
   if (exDemoNow.ex && exDemoNow.ex.name === name) exDemoButtons();
 }
-function exDeleteCustom(name) {
-  if (!confirm('Apagar "' + name + '" dos seus exercícios?')) return;
+let exDeleting = '';
+function exDeleteForm(name) {
+  exDeleting = name;
+  return `<h2>Apagar exercício?</h2>
+    <p class="text-secondary text-sm mb-12">"${esc(name)}" sai dos seus exercícios. Nas pastas em que ele já está, o nome continua.</p>
+    <div class="flex gap-8"><button type="button" class="btn btn-secondary" style="flex:1" onclick="closeModal()">Cancelar</button><button type="button" class="btn btn-danger" style="flex:1" onclick="exDeleteCustom()">Apagar</button></div>`;
+}
+function exDeleteCustom() {
+  const name = exDeleting;
   state.customExercises = state.customExercises.filter(c => c.name !== name);
   state.favExercises = (state.favExercises || []).filter(n => n !== name);
   persist();
+  closeModal();
   for (const b of Object.values(exBrowsers)) exRender(b);
 }
 function renderExerciseLibrary() {
@@ -9064,6 +9073,8 @@ function openModal(type) {
     body.innerHTML = exEditForm(arguments[1]);
   } else if (type === 'ex-dest') {
     body.innerHTML = exDestForm(arguments[1]);
+  } else if (type === 'ex-del') {
+    body.innerHTML = exDeleteForm(arguments[1]);
   } else if (type === 'ex-create') {
     body.innerHTML = exCreateForm(arguments[1], arguments[2]);
     exSimRender();
@@ -10726,6 +10737,29 @@ Chart.defaults.color = getComputedStyle(document.documentElement).getPropertyVal
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+// ══════════ VERSAO NOVA SEM PERDER O TREINO ══════════
+// Na copia do Claude a pagina recarrega quando sai uma versao nova: guarda o treino em andamento e os campos digitados
+const HOT_FIELDS = ['auth-email', 'study-subject-select', 'workout-notes', 'ai-goal', 'ai-level', 'ai-duration', 'ai-cardio', 'ai-focus', 'ai-chat-input', 'search-user-input', 'search-team-input'];
+function hotRestore(d) {
+  if (!d || !d.fields) return;
+  HOT_FIELDS.forEach((id, i) => { if (d.fields[i]) document.getElementById(id).value = d.fields[i]; });
+  if (d.days) aiSelectDays(d.days);
+  if (!d.seconds && !(d.exercises || []).length) return;
+  currentExercises = d.exercises || [];
+  workoutSeconds = d.seconds || 0;
+  updateWorkoutDisplay();
+  renderCurrentExercises();
+  if (!d.seconds) return;
+  toggleWorkout();
+  if (!d.running) toggleWorkout();
+}
+(() => {
+  const hot = window.claude && window.claude.hot;
+  if (!hot) return;
+  if (hot.snapshot) hot.snapshot(() => ({ fields: HOT_FIELDS.map(id => document.getElementById(id).value), days: aiSelectedDays, exercises: currentExercises, seconds: workoutSeconds, running: workoutRunning }));
+  if (hot.ready) hot.ready(hotRestore); else hotRestore(hot.data);
+})();
 </script>
 </body>
 </html>
