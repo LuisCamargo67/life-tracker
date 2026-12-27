@@ -5677,7 +5677,7 @@ function exThumb(x, cls = '', tap = true) {
   return tap ? `<button type="button" class="ex-th ${cls}" data-exdemo="${escAttr(ex.name)}" aria-label="Ver como fazer: ${escAttr(ex.name)}">${cv}</button>` : `<span class="ex-th ${cls}">${cv}</span>`;
 }
 // Instante do movimento que vira miniatura: quase sempre o ponto mais alto
-const EX_POSE = { 'burpee pu': 0.1, burpee: 0.3, tgu: 0.3, inch: 0.3 };
+const EX_POSE = { 'burpee pu': 0.1, burpee: 0.3, tgu: 0.3, inch: 0.3, pushup: 0.02 };
 const exPose = (f, def) => EX_POSE[f] || EX_POSE[f.split(' ')[0]] || (def.alt ? 0.25 : 0.5);
 const exThumbs = new Map(), exQueue = [], exWatchers = new WeakMap();
 let exPumping = false;
@@ -5702,7 +5702,10 @@ function exPump() {
   exPumping = true;
   const step = () => {
     const t0 = performance.now();
-    while (exQueue.length && performance.now() - t0 < 9) { const cv = exQueue.length > 16 ? exQueue.pop() : exQueue.shift(); if (cv.isConnected) exPaint(cv); } // rolou rapido: primeiro as que estao na tela
+    while (exQueue.length && performance.now() - t0 < 9) { // primeiro as que estao na tela agora
+      const i = exQueue.findIndex(cv => { const r = cv.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), cv = exQueue.splice(Math.max(0, i), 1)[0];
+      if (cv.isConnected) exPaint(cv);
+    }
     if (exQueue.length) requestAnimationFrame(step); else exPumping = false;
   };
   Fig.load().then(() => requestAnimationFrame(step)); // espera o corpo 3D chegar
@@ -6910,7 +6913,7 @@ void main(){vec4 q=vec4(0.),d=vec4(0.),q0=Q[int(bi.x+.5)*2];ad(bi.x,bw.x,q0,q,d)
 float l=length(q);q/=l;d/=l;vec3 r=p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p)+2.*(q.w*d.xyz-d.w*q.xyz+cross(q.xyz,d.xyz));vec3 m=n+2.*cross(q.xyz,cross(q.xyz,n)+q.w*n);
 r.x*=mx;m.x*=mx;vn=m;vq=r;va=a1;vb=a2;vec4 g=G[int(a1.x/4.+.01)];float k=mod(a1.x+.01,4.);vg=k<1.?g.x:k<2.?g.y:k<3.?g.z:g.w;vs=Ls*vec4(r+normalize(m)*.45,1.);gl_Position=M*vec4(r,1.);}`;
   const BF = DER => (DER ? '#extension GL_OES_standard_derivatives : enable\n' : '') + LIT + `varying vec3 vb;varying vec4 va;varying float vg;uniform vec3 H1,H2,Cs[7];uniform float fb;
-void main(){vec3 n=normalize(vn);float s=shade(),m=va.y,e=va.z,ao=va.w,g=vg,gl=20.,sp=.10,wr=.12;vec3 b;
+void main(){if(vq.y<-.9)discard;vec3 n=normalize(vn);float s=shade(),m=va.y,e=va.z,ao=va.w,g=vg,gl=20.,sp=.10,wr=.12;vec3 b;
 if(m<.5){b=Cs[0];float x=vb.x*vb.z,w=${DER ? 'fwidth(x)' : '.3'},f=abs(fract(x)-.5)*2.;f=mix(smoothstep(.0,.55,f),.8,smoothstep(.28,.7,w));
 b*=mix(1.,.90+.10*f,fb*step(.01,va.x)*smoothstep(.1,.7,e));vec3 hc=g<.5?mix(b,H1,g*2.):mix(H1,H2,g*2.-1.);hc*=mix(1.,.70+.30*f,step(.02,g)*smoothstep(.05,.6,e));b=mix(b,hc,step(.004,g));b*=mix(.40,1.,e);sp*=mix(1.,1.7,g);}
 else if(m<1.5){b=Cs[1];vec3 hc=g<.5?mix(Cs[0]*.40,H1*.46,g*2.):mix(H1*.46,H2*.86,g*2.-1.);float t=vb.x*8.,h=vb.y*8.;b=mix(b,hc,step(.004,g)*.94*smoothstep(3.,3.3,t)*smoothstep(2.,2.3,h)*smoothstep(.12,.34,e));b=mix(b,b*1.9+.03,smoothstep(2.35,2.5,t)*(1.-smoothstep(2.75,2.9,t)));b*=1.-.35*(smoothstep(1.4,1.5,h)*(1.-smoothstep(1.7,1.8,h)));gl=10.;sp=.035;wr=.12;}
@@ -9600,6 +9603,34 @@ const FigMoves = (() => {
     if (o.iso && o.hand && o.rot) return b({ ...o, rot: 0, lat: 1 });
   });
   const cache = {};
+  // Camera de cada movimento: lado em que o musculo trabalhado aparece melhor (giro,altura: codigos)
+  const CAMS = {};
+  { const g = {
+    '14,8':'abm add;abm add ball lie;abm add bd','148,14':'abm lean;st hipcar;st hipcir;st pigeon','30,24':'armb;ohp bb;ohp bb bra;ohp bb push;ohp bb sit beh;ohp bb z;ohp cb;ohp db;ohp db arn;ohp db uni;ohp ez;ohp kb;ohp kb alt;ohp kb halo;ohp kb sit;ohp lm;ohp sm;ohp sm sit;uprow bb;uprow db','125,13':'bdip;bdip e42;bdip kn;bdip w;dip;dip bd;dip mq;dip ring;dip w',
+    '40,26':'bench bb fl;bench bb lar;bench db fl;bench db fl uni;bench kb fl;bench kb fl alt;bench kb fl uni;pullover cb;pullover db;pullover kb;pullover mq;pullover pl','112,12':'bext;bext ring;pushup nr e40;pushup nr h40;pushup tr;sphinx','128,14':'bext2;bext2 bd;bext2 cb;oext bd uni;oext db uni sit','30,14':'bext2 crn','112,24':'bird;bird arm;bird bd;bird cr;bird db;bird leg',
+    '30,22':'boxe;boxe bag;boxe kne bag;carry oh bb;carry oh db;oly bb jk;oly bb pj;oly kb pj','122,10':'boxj;boxj h24;carry db toe;carry toe nb;jrope;jrope crs;jrope dbl;jrope run;jrope uni;run bk;run tm inc;run tm walk;run tm walk inc',
+    '118,12':'bwalk fw;bwalk fw kn;dead bb;dead bb def;dead bb rack;dead bb rdl;dead bb rdl bst;dead bb rdl def;dead bb rdl sn;dead bb rdl uni;dead bb sn;dead bb stf;dead bb stf def;dead bd;dead bd rdl;dead cb;dead cb rdl;dead db;dead db rdl;dead db rdl bst;dead db rdl def;dead db rdl uni;dead db rdl uni two;dead db sd;dead db stf;dead db stf one;dead db stf sqz;dead gm;dead gm bd;dead gm bst;dead gm bw;dead gm gob;dead gm gob kb;dead gm sit bd;dead gm sit gob;dead gm sm;dead hex;dead hex rack;dead kb;dead kb gob;dead kb gob stf;dead kb one sd;dead kb rdl;dead kb rdl bst;dead kb rdl uni;dead kb sd;dead kb stf;dead lm;dead lm rdl;dead pl2;dead pt;dead pt bd;dead rdl bw;dead rdl bw wl;dead rdl stk;dead rdl uni bw;dead sm;dead sm rack;dead sm rdl bst;dead sm stf',
+    '130,12':'calf;calf altn;calf altn db;calf bb;calf bb nob;calf bd;calf bd ev;calf belt;calf db;calf db nob;calf db tin;calf db tout;calf don;calf don mq;calf flo bd uni;calf hex nob;calf hop nob;calf iso;calf iso db;calf kb;calf mq;calf mq tin;calf mq tout;calf nob;calf sm;calf sm nob;climbr;ski;ski kn;swim','140,12':'carry db;dip sca;rowtrx;rowtrx fly;rowtrx uni;rowtrx uni ring;rowtrx y',
+    '28,11':'ccr;ccr bd;ccr std;chair;chair L;chair kn;hang L','28,13':'cpress;cpress alt;cpress i-20;cpress n;cpress uni','30,28':'cpress i30;cpress n i30','44,3':'crawl;crawl db;mtn crs;plank hi drag;plank hi tap;wheel ball;wheel sus','118,6':'crawl crab;plank ud;rplank;rplank leg',
+    '58,30':'crunch;crunch ball;crunch db;crunch dec;crunch dec pl;crunch heel;crunch l90;crunch long;crunch pl;crunch sit butt;crunch sit pl;crunch sit pl pr;crunch ver;dbug;dbug ball;dbug bd;dbug db;dbug leg;dbug tap;dragon;dragon tuck;hollow;hollow flu;hollow rock;hollow sci;legr wip;russ up;vup;vup alt;vup db;vup mb;vup tuck',
+    '24,12':'curl bb chs;curl bb drag;curl bb iso;curl bb spi;curl bb wd;curl bd uni;curl cb bay uni;curl cb lie;curl cb uni;curl db ham alt;curl db ham inc alt;curl db ham spi;curl db ham uni;curl db inc uni;curl db iso;curl db spi;curl db spi uni;curl db uni;curl db wo;curl ez spi;curl kb uni;curl mq;curl mq uni',
+    '148,24':'dead bb rack shr;dead bb rack sn;dead bb shr;shrug bb;shrug bb beh;shrug bb exp;shrug bb ov;shrug bb wd;shrug bd;shrug cb;shrug db;shrug db exp;shrug db lean;shrug db ov;shrug db sit;shrug db sit uni;shrug db uni;shrug hex;shrug hex exp;shrug kb;shrug kb uni;shrug mq;shrug pl;shrug sm;shrug sm beh;shrug sm lean;st shc;st thors',
+    '135,12':'dead bb stf sumo;dead bb sumo;dead bb sumo def;dead bd sumo;dead db gob stf sumo;dead db gob sumo;dead gm sumo;dead kb gob stf sumo;dead kb gob sumo;dead sm sumo','140,18':'facep;facep bd;facep hr;facep kn;facep lie;facep rot;facep uni;revfly bd up;revfly cb up',
+    '122,12':'fig8;lunge bul db def;lunge cur;lunge cur db;lunge cur gob kb;lunge rev def db;lunge rev sm def;squat bb sumo;squat bk;squat sm sumo;squat sumo gob def;squat sumo gob kb;squat sumo jump;squat sumo lm;squat sumo pul;squat wall abd;step h44 db;step lat db;step leg','36,26':'fpress lm;pec i30',
+    '28,16':'frontr bb;frontr bd;frontr cb;frontr cb rp;frontr cb uni;frontr db;frontr db alt;frontr db sit;frontr db uni;frontr db1;frontr kb;frontr mq;frontr pl;frontr pl ov','146,22':'frontr bd ov;frontr cb ov;frontr db ov','40,16':'ghds;ghds mb',
+    '112,16':'gkick;gkick bd;gkick cb;gkick cb ben;gkick cb kne;gkick circ;gkick cn;gkick fire;gkick fire bd;gkick fire cn;gkick fore;gkick mq;gkick sm;gkick std bd;gkick std cn;gkick str;gkick str cn;gkick w','130,14':'hack calf;hack calf uni','150,12':'handstand free;st hamstd wd','112,8':'hip ball;hip bb bd;hip bb bst;hip bd ab;hip bh;hip db bst;hip iso;hip kb;hip pl;hip sqz',
+    '40,5':'hip bb;hip bb sqz;hip bb uni;hip db;hip db uni;hip fl;hip fl ab bd;hip fl bb;hip fl bd;hip fl db;hip fl e40;hip fl e45 fball;hip fl frog;hip fl frog bd;hip fl frog db;hip fl iso;hip fl mar;hip fl pl;hip fl sqz;hip fl uni;hip fl uni db;hip fl uni kn1;hip long;hip mq;hip sm;hip uni;lcfl;lcfl ball;lcfl ball uni;lcfl sus;lcfl sus uni;lcfl uni;lcfl wk','148,28':'hip tilt',
+    '122,18':'hyper;hyper ball;hyper ball hd;hyper ball w;hyper bb;hyper bd;hyper db;hyper flat iso;hyper hd;hyper iso;hyper uni;hyper w','26,10':'hyper flat;hyper flat w;st cobra;st cobra up','28,8':'inch','155,10':'jack;jack fr;jack sq;jack st;jack star','100,16':'kick bd;kick bd uni std;kick cb;kick cb uni std;kick db;kick db uni;kick db uni std;st twlie uni;text uni',
+    '30,26':'latr db par;squat iso sqz;squat sqz;squat wall sqz','-44,18':'latr lie','112,26':'lcurl;lcurl db;lcurl fl bd;lcurl fl cb;lcurl fl cn;lcurl kn bd;lcurl kn uni;lcurl uni;superman;superman alt;superman arm;superman cob;superman iso;superman leg;superman nuca;superman pul;superman swim','125,12':'lcurl std;lcurl std bd;lcurl std cb;lcurl std cn','45,5':'legp calf;legp calf cl;legp calf wd',
+    '24,8':'mtn h35;pushup e40','152,14':'nbridge;st thors bb','146,28':'neck lie;neck lie pl;neck lie rot','138,14':'neck ret lie;roll glute;st calfst;st hamben;st jeff bb;st jeff kb','120,14':'nordic;nordic bd;nordic ghr;nordic pl',
+    '148,26':'oly bb hp;oly bb hp hg;oly bb mus;oly db hp;oly kb hp;oly sand hp;st thors std bb;uprow bb cl;uprow bb jump;uprow bb wd;uprow bd;uprow cb rp;uprow cb uni;uprow db uni;uprow db wd;uprow ez;uprow kb;uprow kb uni;uprow pl;uprow sm','125,14':'pd bar;pd bd;pd bd uni;pd crs;pd crs bd;pd crs uni;pd rp;pd rp kn;pd rp uni;pd tow;pd uni;pd v','148,9':'pullup L',
+    '30,5':'pushup;pushup ar;pushup bd;pushup cl;pushup h26 ball;pushup h40;pushup hi;pushup kn;pushup lib;pushup mb h20;pushup nr;pushup nr kn;pushup off;pushup one;pushup one h40;pushup pp;pushup ro;pushup sl;pushup spi;pushup sus h30;pushup sus ring h30;pushup w;pushup wall;pushup wd;pushup wd kn','62,6':'pushup sc',
+    '112,22':'renegade;renegade bd;renegade db push;renegade kb;rowc bb;rowc bb shr;rowc db;rowc db kel;rowc db seal;rowc db shr;rowc db wd;rowc lm','130,24':'revfly cb;revfly cb uni up;revfly db;revfly db sit','125,16':'rhyper;rhyper ball;rhyper bd;rhyper db;rhyper fl;rhyper mq','-140,14':'roll add','44,6':'roll calf',
+    '110,26':'roll itb;row bb;row bb pe;row bb up;row bb wd;row bd;row cb;row cb uni;row db;row db alt;row db uni;row ez;row hex;row kb;row kb alt;row kb gor alt;row lm;row lm cl;row lm uni;row lm wd;row sm;row sm uni','140,22':'roll lat','24,14':'ropes;ropes dbl;ropes kn;ropes lun','146,16':'ropes slam',
+    '150,14':'rot bb cub;rot bd;rot bd ab;rot bd dois;rot bd int;rot cb;rot cb ab;rot cb ab int;rot cb int;rot db ab;rot db cub;rot db dois ab;rot db lie;st addrock','-112,26':'row1 db;row1 kb','140,14':'rows;rows bd uni;rows fl;rows fl bd;rows md;rows rp;rows sca;rows uni;rows wd','110,28':'rowtrx cu;rowtrx cu ring','62,4':'rplank kn',
+    '135,13':'sapd;sapd bd;sapd bd kn;sapd mq;sapd rp;sapd rp kn;sapd uni','120,12':'sbag;sbag ball;sbag bar;sbag bar ball;sbag sho;sbag sho ball','40,8':'side add;side add bd;side add w','146,20':'sidep leg;throw back','118,24':'st catcow','-70,16':'st fig4 sit','150,16':'st frog','138,12':'st hamstd','-40,14':'st hamuni','66,12':'st hbeh','-60,16':'st kchest','142,24':'st latd','126,12':'st legsw',
+    '62,20':'abm;abm bd','62,30':'st n90','60,30':'st n90 rot','75,16':'st scorp;st twlie','146,26':'st shrugc','110,24':'st toes','38,8':'st wallq wd','116,12':'swing;swing am;swing bd;swing db;swing uni','125,26':'ytw',
+  }; for (const a in g) for (const c of g[a].split(';')) CAMS[c] = a.split(',').map(Number); }
   // Se um dos quadros separa esquerda e direita, separa em todos (senao a interpolacao mistura os dois)
   const split = k => {
     for (const b of ['U', 'F', 'T', 'S', 'W', 'fd', 'E', 'K', 'H', 'A']) {
@@ -9639,6 +9670,7 @@ const FigMoves = (() => {
         if (o.sqz) { const w = J.KL[0] - J.KR[0]; g.sph(mid(J.KL, J.KR), Math.max(5.5, w / 2 - 5.5), C.ball); }
       };
     }
+    if (CAMS[code]) d.cam = CAMS[code];
     return cache[code] = d;
   };
   return { get, M, h: { barbell, barH, barBack, dumb, dumbs, kett, ketts, disc, rope, handle, pulley, tower, post, foot, mat, seat, backPad, smith, wall, stepBox, ball, chin, lie, hold, line, ring, land, grip, fdir, LR, mid, STAND, SEAT, PRONE, X, Y, Z } };
