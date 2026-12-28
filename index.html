@@ -2057,7 +2057,7 @@ button.fd-it { cursor: pointer; }
       </div>
       <div class="input-group">
         <label>Senha</label>
-        <input type="password" id="auth-password" placeholder="Minimo 6 caracteres" required minlength="6">
+        <input type="password" id="auth-password" placeholder="Mínimo 6 caracteres" required minlength="6">
       </div>
       <label class="remember-device" style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--text-secondary);cursor:pointer">
         <input type="checkbox" id="auth-remember" checked style="accent-color:var(--accent);width:16px;height:16px"> Lembrar deste dispositivo
@@ -2195,13 +2195,13 @@ button.fd-it { cursor: pointer; }
 
   <!-- Weekly chart -->
   <div class="chart-box">
-    <h3 class="mb-12">Evolucao semanal</h3>
+    <h3 class="mb-12">Evolução semanal</h3>
     <canvas id="chart-weekly"></canvas>
   </div>
 
   <!-- Daily habits -->
   <div class="card">
-    <h3 class="mb-12">Habitos do dia</h3>
+    <h3 class="mb-12">Hábitos do dia</h3>
     <div id="habits-list"></div>
   </div>
 </div>
@@ -2212,10 +2212,10 @@ button.fd-it { cursor: pointer; }
 
   <div class="tabs">
     <button class="tab active" onclick="switchStudyTab('timer',this)">Timer</button>
-    <button class="tab" onclick="switchStudyTab('subjects',this)">Materias</button>
-    <button class="tab" onclick="switchStudyTab('history',this)">Historico</button>
+    <button class="tab" onclick="switchStudyTab('subjects',this)">Matérias</button>
+    <button class="tab" onclick="switchStudyTab('history',this)">Histórico</button>
     <button class="tab" onclick="switchStudyTab('dicas',this)">Dicas</button>
-    <button class="tab" onclick="switchStudyTab('metodos',this)">Metodos</button>
+    <button class="tab" onclick="switchStudyTab('metodos',this)">Métodos</button>
   </div>
 
   <!-- Timer tab -->
@@ -2223,7 +2223,7 @@ button.fd-it { cursor: pointer; }
     <div class="card text-center" style="padding:24px">
       <p class="label mb-8" id="study-mode-label">Pomodoro</p>
       <div class="timer-display text-accent" id="study-timer">25:00</div>
-      <p class="text-secondary text-sm mt-8" id="study-session-label">Sessao de foco</p>
+      <p class="text-secondary text-sm mt-8" id="study-session-label">Sessão de foco</p>
       <div class="flex-center gap-8 mt-16">
         <button class="btn btn-primary" id="study-start-btn" onclick="toggleStudyTimer()">Iniciar</button>
         <button class="btn btn-secondary" onclick="resetStudyTimer()">Reiniciar</button>
@@ -2236,7 +2236,7 @@ button.fd-it { cursor: pointer; }
     </div>
 
     <div class="input-group mt-16">
-      <label>Materia</label>
+      <label>Matéria</label>
       <select id="study-subject-select">
         <option value="">Selecione...</option>
       </select>
@@ -2249,7 +2249,7 @@ button.fd-it { cursor: pointer; }
         <span class="fw-600 text-accent" id="study-today-hours">0h 0min</span>
       </div>
       <div class="flex-between mt-8">
-        <span class="text-secondary text-sm">Sessoes concluidas</span>
+        <span class="text-secondary text-sm">Sessões concluídas</span>
         <span class="fw-600" id="study-today-sessions">0</span>
       </div>
     </div>
@@ -2262,7 +2262,7 @@ button.fd-it { cursor: pointer; }
 
   <!-- Subjects tab -->
   <div id="study-subjects-tab" class="hidden">
-    <button class="btn btn-primary w-full mb-16" onclick="openModal('add-subject')">+ Nova materia</button>
+    <button class="btn btn-primary w-full mb-16" onclick="openModal('add-subject')">+ Nova matéria</button>
     <div id="subjects-list"></div>
   </div>
 
@@ -2274,35 +2274,35 @@ button.fd-it { cursor: pointer; }
   <!-- Dicas tab -->
   <div id="study-dicas-tab" class="hidden">
     <div class="tips-section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><h3>Dicas de estudo</h3></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">1</div><h4>Tecnica Pomodoro</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>25 minutos de foco + 5 de descanso</strong>. A cada 4 ciclos, descanse 15-30 minutos.</p><ul><li>Elimine distracoes antes de comecar</li><li>Coloque o celular no modo silencioso</li><li>Anote o que surgir na mente para resolver depois</li><li>Use o timer deste app para controlar</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">2</div><h4>Repeticao espacada</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Revisar em intervalos crescentes combate a curva do esquecimento</strong>.</p><ul><li>1a revisao: 1 dia depois</li><li>2a revisao: 3 dias depois</li><li>3a revisao: 7 dias depois</li><li>4a revisao: 21 dias depois</li><li>Use apps como Anki para flashcards</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">3</div><h4>Recordacao ativa</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Testar a si mesmo e mais eficaz que reler</strong>. Force seu cerebro a recuperar a informacao.</p><ul><li>Feche o livro e tente explicar o que leu</li><li>Faca perguntas e responda sem consultar</li><li>Escreva resumos de memoria</li><li>Ensine o conteudo para alguem (metodo Feynman)</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">4</div><h4>Ambiente ideal</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>O ambiente influencia diretamente na concentracao</strong>.</p><ul><li>Mesa limpa e organizada</li><li>Iluminacao adequada (luz natural e ideal)</li><li>Temperatura confortavel (20-23°C)</li><li>Ruido branco ou musica lo-fi podem ajudar</li><li>Evite estudar na cama (associe-a ao sono)</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">5</div><h4>Mapas mentais</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Visualizar conexoes entre ideias ajuda a memorizar</strong>.</p><ul><li>Coloque o tema central no meio</li><li>Ramifique em subtopicos com cores diferentes</li><li>Use palavras-chave, nao frases longas</li><li>Adicione imagens e simbolos</li><li>Ferramentas: papel, Miro, XMind, Obsidian</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">6</div><h4>Sono e alimentacao</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>O cerebro consolida memorias durante o sono</strong>.</p><ul><li>Durma 7-9 horas por noite</li><li>Evite telas 1h antes de dormir</li><li>Nao estude a noite inteira antes de provas</li><li>Alimente-se bem: peixes, nozes, frutas, ovos</li><li>Hidrate-se: desidratacao reduz concentracao</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">7</div><h4>Intercalacao de materias</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Alternar entre materias diferentes melhora a retencao</strong>.</p><ul><li>Nao estude a mesma materia por mais de 2h seguidas</li><li>Alterne entre exatas e humanas</li><li>Misture teoria com exercicios praticos</li><li>O cerebro aprende melhor com variedade</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">8</div><h4>Organizacao e planejamento</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Planejar o que estudar evita perda de tempo</strong>.</p><ul><li>Defina metas diarias e semanais</li><li>Use a regra 80/20: foque no que mais cai</li><li>Planeje no domingo a semana toda</li><li>Registre o tempo estudado (use este app!)</li><li>Revise o plano semanalmente e ajuste</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">1</div><h4>Técnica Pomodoro</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>25 minutos de foco + 5 de descanso</strong>. A cada 4 ciclos, descanse 15-30 minutos.</p><ul><li>Elimine distrações antes de começar</li><li>Coloque o celular no modo silencioso</li><li>Anote o que surgir na mente para resolver depois</li><li>Use o timer deste app para controlar</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">2</div><h4>Repetição espaçada</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Revisar em intervalos crescentes combate a curva do esquecimento</strong>.</p><ul><li>1ª revisão: 1 dia depois</li><li>2ª revisão: 3 dias depois</li><li>3ª revisão: 7 dias depois</li><li>4ª revisão: 21 dias depois</li><li>Use apps como Anki para flashcards</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">3</div><h4>Recordação ativa</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Testar a si mesmo é mais eficaz que reler</strong>. Force seu cérebro a recuperar a informação.</p><ul><li>Feche o livro e tente explicar o que leu</li><li>Faça perguntas e responda sem consultar</li><li>Escreva resumos de memória</li><li>Ensine o conteúdo para alguém (método Feynman)</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">4</div><h4>Ambiente ideal</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>O ambiente influencia diretamente na concentração</strong>.</p><ul><li>Mesa limpa e organizada</li><li>Iluminação adequada (luz natural é ideal)</li><li>Temperatura confortável (20-23°C)</li><li>Ruído branco ou música lo-fi podem ajudar</li><li>Evite estudar na cama (associe-a ao sono)</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">5</div><h4>Mapas mentais</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Visualizar conexões entre ideias ajuda a memorizar</strong>.</p><ul><li>Coloque o tema central no meio</li><li>Ramifique em subtópicos com cores diferentes</li><li>Use palavras-chave, não frases longas</li><li>Adicione imagens e símbolos</li><li>Ferramentas: papel, Miro, XMind, Obsidian</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">6</div><h4>Sono e alimentação</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>O cérebro consolida memórias durante o sono</strong>.</p><ul><li>Durma 7-9 horas por noite</li><li>Evite telas 1h antes de dormir</li><li>Não estude a noite inteira antes de provas</li><li>Alimente-se bem: peixes, nozes, frutas, ovos</li><li>Hidrate-se: desidratação reduz concentração</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">7</div><h4>Intercalação de matérias</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Alternar entre matérias diferentes melhora a retenção</strong>.</p><ul><li>Não estude a mesma matéria por mais de 2h seguidas</li><li>Alterne entre exatas e humanas</li><li>Misture teoria com exercícios práticos</li><li>O cérebro aprende melhor com variedade</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:var(--accent-dim);color:var(--accent)">8</div><h4>Organização e planejamento</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Planejar o que estudar evita perda de tempo</strong>.</p><ul><li>Defina metas diárias e semanais</li><li>Use a regra 80/20: foque no que mais cai</li><li>Planeje no domingo a semana toda</li><li>Registre o tempo estudado (use este app!)</li><li>Revise o plano semanalmente e ajuste</li></ul></div></div>
   </div>
 
   <!-- Metodos tab -->
   <div id="study-metodos-tab" class="hidden">
-    <div class="tips-section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><h3>Metodos de estudo</h3></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">F</div><h4>Metodo Feynman</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Ensinar para aprender</strong>. Criado pelo fisico Richard Feynman.</p><ol><li>Escolha um conceito</li><li>Explique como se fosse para uma crianca de 12 anos</li><li>Identifique onde travou ou ficou confuso</li><li>Volte ao material e simplifique ainda mais</li></ol><p>Se nao consegue explicar de forma simples, nao entendeu de verdade.</p></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">C</div><h4>Cornell Notes</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Sistema de anotacoes em 3 colunas</strong>.</p><ul><li><strong>Coluna direita (maior):</strong> Anotacoes durante a aula</li><li><strong>Coluna esquerda:</strong> Palavras-chave e perguntas</li><li><strong>Rodape:</strong> Resumo de 2-3 frases</li></ul><p>Revise cobrindo a coluna direita e tentando responder as perguntas da esquerda.</p></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">S</div><h4>SQ3R (Leitura ativa)</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Survey, Question, Read, Recite, Review</strong>.</p><ol><li><strong>Survey:</strong> Passe os olhos pelo capitulo (titulos, graficos)</li><li><strong>Question:</strong> Transforme titulos em perguntas</li><li><strong>Read:</strong> Leia buscando respostas</li><li><strong>Recite:</strong> Feche o livro e responda as perguntas</li><li><strong>Review:</strong> Revise periodicamente</li></ol></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">P</div><h4>Palacio da Memoria</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Associe informacoes a locais que voce conhece</strong>.</p><ul><li>Escolha um trajeto que conheca bem (sua casa)</li><li>Coloque cada item a memorizar em um comodo</li><li>Crie imagens absurdas e memoraveis</li><li>Percorra mentalmente o trajeto para relembrar</li></ul><p>Usado por campeoes de memoria. Funciona especialmente para listas e sequencias.</p></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">G</div><h4>GTD para estudos</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Getting Things Done aplicado a estudos</strong>.</p><ul><li><strong>Capturar:</strong> Anote tudo que precisa estudar</li><li><strong>Esclarecer:</strong> O que exatamente preciso fazer?</li><li><strong>Organizar:</strong> Por materia, prioridade, prazo</li><li><strong>Refletir:</strong> Revise semanalmente sua lista</li><li><strong>Engajar:</strong> Execute com foco total</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">B</div><h4>Blurting (Despejo)</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Leia um topico e depois escreva tudo que lembra</strong>.</p><ol><li>Leia uma secao do material</li><li>Feche o material</li><li>Escreva TUDO que lembra em uma folha</li><li>Volte ao material e marque o que faltou em outra cor</li><li>Repita ate nao faltar nada</li></ol><p>Simples, rapido e extremamente eficaz para fixacao.</p></div></div>
+    <div class="tips-section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg><h3>Métodos de estudo</h3></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">F</div><h4>Método Feynman</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Ensinar para aprender</strong>. Criado pelo físico Richard Feynman.</p><ol><li>Escolha um conceito</li><li>Explique como se fosse para uma criança de 12 anos</li><li>Identifique onde travou ou ficou confuso</li><li>Volte ao material e simplifique ainda mais</li></ol><p>Se não consegue explicar de forma simples, não entendeu de verdade.</p></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">C</div><h4>Cornell Notes</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Sistema de anotações em 3 colunas</strong>.</p><ul><li><strong>Coluna direita (maior):</strong> Anotações durante a aula</li><li><strong>Coluna esquerda:</strong> Palavras-chave e perguntas</li><li><strong>Rodapé:</strong> Resumo de 2-3 frases</li></ul><p>Revise cobrindo a coluna direita e tentando responder às perguntas da esquerda.</p></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">S</div><h4>SQ3R (Leitura ativa)</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Survey, Question, Read, Recite, Review</strong>.</p><ol><li><strong>Survey:</strong> Passe os olhos pelo capítulo (títulos, gráficos)</li><li><strong>Question:</strong> Transforme títulos em perguntas</li><li><strong>Read:</strong> Leia buscando respostas</li><li><strong>Recite:</strong> Feche o livro e responda às perguntas</li><li><strong>Review:</strong> Revise periodicamente</li></ol></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">P</div><h4>Palácio da Memória</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Associe informações a locais que você conhece</strong>.</p><ul><li>Escolha um trajeto que conheça bem (sua casa)</li><li>Coloque cada item a memorizar em um cômodo</li><li>Crie imagens absurdas e memoráveis</li><li>Percorra mentalmente o trajeto para relembrar</li></ul><p>Usado por campeões de memória. Funciona especialmente para listas e sequências.</p></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">G</div><h4>GTD para estudos</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Getting Things Done aplicado a estudos</strong>.</p><ul><li><strong>Capturar:</strong> Anote tudo que precisa estudar</li><li><strong>Esclarecer:</strong> O que exatamente preciso fazer?</li><li><strong>Organizar:</strong> Por matéria, prioridade, prazo</li><li><strong>Refletir:</strong> Revise semanalmente sua lista</li><li><strong>Engajar:</strong> Execute com foco total</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(168,85,247,0.15);color:#a855f7">B</div><h4>Blurting (Despejo)</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><p><strong>Leia um tópico e depois escreva tudo que lembra</strong>.</p><ol><li>Leia uma seção do material</li><li>Feche o material</li><li>Escreva TUDO que lembra em uma folha</li><li>Volte ao material e marque o que faltou em outra cor</li><li>Repita até não faltar nada</li></ol><p>Simples, rápido e extremamente eficaz para fixação.</p></div></div>
 
-    <div class="tips-section-title mt-16"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><h3>Sugestoes de materias</h3></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">💻</div><h4>Programacao e Tecnologia</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>HTML, CSS, JavaScript:</strong> Base do desenvolvimento web</li><li><strong>Python:</strong> Versatil, otimo para iniciantes</li><li><strong>React / Node.js:</strong> Frameworks populares</li><li><strong>Banco de dados:</strong> SQL, PostgreSQL, MongoDB</li><li><strong>Git e GitHub:</strong> Versionamento de codigo</li><li><strong>Logica de programacao:</strong> Fundamento essencial</li></ul><p>Plataformas: freeCodeCamp, Rocketseat, Alura, Udemy</p></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">📐</div><h4>Matematica e Exatas</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Algebra:</strong> Equacoes, funcoes, matrizes</li><li><strong>Geometria:</strong> Plana e espacial</li><li><strong>Calculo:</strong> Limites, derivadas, integrais</li><li><strong>Estatistica:</strong> Probabilidade, distribuicoes</li><li><strong>Fisica:</strong> Mecanica, termodinamica, eletricidade</li><li><strong>Quimica:</strong> Organica, inorganica, fisico-quimica</li></ul><p>Dica: Faca muitos exercicios. Exatas se aprende praticando.</p></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">🌍</div><h4>Idiomas</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Ingles:</strong> Essencial para carreira e tecnologia</li><li><strong>Espanhol:</strong> Segundo idioma mais falado nas Americas</li><li><strong>Frances / Alemao:</strong> Oportunidades na Europa</li><li><strong>Japones / Coreano / Mandarim:</strong> Mercados em expansao</li></ul><p>Metodos: Duolingo (vocabulario), series com legenda, conversa com nativos, leitura diaria, podcasts</p></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">📊</div><h4>Negocios e Financas</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Educacao financeira:</strong> Orcamento, poupanca, investimentos</li><li><strong>Marketing digital:</strong> SEO, redes sociais, trafego pago</li><li><strong>Empreendedorismo:</strong> Modelagem de negocio, MVP</li><li><strong>Contabilidade basica:</strong> Fluxo de caixa, balanco</li><li><strong>Excel / Google Sheets:</strong> Ferramenta essencial</li><li><strong>Gestao de projetos:</strong> Scrum, Kanban, OKRs</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">🧠</div><h4>Desenvolvimento pessoal</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Produtividade:</strong> GTD, habitos atomicos, gestao de tempo</li><li><strong>Comunicacao:</strong> Oratoria, escrita, negociacao</li><li><strong>Inteligencia emocional:</strong> Autoconhecimento, empatia</li><li><strong>Lideranca:</strong> Gestao de equipes, tomada de decisao</li><li><strong>Filosofia:</strong> Estoicismo, logica, etica</li><li><strong>Psicologia:</strong> Comportamento, motivacao, habitos</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">🎨</div><h4>Criatividade e Arte</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Design grafico:</strong> Figma, Canva, Photoshop</li><li><strong>Desenho e ilustracao:</strong> Anatomia, perspectiva</li><li><strong>Fotografia:</strong> Composicao, iluminacao, edicao</li><li><strong>Musica:</strong> Teoria musical, instrumento, producao</li><li><strong>Escrita criativa:</strong> Storytelling, copywriting</li><li><strong>Video e edicao:</strong> Premiere, DaVinci, After Effects</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">⚕</div><h4>Saude e Ciencias</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Biologia:</strong> Celulas, genetica, ecologia, evolucao</li><li><strong>Anatomia:</strong> Sistemas do corpo humano</li><li><strong>Nutricao:</strong> Macronutrientes, dietas baseadas em evidencia</li><li><strong>Primeiros socorros:</strong> RCP, engasgo, fraturas</li><li><strong>Saude mental:</strong> Meditacao, mindfulness, terapia cognitiva</li></ul></div></div>
-    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">⚖</div><h4>Concursos e ENEM</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Redacao:</strong> Dissertativa-argumentativa, estrutura, repertorio</li><li><strong>Portugues:</strong> Gramatica, interpretacao de texto</li><li><strong>Historia:</strong> Brasil Colonia ate contemporaneo</li><li><strong>Geografia:</strong> Geopolitica, urbanizacao, meio ambiente</li><li><strong>Sociologia / Filosofia:</strong> Pensadores, teorias sociais</li></ul><p>Dica: Faca provas anteriores cronometradas. E o melhor treino.</p></div></div>
+    <div class="tips-section-title mt-16"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><h3>Sugestões de matérias</h3></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">💻</div><h4>Programação e Tecnologia</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>HTML, CSS, JavaScript:</strong> Base do desenvolvimento web</li><li><strong>Python:</strong> Versátil, ótimo para iniciantes</li><li><strong>React / Node.js:</strong> Frameworks populares</li><li><strong>Banco de dados:</strong> SQL, PostgreSQL, MongoDB</li><li><strong>Git e GitHub:</strong> Versionamento de código</li><li><strong>Lógica de programação:</strong> Fundamento essencial</li></ul><p>Plataformas: freeCodeCamp, Rocketseat, Alura, Udemy</p></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">📐</div><h4>Matemática e Exatas</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Álgebra:</strong> Equações, funções, matrizes</li><li><strong>Geometria:</strong> Plana e espacial</li><li><strong>Cálculo:</strong> Limites, derivadas, integrais</li><li><strong>Estatística:</strong> Probabilidade, distribuições</li><li><strong>Física:</strong> Mecânica, termodinâmica, eletricidade</li><li><strong>Química:</strong> Orgânica, inorgânica, físico-química</li></ul><p>Dica: Faça muitos exercícios. Exatas se aprende praticando.</p></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">🌍</div><h4>Idiomas</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Inglês:</strong> Essencial para carreira e tecnologia</li><li><strong>Espanhol:</strong> Segundo idioma mais falado nas Américas</li><li><strong>Francês / Alemão:</strong> Oportunidades na Europa</li><li><strong>Japonês / Coreano / Mandarim:</strong> Mercados em expansão</li></ul><p>Métodos: Duolingo (vocabulário), séries com legenda, conversa com nativos, leitura diária, podcasts</p></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">📊</div><h4>Negócios e Finanças</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Educação financeira:</strong> Orçamento, poupança, investimentos</li><li><strong>Marketing digital:</strong> SEO, redes sociais, tráfego pago</li><li><strong>Empreendedorismo:</strong> Modelagem de negócio, MVP</li><li><strong>Contabilidade básica:</strong> Fluxo de caixa, balanço</li><li><strong>Excel / Google Sheets:</strong> Ferramenta essencial</li><li><strong>Gestão de projetos:</strong> Scrum, Kanban, OKRs</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">🧠</div><h4>Desenvolvimento pessoal</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Produtividade:</strong> GTD, hábitos atômicos, gestão de tempo</li><li><strong>Comunicação:</strong> Oratória, escrita, negociação</li><li><strong>Inteligência emocional:</strong> Autoconhecimento, empatia</li><li><strong>Liderança:</strong> Gestão de equipes, tomada de decisão</li><li><strong>Filosofia:</strong> Estoicismo, lógica, ética</li><li><strong>Psicologia:</strong> Comportamento, motivação, hábitos</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">🎨</div><h4>Criatividade e Arte</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Design gráfico:</strong> Figma, Canva, Photoshop</li><li><strong>Desenho e ilustração:</strong> Anatomia, perspectiva</li><li><strong>Fotografia:</strong> Composição, iluminação, edição</li><li><strong>Música:</strong> Teoria musical, instrumento, produção</li><li><strong>Escrita criativa:</strong> Storytelling, copywriting</li><li><strong>Vídeo e edição:</strong> Premiere, DaVinci, After Effects</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">⚕</div><h4>Saúde e Ciências</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Biologia:</strong> Células, genética, ecologia, evolução</li><li><strong>Anatomia:</strong> Sistemas do corpo humano</li><li><strong>Nutrição:</strong> Macronutrientes, dietas baseadas em evidências</li><li><strong>Primeiros socorros:</strong> RCP, engasgo, fraturas</li><li><strong>Saúde mental:</strong> Meditação, mindfulness, terapia cognitiva</li></ul></div></div>
+    <div class="tip-card" onclick="this.classList.toggle('open')"><div class="tip-header"><div class="tip-icon" style="background:rgba(59,130,246,0.15);color:#3b82f6">⚖</div><h4>Concursos e ENEM</h4><svg class="tip-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div><div class="tip-body"><ul><li><strong>Redação:</strong> Dissertativa-argumentativa, estrutura, repertório</li><li><strong>Português:</strong> Gramática, interpretação de texto</li><li><strong>História:</strong> Brasil Colônia até contemporâneo</li><li><strong>Geografia:</strong> Geopolítica, urbanização, meio ambiente</li><li><strong>Sociologia / Filosofia:</strong> Pensadores, teorias sociais</li></ul><p>Dica: Faça provas anteriores cronometradas. É o melhor treino.</p></div></div>
   </div>
 </div>
 
@@ -2311,7 +2311,7 @@ button.fd-it { cursor: pointer; }
   <h1 class="mb-16">Jejum</h1>
 
   <div class="safety-banner">
-    <strong>Aviso de seguranca:</strong> Este recurso e apenas para acompanhamento. Nao incentiva jejuns prolongados nem restricao alimentar. Consulte um profissional de saude antes de iniciar qualquer protocolo de jejum, especialmente se for menor de idade.
+    <strong>Aviso de segurança:</strong> Este recurso é apenas para acompanhamento. Não incentiva jejuns prolongados nem restrição alimentar. Consulte um profissional de saúde antes de iniciar qualquer protocolo de jejum, especialmente se for menor de idade.
   </div>
 
   <div class="card text-center" style="padding:24px">
@@ -2335,11 +2335,11 @@ button.fd-it { cursor: pointer; }
   <div class="stats-row">
     <div class="stat-box">
       <div class="stat-value" id="fast-completed">0</div>
-      <div class="stat-label">Concluidos</div>
+      <div class="stat-label">Concluídos</div>
     </div>
     <div class="stat-box warn">
       <div class="stat-value" id="fast-avg">0h</div>
-      <div class="stat-label">Media</div>
+      <div class="stat-label">Média</div>
     </div>
     <div class="stat-box danger">
       <div class="stat-value" id="fast-longest">0h</div>
@@ -2348,10 +2348,10 @@ button.fd-it { cursor: pointer; }
   </div>
 
   <div class="card eat-window-card">
-    <h3 class="mb-12">Janela de alimentacao</h3>
+    <h3 class="mb-12">Janela de alimentação</h3>
     <div class="flex gap-12">
       <div class="eat-time-box">
-        <span class="eat-time-label">Inicio</span>
+        <span class="eat-time-label">Início</span>
         <input type="time" id="eat-start" value="12:00" class="eat-time-input" onchange="saveEatWindow()">
       </div>
       <div class="eat-time-box">
@@ -2362,12 +2362,12 @@ button.fd-it { cursor: pointer; }
   </div>
 
   <div class="chart-box">
-    <h3 class="mb-12">Historico semanal</h3>
+    <h3 class="mb-12">Histórico semanal</h3>
     <canvas id="chart-fast-week"></canvas>
   </div>
 
   <div class="card">
-    <h3 class="mb-12">Ultimos jejuns</h3>
+    <h3 class="mb-12">Últimos jejuns</h3>
     <div id="fast-history-list"></div>
   </div>
 </div>
@@ -2501,26 +2501,26 @@ button.fd-it { cursor: pointer; }
         <label>Objetivo</label>
         <select id="ai-goal">
           <option value="hipertrofia">Hipertrofia (ganho muscular)</option>
-          <option value="forca">Forca (cargas pesadas)</option>
+          <option value="forca">Força (cargas pesadas)</option>
           <option value="emagrecimento">Emagrecimento (queima de gordura)</option>
-          <option value="condicionamento">Condicionamento fisico geral</option>
-          <option value="resistencia">Resistencia muscular</option>
+          <option value="condicionamento">Condicionamento físico geral</option>
+          <option value="resistencia">Resistência muscular</option>
         </select>
       </div>
 
       <div class="input-group">
-        <label>Nivel</label>
+        <label>Nível</label>
         <select id="ai-level">
           <option value="iniciante">Iniciante (0-6 meses)</option>
-          <option value="intermediario">Intermediario (6 meses - 2 anos)</option>
-          <option value="avancado">Avancado (2+ anos)</option>
+          <option value="intermediario">Intermediário (6 meses - 2 anos)</option>
+          <option value="avancado">Avançado (2+ anos)</option>
         </select>
       </div>
 
       <div class="input-group">
-        <label>Duracao por sessao</label>
+        <label>Duração por sessão</label>
         <select id="ai-duration">
-          <option value="30">30 minutos (rapido)</option>
+          <option value="30">30 minutos (rápido)</option>
           <option value="45">45 minutos</option>
           <option value="60" selected>60 minutos</option>
           <option value="90">90 minutos (longo)</option>
@@ -2530,10 +2530,10 @@ button.fd-it { cursor: pointer; }
       <div class="input-group">
         <label>Incluir cardio?</label>
         <select id="ai-cardio">
-          <option value="no">Nao</option>
+          <option value="no">Não</option>
           <option value="light">Leve (5-10 min aquecimento)</option>
           <option value="moderate" selected>Moderado (10-15 min no final)</option>
-          <option value="heavy">Intenso (sessoes dedicadas)</option>
+          <option value="heavy">Intenso (sessões dedicadas)</option>
         </select>
       </div>
 
@@ -2544,10 +2544,10 @@ button.fd-it { cursor: pointer; }
           <option value="peito">Mais peito</option>
           <option value="costas">Mais costas</option>
           <option value="pernas">Mais pernas</option>
-          <option value="bracos">Mais bracos</option>
+          <option value="bracos">Mais braços</option>
           <option value="ombros">Mais ombros</option>
-          <option value="gluteos">Mais gluteos</option>
-          <option value="abdomen">Mais abdomen</option>
+          <option value="gluteos">Mais glúteos</option>
+          <option value="abdomen">Mais abdômen</option>
         </select>
       </div>
 
@@ -2561,8 +2561,8 @@ button.fd-it { cursor: pointer; }
 
     <!-- Chat style input -->
     <div class="card" style="margin-top:12px">
-      <h3 class="mb-8">Ou descreva o que voce quer</h3>
-      <p class="text-secondary text-xs mb-12">Ex: "treino de 5 dias focado em pernas", "treino rapido de 30 min para iniciante", "divisao push pull legs"</p>
+      <h3 class="mb-8">Ou descreva o que você quer</h3>
+      <p class="text-secondary text-xs mb-12">Ex: "treino de 5 dias focado em pernas", "treino rápido de 30 min para iniciante", "divisão push pull legs"</p>
       <div class="flex gap-8">
         <input type="text" id="ai-chat-input" placeholder="Descreva seu treino ideal..." style="flex:1" onkeydown="if(event.key==='Enter')parseAIChat()">
         <button class="btn btn-primary" onclick="parseAIChat()">Enviar</button>
@@ -2574,9 +2574,9 @@ button.fd-it { cursor: pointer; }
       <button class="schedule-chip" onclick="aiQuick('treino full body 3x semana para iniciante')">Full Body 3x</button>
       <button class="schedule-chip" onclick="aiQuick('push pull legs 6 dias')">PPL 6 dias</button>
       <button class="schedule-chip" onclick="aiQuick('upper lower 4 dias intermediario')">Upper/Lower 4x</button>
-      <button class="schedule-chip" onclick="aiQuick('treino rapido 30 min')">Rapido 30min</button>
+      <button class="schedule-chip" onclick="aiQuick('treino rapido 30 min')">Rápido 30min</button>
       <button class="schedule-chip" onclick="aiQuick('treino para emagrecer 5 dias')">Emagrecer 5x</button>
-      <button class="schedule-chip" onclick="aiQuick('treino de forca pesado 4 dias')">Forca 4x</button>
+      <button class="schedule-chip" onclick="aiQuick('treino de forca pesado 4 dias')">Força 4x</button>
     </div>
   </div>
 </div>
@@ -2728,7 +2728,7 @@ button.fd-it { cursor: pointer; }
       <input type="text" id="profile-name" placeholder="Nome" onchange="saveProfile()">
     </div>
     <div class="input-group">
-      <label>Meta diaria de estudo (horas)</label>
+      <label>Meta diária de estudo (horas)</label>
       <input type="number" id="profile-study-goal" value="4" min="1" max="16" onchange="saveProfile()">
     </div>
     <div class="input-group">
@@ -2754,7 +2754,7 @@ button.fd-it { cursor: pointer; }
 
   <!-- Weekly report -->
   <div class="card">
-    <h3 class="mb-12">Relatorio semanal</h3>
+    <h3 class="mb-12">Relatório semanal</h3>
     <div class="stats-row">
       <div class="stat-box info">
         <div class="stat-value" id="report-study">0h</div>
@@ -2776,7 +2776,7 @@ button.fd-it { cursor: pointer; }
 
   <!-- Subject ranking -->
   <div class="card">
-    <h3 class="mb-12">Ranking de materias</h3>
+    <h3 class="mb-12">Ranking de matérias</h3>
     <div id="subject-ranking"></div>
   </div>
 
@@ -2880,15 +2880,15 @@ button.fd-it { cursor: pointer; }
 
 <!-- ═══════════ NEWS PAGE ═══════════ -->
 <div class="page" id="page-news">
-  <h1 class="mb-16">Noticias</h1>
+  <h1 class="mb-16">Notícias</h1>
 
   <div class="news-categories" id="news-categories">
     <button class="news-cat active" onclick="switchNewsCategory('tudo',this)">Tudo</button>
     <button class="news-cat" onclick="switchNewsCategory('economia',this)">Economia</button>
     <button class="news-cat" onclick="switchNewsCategory('mundo',this)">Mundo</button>
-    <button class="news-cat" onclick="switchNewsCategory('saude',this)">Saude</button>
+    <button class="news-cat" onclick="switchNewsCategory('saude',this)">Saúde</button>
     <button class="news-cat" onclick="switchNewsCategory('fitness',this)">Fitness</button>
-    <button class="news-cat" onclick="switchNewsCategory('educacao',this)">Educacao</button>
+    <button class="news-cat" onclick="switchNewsCategory('educacao',this)">Educação</button>
     <button class="news-cat" onclick="switchNewsCategory('tecnologia',this)">Tech</button>
     <button class="news-cat" onclick="switchNewsCategory('esportes',this)">Esportes</button>
   </div>
@@ -2909,7 +2909,7 @@ button.fd-it { cursor: pointer; }
   <div id="news-feed">
     <div class="news-loading" id="news-loading">
       <div class="spinner"></div>
-      <p class="text-secondary text-sm mt-8">Carregando noticias...</p>
+      <p class="text-secondary text-sm mt-8">Carregando notícias...</p>
     </div>
   </div>
 </div>
@@ -3115,7 +3115,7 @@ const DEFAULT_STATE = {
     { id: 'h1', text: 'Estudar', done: false, date: '' },
     { id: 'h2', text: 'Treinar', done: false, date: '' },
     { id: 'h3', text: 'Jejum completo', done: false, date: '' },
-    { id: 'h4', text: 'Beber 2L de agua', done: false, date: '' },
+    { id: 'h4', text: 'Beber 2L de água', done: false, date: '' },
   ],
   streakDays: [],
   favExercises: [],
@@ -3323,8 +3323,8 @@ async function handleAuth(e) {
 
 function translateAuthError(msg) {
   if (msg.includes('Invalid login')) return 'E-mail ou senha incorretos.';
-  if (msg.includes('already registered')) return 'Este e-mail ja esta cadastrado.';
-  if (msg.includes('valid email')) return 'Digite um e-mail valido.';
+  if (msg.includes('already registered')) return 'Este e-mail já está cadastrado.';
+  if (msg.includes('valid email')) return 'Digite um e-mail válido.';
   if (msg.includes('at least 6')) return 'A senha deve ter pelo menos 6 caracteres.';
   if (msg.includes('Email not confirmed')) return 'Confirme seu e-mail antes de entrar.';
   return msg;
@@ -3398,7 +3398,7 @@ sb.auth.onAuthStateChange((event, session) => {
 // ── Date helpers ──
 const isoDay = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const today = () => isoDay(new Date());
-const dayNames = ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'];
+const dayNames = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const pad = n => String(n).padStart(2, '0');
 
 function formatDuration(mins) {
@@ -3499,7 +3499,7 @@ function renderHomeTodaySchedule() {
   const dayIdx = new Date().getDay();
   const dayMap = [6, 0, 1, 2, 3, 4, 5];
   const schedIdx = dayMap[dayIdx];
-  const dayNames = ['Segunda', 'Terca', 'Quarta', 'Quinta', 'Sexta', 'Sabado', 'Domingo'];
+  const dayNames = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
   const active = state.trainSchedules.find(s => s.active);
   if (!active || !active.days[schedIdx]) {
     card.style.display = 'none';
@@ -3510,10 +3510,10 @@ function renderHomeTodaySchedule() {
   const folder = state.trainingFolders.find(f => f.name === active.days[schedIdx]);
   if (folder && folder.exercises && folder.exercises.length) {
     document.getElementById('home-schedule-exercises').innerHTML = folder.exercises.map(ex =>
-      `<p class="text-secondary text-xs" style="padding:3px 0;border-bottom:1px solid var(--border)">${esc(ex.name)} — ${exLine(ex)}</p>`
+      `<p class="text-secondary text-xs" style="padding:3px 0;border-bottom:1px solid var(--border)">${esc(oldTxt(ex.name))} — ${exLine(ex)}</p>`
     ).join('');
   } else {
-    document.getElementById('home-schedule-exercises').innerHTML = `<p class="text-secondary text-sm">${active.days[schedIdx]}</p>`;
+    document.getElementById('home-schedule-exercises').innerHTML = `<p class="text-secondary text-sm">${esc(oldTxt(active.days[schedIdx]))}</p>`;
   }
 }
 
@@ -3566,7 +3566,7 @@ function renderHabits() {
   el.innerHTML = state.habits.map(h => `
     <div class="check-item">
       <div class="check-box ${h.done ? 'checked' : ''}" onclick="toggleHabit('${h.id}')"></div>
-      <span class="check-text ${h.done ? 'done' : ''}">${h.text}</span>
+      <span class="check-text ${h.done ? 'done' : ''}">${esc(oldTxt(h.text))}</span>
     </div>
   `).join('');
 }
@@ -3677,12 +3677,12 @@ function updateStudyDisplay() {
   const el = document.getElementById('study-timer');
   if (studyMode === 'free') {
     el.textContent = pad(Math.floor(studySeconds / 60)) + ':' + pad(studySeconds % 60);
-    document.getElementById('study-mode-label').textContent = 'Cronometro livre';
+    document.getElementById('study-mode-label').textContent = 'Cronômetro livre';
     document.getElementById('study-session-label').textContent = studyRunning ? 'Estudando...' : 'Pronto';
   } else {
     el.textContent = pad(Math.floor(studySeconds / 60)) + ':' + pad(studySeconds % 60);
     document.getElementById('study-mode-label').textContent = `Pomodoro ${pomodoroMin} min`;
-    document.getElementById('study-session-label').textContent = studyRunning ? 'Sessao de foco' : 'Pronto para iniciar';
+    document.getElementById('study-session-label').textContent = studyRunning ? 'Sessão de foco' : 'Pronto para iniciar';
   }
 }
 
@@ -3708,7 +3708,7 @@ function toggleStudyTimer() {
           logStudySession();
           studySeconds = pomodoroMin * 60;
           playRestDoneAlert();
-          showToast('Pomodoro concluido! Faca uma pausa.', 'success');
+          showToast('Pomodoro concluído! Faça uma pausa.', 'success');
         }
       }
       updateStudyDisplay();
@@ -3767,7 +3767,7 @@ function renderStudyWeekChart() {
 function renderSubjects() {
   const el = document.getElementById('subjects-list');
   if (!state.subjects.length) {
-    el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma materia cadastrada</p></div>';
+    el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma matéria cadastrada</p></div>';
     return;
   }
   el.innerHTML = state.subjects.map(s => {
@@ -3786,7 +3786,7 @@ function renderStudyHistory() {
   const el = document.getElementById('study-history-list');
   const sessions = [...state.studySessions].reverse().slice(0, 30);
   if (!sessions.length) {
-    el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma sessao registrada</p></div>';
+    el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma sessão registrada</p></div>';
     return;
   }
   el.innerHTML = sessions.map((s, i) => {
@@ -3796,7 +3796,7 @@ function renderStudyHistory() {
       <div class="dot" style="background:${chartColors.study}"></div>
       <div style="flex:1">
         <span class="fw-600">${s.subject || 'Geral'}</span>
-        <p class="text-secondary text-xs">${s.date} as ${s.time}</p>
+        <p class="text-secondary text-xs">${s.date} às ${s.time}</p>
       </div>
       <span class="fw-600 text-sm" style="margin-right:8px">${formatDuration(s.minutes)}</span>
       <button class="delete-btn" onclick="deleteStudySession(${realIdx})" title="Excluir">
@@ -3807,12 +3807,12 @@ function renderStudyHistory() {
 }
 
 function deleteStudySession(idx) {
-  if (!confirm('Excluir esta sessao de estudo?')) return;
+  if (!confirm('Excluir esta sessão de estudo?')) return;
   state.studySessions.splice(idx, 1);
   persist();
   renderStudyHistory();
   refreshStudy();
-  showToast('Sessao excluida', 'warning');
+  showToast('Sessão excluída', 'warning');
 }
 
 // ══════════ FASTING MODULE ══════════
@@ -3855,7 +3855,7 @@ function toggleFast() {
     state.currentFast = null;
     clearInterval(fastInterval);
     persist();
-    showToast(`Jejum de ${hours}h concluido!`, 'success');
+    showToast(`Jejum de ${hours}h concluído!`, 'success');
   } else {
     state.currentFast = { start: Date.now() };
     persist();
@@ -3948,7 +3948,7 @@ function deleteFast(idx) {
   persist();
   renderFastStats();
   renderFastHistory();
-  showToast('Jejum excluido', 'warning');
+  showToast('Jejum excluído', 'warning');
 }
 
 // ══════════ TRAINING MODULE ══════════
@@ -4037,7 +4037,7 @@ function renderTrainWeekChart() {
 
 // ── Schedule / Agenda ──
 const dayNamesShort = ['Seg','Ter','Qua','Qui','Sex'];
-const dayNamesFull = ['Segunda-feira','Terca-feira','Quarta-feira','Quinta-feira','Sexta-feira'];
+const dayNamesFull = ['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira'];
 
 function renderScheduleView() {
   const selector = document.getElementById('schedule-selector');
@@ -4071,12 +4071,12 @@ function renderScheduleDays(idx) {
       <div class="schedule-day-card">
         <div class="schedule-day-header">
           <h4>${dayNamesFull[di]}</h4>
-          ${folder ? `<span class="schedule-day-label">${folder}</span>` : ''}
+          ${folder ? `<span class="schedule-day-label">${esc(oldTxt(folder))}</span>` : ''}
         </div>
         <div class="schedule-day-exercises">
           ${folderObj && folderObj.exercises && folderObj.exercises.length
-            ? folderObj.exercises.map(ex => `<div class="schedule-day-ex">${esc(ex.name)} · ${exLine(ex)}</div>`).join('')
-            : `<div class="schedule-day-empty">${folder ? 'Pasta sem exercicios' : 'Descanso'}</div>`
+            ? folderObj.exercises.map(ex => `<div class="schedule-day-ex">${esc(oldTxt(ex.name))} · ${exLine(ex)}</div>`).join('')
+            : `<div class="schedule-day-empty">${folder ? 'Pasta sem exercícios' : 'Descanso'}</div>`
           }
         </div>
       </div>`;
@@ -4103,10 +4103,10 @@ function openScheduleModal(existing, editIdx) {
   const body = document.getElementById('modal-body');
   const name = existing ? existing.name : '';
   const days = existing ? existing.days : [null, null, null, null, null];
-  const folderOptions = state.trainingFolders.map(f => `<option value="${f.name}">${f.name}</option>`).join('');
+  const folderOptions = state.trainingFolders.map(f => `<option value="${escAttr(f.name)}">${esc(oldTxt(f.name))}</option>`).join('');
   body.innerHTML = `
     <h2 class="mb-16">${existing ? 'Editar agenda' : 'Nova agenda'}</h2>
-    <div class="input-group"><label>Nome da agenda</label><input type="text" id="sched-name" value="${name}" placeholder="Ex: Semana de forca"></div>
+    <div class="input-group"><label>Nome da agenda</label><input type="text" id="sched-name" value="${name}" placeholder="Ex: Semana de força"></div>
     ${dayNamesShort.map((d, i) => `
       <div class="input-group">
         <label>${dayNamesFull[i]}</label>
@@ -4198,7 +4198,7 @@ function renderFolders(open) {
   const opened = new Set([...el.querySelectorAll('.folder-card.open')].map(c => +c.id.slice(7)));
   if (open === -1) opened.clear(); else if (open !== undefined) opened.add(open);
   if (!state.trainingFolders.length) {
-    el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma pasta criada</p><p class="text-secondary text-xs mt-8">Crie pastas para organizar seus treinos e exercicios</p></div>';
+    el.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma pasta criada</p><p class="text-secondary text-xs mt-8">Crie pastas para organizar seus treinos e exercícios</p></div>';
     return;
   }
   el.innerHTML = state.trainingFolders.map((folder, fi) => {
@@ -4210,7 +4210,7 @@ function renderFolders(open) {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
         </div>
         <div class="folder-info">
-          <h4>${esc(folder.name)}</h4>
+          <h4>${esc(oldTxt(folder.name))}</h4>
           <span>${exCount} exercício${exCount !== 1 ? 's' : ''}</span>
         </div>
         <div class="folder-actions">
@@ -4263,7 +4263,7 @@ function renderTrainHistory() {
           </button>
         </div>
       </div>
-      ${w.exercises.map(ex => `<p class="text-secondary text-xs">${esc(ex.name)} — ${exLine(ex)}${ex.pr ? '<i class="pr-tag">PR</i>' : ''}</p>`).join('')}
+      ${w.exercises.map(ex => `<p class="text-secondary text-xs">${esc(oldTxt(ex.name))} — ${exLine(ex)}${ex.pr ? '<i class="pr-tag">PR</i>' : ''}</p>`).join('')}
       ${w.notes ? `<p class="text-secondary text-xs mt-8" style="font-style:italic">${w.notes}</p>` : ''}
       ${mmMini('hist:' + realIdx, w.exercises)}
     </div>`;
@@ -4272,11 +4272,11 @@ function renderTrainHistory() {
 }
 
 function deleteWorkout(idx) {
-  if (!confirm('Excluir este treino do historico?')) return;
+  if (!confirm('Excluir este treino do histórico?')) return;
   state.workouts.splice(idx, 1);
   persist();
   renderTrainHistory();
-  showToast('Treino excluido', 'warning');
+  showToast('Treino excluído', 'warning');
 }
 
 // ══════════ PROFILE ══════════
@@ -4303,25 +4303,25 @@ function renderAchievements() {
   const streak = calculateStreak();
   const piggyBal = state.piggyBank.balance;
   const achievements = [
-    { id: 'first-study', label: 'Primeira sessao', desc: 'Registre 1 sessao de estudo', earned: state.studySessions.length >= 1 },
+    { id: 'first-study', label: 'Primeira sessão', desc: 'Registre 1 sessão de estudo', earned: state.studySessions.length >= 1 },
     { id: '10h-study', label: '10h de estudo', desc: 'Acumule 10h estudando', earned: totalStudyMin >= 600 },
     { id: '50h-study', label: '50h de estudo', desc: 'Acumule 50h estudando', earned: totalStudyMin >= 3000 },
-    { id: '100h-study', label: 'Centuriao', desc: 'Acumule 100h estudando', earned: totalStudyMin >= 6000 },
+    { id: '100h-study', label: 'Centurião', desc: 'Acumule 100h estudando', earned: totalStudyMin >= 6000 },
     { id: 'first-fast', label: 'Primeiro jejum', desc: 'Complete 1 jejum', earned: state.fasts.length >= 1 },
     { id: '10-fasts', label: '10 jejuns', desc: 'Complete 10 jejuns', earned: state.fasts.length >= 10 },
     { id: 'first-workout', label: 'Primeiro treino', desc: 'Registre 1 treino', earned: state.workouts.length >= 1 },
     { id: '5-workouts', label: '5 treinos', desc: 'Complete 5 treinos', earned: state.workouts.length >= 5 },
     { id: '25-workouts', label: '25 treinos', desc: 'Complete 25 treinos', earned: state.workouts.length >= 25 },
-    { id: '50-workouts', label: 'Maquina', desc: 'Complete 50 treinos', earned: state.workouts.length >= 50 },
+    { id: '50-workouts', label: 'Máquina', desc: 'Complete 50 treinos', earned: state.workouts.length >= 50 },
     { id: 'streak-3', label: 'Foco de 3 dias', desc: '3 dias consecutivos', earned: streak >= 3 },
     { id: 'streak-7', label: 'Semana perfeita', desc: '7 dias consecutivos', earned: streak >= 7 },
     { id: 'streak-14', label: 'Duas semanas', desc: '14 dias consecutivos', earned: streak >= 14 },
-    { id: 'streak-30', label: 'Consistencia', desc: '30 dias consecutivos', earned: streak >= 30 },
+    { id: 'streak-30', label: 'Consistência', desc: '30 dias consecutivos', earned: streak >= 30 },
     { id: 'streak-100', label: 'Lenda', desc: '100 dias consecutivos', earned: streak >= 100 },
-    { id: 'piggy-first', label: 'Investidor', desc: 'Faca seu primeiro deposito', earned: (state.piggyBank.transactions || []).some(t => t.type === 'deposit') },
+    { id: 'piggy-first', label: 'Investidor', desc: 'Faça seu primeiro depósito', earned: (state.piggyBank.transactions || []).some(t => t.type === 'deposit') },
     { id: 'piggy-100', label: 'R$ 100 guardados', desc: 'Acumule R$ 100 no cofrinho', earned: piggyBal >= 100 },
     { id: 'piggy-1000', label: 'Milhar', desc: 'Acumule R$ 1.000 no cofrinho', earned: piggyBal >= 1000 },
-    { id: '3-subjects', label: 'Polivalente', desc: 'Estude 3 materias diferentes', earned: state.subjects.length >= 3 },
+    { id: '3-subjects', label: 'Polivalente', desc: 'Estude 3 matérias diferentes', earned: state.subjects.length >= 3 },
     { id: 'folder-creator', label: 'Organizador', desc: 'Crie 3 pastas de treino', earned: state.trainingFolders.length >= 3 },
   ];
   const el = document.getElementById('achievements-list');
@@ -6233,6 +6233,13 @@ const exNorm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,
 const exWords = s => exNorm(s).split(' ').filter(w => w && !EX_STOP.has(w)).map(w => w.length > 3 ? w.replace(/oes$/, 'ao').replace(/eres$/, 'er').replace(/s$/, '') : w);
 
 const EX_INDEX = new Map();
+// Textos que a versao antiga gravou sem acento: o que esta salvo continua igual, so aparece certo na tela
+const plainTxt = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const OLD_TXT = new Map(['Beber 2L de água', 'finalização', 'pós-treino',
+  ...['Treino A - Peito + Tríceps', 'Treino B - Costas + Bíceps', 'Treino C - Pernas (Quadríceps)', 'Treino D - Ombros + Trapézio', 'Treino E - Pernas (Posterior) + Glúteos'].flatMap(s => [s, s + ' (IA)']),
+  ...'Elevação lateral|Elevação frontal|Elevação de pernas|Elevação pélvica (hip thrust)|Tríceps pulley (corda)|Tríceps pulley (barra reta)|Tríceps testa com barra|Tríceps francês (halter)|Tríceps coice (kickback)|Ponte de glúteos|Encolhimento atrás (barra)|Rotação torácica'.split('|')
+].map(s => [plainTxt(s), s]));
+const oldTxt = s => OLD_TXT.get(s) || s;
 const EXERCISE_LIBRARY = (() => {
   const cats = [], later = [];
   for (const line of EX_DATA.trim().split('\n')) {
@@ -6242,7 +6249,7 @@ const EXERCISE_LIBRARY = (() => {
     const pop = line[0] === '*', [name, fig, sr, level, desc, aka] = line.slice(pop ? 1 : 0).split('|'), cut = sr.indexOf('x'), reps = sr.slice(cut + 1);
     const ex = { name, fig, sets: +sr.slice(0, cut), reps: /^\d+$/.test(reps) ? +reps : reps, level: EX_LEVELS[level], desc, aka: aka ? aka.split(';') : [], pop: pop ? 1 : 0, muscle: c.muscle, cat: c.cat };
     c.exercises.push(ex);
-    for (const n of [name, ...ex.aka]) { const k = exNorm(n); if (!EX_INDEX.has(k)) EX_INDEX.set(k, ex); }
+    for (const n of [name, ...ex.aka]) { const k = exNorm(n), p = plainTxt(n); if (!EX_INDEX.has(k)) EX_INDEX.set(k, ex); if (p !== n) OLD_TXT.set(p, n); }
   }
   for (const [c, n] of later) { const ex = EX_INDEX.get(exNorm(n)); if (ex) c.exercises.push(ex); }
   return cats;
@@ -6285,7 +6292,7 @@ function exSR(ex, long) {
   return long ? `${sets} ${sets === 1 ? 'série' : 'séries'} x ${n} ${u || 'reps'}` : `${sets}x${n}${u}`;
 }
 function exLine(ex, long) {
-  return [exSR(ex, long), exKgLine(ex), ex.notes].filter(Boolean).map(x => esc(String(x))).join(' · ');
+  return [exSR(ex, long), exKgLine(ex), oldTxt(ex.notes)].filter(Boolean).map(x => esc(String(x))).join(' · ');
 }
 function exKgLine(ex) { // pesos diferentes em cada serie aparecem como '40 a 60 kg'
   const w = (ex.log || []).map(s => +s.w || 0), hi = Math.max(+ex.weight || 0, ...w), lo = w.length ? Math.min(...w) : hi;
@@ -6550,7 +6557,7 @@ function renderExerciseLibrary() {
 // ── Escolher exercicios para uma pasta ou para o treino de agora ──
 function openExPicker(target) {
   const el = document.getElementById('ex-picker'), slot = document.getElementById('exb-pick');
-  document.getElementById('ex-picker-sub').textContent = target.fi === undefined ? 'Para o treino de agora' : 'Para a pasta ' + state.trainingFolders[target.fi].name;
+  document.getElementById('ex-picker-sub').textContent = target.fi === undefined ? 'Para o treino de agora' : 'Para a pasta ' + oldTxt(state.trainingFolders[target.fi].name);
   el.classList.add('open');
   slot.innerHTML = '<div class="exb"></div>';
   exMount('pick', slot.firstChild, { target });
@@ -6714,10 +6721,10 @@ const exEditList = () => exEditing.fi === undefined ? currentExercises : exFolde
 function exEditForm(ref) {
   exEditing = ref;
   const it = exEditList()[ref.ei];
-  return `<h2>${esc(it.name)}</h2>
+  return `<h2>${esc(oldTxt(it.name))}</h2>
     <div style="height:8px"></div>
     ${exSetsFields(it, exHasKg(it.name))}
-    <div class="input-group"><label for="xs-notes">Observação (opcional)</label><input type="text" id="xs-notes" maxlength="120" value="${escAttr(it.notes)}" placeholder="Ex: pegada aberta"></div>
+    <div class="input-group"><label for="xs-notes">Observação (opcional)</label><input type="text" id="xs-notes" maxlength="120" value="${escAttr(oldTxt(it.notes))}" placeholder="Ex: pegada aberta"></div>
     <button type="button" class="btn btn-primary w-full" onclick="exEditSave()">Salvar</button>`;
 }
 function exEditSave() {
@@ -6744,7 +6751,7 @@ function exDestForm(name) {
   return `<h2>Adicionar em</h2>
     <p class="text-secondary text-sm mb-12">${esc(name)}</p>
     <button type="button" class="ex-dest" onclick="exDest(-1)">Treino de agora <span>${workoutRunning ? 'em andamento' : 'aba Treino'}</span></button>
-    ${state.trainingFolders.map((f, i) => { const n = (f.exercises || []).length; return `<button type="button" class="ex-dest" onclick="exDest(${i})">${esc(f.name)} <span>${n === 1 ? '1 exercício' : n + ' exercícios'}</span></button>`; }).join('')}
+    ${state.trainingFolders.map((f, i) => { const n = (f.exercises || []).length; return `<button type="button" class="ex-dest" onclick="exDest(${i})">${esc(oldTxt(f.name))} <span>${n === 1 ? '1 exercício' : n + ' exercícios'}</span></button>`; }).join('')}
     <div class="input-group mt-12"><label for="ex-dest-new">Ou crie uma pasta nova</label><div class="flex gap-8"><input type="text" id="ex-dest-new" maxlength="40" placeholder="Ex: Treino A"><button type="button" class="btn btn-primary" onclick="exDestNew()">Criar</button></div></div>`;
 }
 function exDest(i) {
@@ -6754,7 +6761,7 @@ function exDest(i) {
   list.push(exNewItem(ex));
   closeModal();
   if (i < 0) renderCurrentExercises(); else { persist(); renderFolders(); }
-  showToast(i >= 0 ? `Adicionado na pasta "${esc(state.trainingFolders[i].name)}"` : workoutRunning ? 'Adicionado ao treino' : 'Adicionado. Toque em Iniciar treino na aba Treino', 'success');
+  showToast(i >= 0 ? `Adicionado na pasta "${esc(oldTxt(state.trainingFolders[i].name))}"` : workoutRunning ? 'Adicionado ao treino' : 'Adicionado. Toque em Iniciar treino na aba Treino', 'success');
 }
 function exDestNew() {
   const name = exVal('ex-dest-new').trim();
@@ -6941,7 +6948,7 @@ function mmTotals(box, kind, list, months) {
     <div class="mm-list">${rank.map(([k, x], i) => `<button type="button" class="mm-row${i >= few && rank.length > few + 1 ? ' hidden' : ''}" data-r="${k}">${mmDot(lv[k])}<b>${MM_NAMES[k]}</b><span class="mm-bar"><em style="width:${Math.max(3, x / top * 100).toFixed(1)}%"></em></span><small>${mmNum(x)}</small></button>`).join('')}</div>
     ${rank.length > few + 1 ? `<button type="button" class="mm-more">Ver todos os ${rank.length} músculos</button>` : ''}
     ${none.length ? `<p class="mm-note"><b>Ainda sem treino ${when}:</b> ${none.join(', ')}.</p>` : ''}
-    ${s.miss.length ? `<p class="mm-note">Fora da conta, porque não estão na lista: ${s.miss.map(esc).join(', ')}.</p>` : ''}
+    ${s.miss.length ? `<p class="mm-note">Fora da conta, porque não estão na lista: ${s.miss.map(n => esc(oldTxt(n))).join(', ')}.</p>` : ''}
     <p class="mm-note">Cada série vale 1 no músculo principal, metade nos que ajudam e um quarto nos que só firmam o corpo. Alongamento não conta. Não precisa pintar tudo: descanso também faz parte.</p>`;
   mmList(box, mmMount(box.querySelector('.mm-stage'), { lv, tip: k => lv[k] ? mmPlural(s.v[k], 'série', 'séries') + ' · ' + MM_LV[lv[k]].toLowerCase() : 'sem treino', label: 'Mapa muscular. Mais trabalhados: ' + rank.slice(0, 4).map(x => MM_NAMES[x[0]]).join(', ') }));
   return s;
@@ -7014,11 +7021,11 @@ function mmWork(box, list) {
     return s;
   }
   const prs = list.filter(e => e.pr);
-  box.innerHTML = `${prs.length ? `<div class="mm-prs">${prs.map(e => `<p>${TR_SVG.cup}<span>Novo PR em ${esc(e.name)}</span><b>${kgTxt(e.pr.kg || e.weight)} kg</b></p>`).join('')}</div>` : ''}<div class="mm-stage"></div>${MM_RAMP}
+  box.innerHTML = `${prs.length ? `<div class="mm-prs">${prs.map(e => `<p>${TR_SVG.cup}<span>Novo PR em ${esc(oldTxt(e.name))}</span><b>${kgTxt(e.pr.kg || e.weight)} kg</b></p>`).join('')}</div>` : ''}<div class="mm-stage"></div>${MM_RAMP}
     <h3 class="mm-h">Quanto do treino vai para cada músculo</h3>
     <div class="mm-list">${rows.map((r, i) => `<button type="button" class="mm-row${i >= few && rows.length > few + 1 ? ' hidden' : ''}" data-r="${r.k}"><i class="mm-dot" style="background:${mmCss(s.tom[r.k])}"></i><b>${MM_NAMES[r.k]}</b><span class="mm-bar"><em style="width:${Math.max(3, r.x / rows[0].x * 100).toFixed(1)}%"></em></span><small>${esc(mmPct(r))}</small></button>`).join('')}</div>
     ${rows.length > few + 1 ? `<button type="button" class="mm-more">Ver todos os ${rows.length} músculos</button>` : ''}
-    ${s.miss.length ? `<p class="mm-note">Fora da conta, porque não estão na lista: ${s.miss.map(esc).join(', ')}.</p>` : ''}
+    ${s.miss.length ? `<p class="mm-note">Fora da conta, porque não estão na lista: ${s.miss.map(n => esc(oldTxt(n))).join(', ')}.</p>` : ''}
     <p class="mm-note">Somando todos os músculos dá 100%. Cada série vale 1 no músculo principal, metade nos que ajudam e um quarto nos que só firmam o corpo. Alongamento não conta.</p>`;
   const by = Object.fromEntries(rows.map(r => [r.k, r]));
   mmList(box, mmMount(box.querySelector('.mm-stage'), { tom: s.tom, tags: mmTags(rows), tip: k => by[k] ? mmPct(by[k]) + ' do treino' : 'não entra neste treino', label: 'Mapa muscular do treino. ' + mmSay(rows, 6) }));
@@ -7076,7 +7083,7 @@ const mmDate = d => { const [y, m, x] = String(d).split('-').map(Number); return
 function mmFind(ref) {
   const [t, i] = ref.split(':'), f = t === 'folder' ? state.trainingFolders[i] : t === 'hist' ? state.workouts[i] : t === 'ai' ? (window._aiPlan || [])[i] : null;
   if (t === 'now') return { list: currentExercises, title: 'Treino de agora' };
-  return f && { list: f.exercises || [], title: t === 'hist' ? 'Treino de ' + mmDate(f.date) : f.name };
+  return f && { list: f.exercises || [], title: t === 'hist' ? 'Treino de ' + mmDate(f.date) : oldTxt(f.name) };
 }
 function mmOpen(ref, title, note) {
   const r = mmFind(ref);
@@ -7280,11 +7287,11 @@ const mmSoon = ref => { clearTimeout(mmWait); mmWait = setTimeout(() => { const 
 
 // ── Linha de exercicio na pasta (montando o treino) ──
 function fxRow(ex, fi, ei) {
-  const at = `f${fi}.${ei}`, kg = exHasKg(ex.name), [n, u] = exRepParts(ex.reps === undefined || ex.reps === null ? 1 : ex.reps), of = ' de ' + escAttr(ex.name);
+  const at = `f${fi}.${ei}`, kg = exHasKg(ex.name), [n, u] = exRepParts(ex.reps === undefined || ex.reps === null ? 1 : ex.reps), of = ' de ' + escAttr(oldTxt(ex.name));
   return `<div class="folder-ex-item fx">
       <div class="tr-head">
         ${exThumb(ex.name)}
-        <button type="button" class="ex-edit" onclick="openModal('ex-edit',{fi:${fi},ei:${ei}})" title="Observação e unidade"><div class="ex-name">${esc(ex.name)}</div>${ex.notes ? `<div class="ex-detail">${esc(ex.notes)}</div>` : ''}</button>
+        <button type="button" class="ex-edit" onclick="openModal('ex-edit',{fi:${fi},ei:${ei}})" title="Observação e unidade"><div class="ex-name">${esc(oldTxt(ex.name))}</div>${ex.notes ? `<div class="ex-detail">${esc(oldTxt(ex.notes))}</div>` : ''}</button>
         <button type="button" class="ex-ic" onclick="removeFolderExercise(${fi},${ei})" aria-label="Tirar da pasta">${EX_SVG.x}</button>
       </div>
       <div class="fx-f${kg ? '' : ' nokg'}">
@@ -7313,7 +7320,7 @@ function trCard(ex, ei) {
   return `<div class="tr-card" id="tr-${ei}">
       <div class="tr-head">
         ${exThumb(ex.name)}
-        <button type="button" class="ex-edit" onclick="openModal('ex-edit',{ei:${ei}})" title="Mudar tudo de uma vez"><div class="ex-name">${esc(ex.name)}</div>${ex.notes ? `<div class="ex-detail">${esc(ex.notes)}</div>` : ''}${last ? `<div class="ex-detail">Última vez: ${exLine({ ...last, notes: '' })}</div>` : ''}</button>
+        <button type="button" class="ex-edit" onclick="openModal('ex-edit',{ei:${ei}})" title="Mudar tudo de uma vez"><div class="ex-name">${esc(oldTxt(ex.name))}</div>${ex.notes ? `<div class="ex-detail">${esc(oldTxt(ex.notes))}</div>` : ''}${last ? `<div class="ex-detail">Última vez: ${exLine({ ...last, notes: '' })}</div>` : ''}</button>
         <button type="button" class="ex-ic" onclick="removeExercise(${ei})" aria-label="Tirar do treino">${EX_SVG.x}</button>
       </div>
       ${exNoPr(ex.name) ? '' : `<button type="button" class="tr-rec" onclick="openModal('ex-rec',currentExercises[${ei}].name)">${TR_SVG.cup}<span></span></button>`}
@@ -7369,7 +7376,7 @@ function trCheck(ei, si) {
   prCheer(ex);
   trPaint(ei);
   liveSave();
-  if (s.ok && mark && s.w > 0) showToast(`Primeira marca em ${esc(ex.name)}: ${kgTxt(s.w)} kg. Passe disso para bater seu PR.`, 'success', 4500);
+  if (s.ok && mark && s.w > 0) showToast(`Primeira marca em ${esc(oldTxt(ex.name))}: ${kgTxt(s.w)} kg. Passe disso para bater seu PR.`, 'success', 4500);
 }
 function trSets(ei, d) {
   const ex = currentExercises[ei], L = ex && ex.log;
@@ -7400,7 +7407,7 @@ const trDone = list => list.reduce((a, ex) => a + (ex.log || []).filter(s => s.o
 function removeExercise(i) {
   const ex = currentExercises[i], go = () => { if (ex.post) muralDrop(ex.post.key); currentExercises.splice(i, 1); renderCurrentExercises(); };
   if (!ex) return;
-  if (trDone([ex])) trAsk('Tirar do treino?', `${esc(ex.name)} já tem séries marcadas como feitas.`, [['Tirar', 'btn-danger', go], ['Voltar ao treino', 'btn-secondary']]);
+  if (trDone([ex])) trAsk('Tirar do treino?', `${esc(oldTxt(ex.name))} já tem séries marcadas como feitas.`, [['Tirar', 'btn-danger', go], ['Voltar ao treino', 'btn-secondary']]);
   else go();
 }
 function loadFolderToWorkout(fi) {
@@ -7482,7 +7489,7 @@ function trSave(only) {
   persist();
   trReset();
   renderTrainWeekChart();
-  postTeamActivity('workout', { duration, exercises: list.map(e => ({ name: e.name, sets: e.sets, reps: e.reps, weight: e.weight })) });
+  postTeamActivity('workout', { duration, exercises: list.map(e => ({ name: oldTxt(e.name), sets: e.sets, reps: e.reps, weight: e.weight })) });
   const note = 'Bom trabalho!' + (duration >= 60 ? ` Você treinou ${formatDuration(duration / 60)}.` : '') + (up ? ' Os pesos novos já ficaram na pasta.' : '');
   if (mmShare(list).rows.length) mmOpen('hist:' + (state.workouts.length - 1), 'Treino finalizado', note);
   else showToast('Treino finalizado! ' + note, 'success', 4500);
@@ -7520,7 +7527,7 @@ let exRecName = '';
 function exRecForm(name) {
   const kg = exRecord(exRecName = name);
   return `<h2>Seu recorde</h2>
-    <p class="text-secondary text-sm" style="margin:6px 0 14px">Qual foi o maior peso que você já fez em ${esc(name)}? O app usa isso para saber quando você bater seu PR.</p>
+    <p class="text-secondary text-sm" style="margin:6px 0 14px">Qual foi o maior peso que você já fez em ${esc(oldTxt(name))}? O app usa isso para saber quando você bater seu PR.</p>
     <div class="input-group"><label for="xr-kg">Peso (kg)</label><input type="text" id="xr-kg" inputmode="decimal" autocomplete="off" maxlength="6" value="${kg ? kgTxt(kg) : ''}" placeholder="Ex: 60" onfocus="this.select()"></div>
     <button type="button" class="btn btn-primary w-full" onclick="exRecSave()">Salvar</button>`;
 }
@@ -7599,14 +7606,14 @@ function prSync(ex, end) {
   }
   if (ex.post) { muralDrop(ex.post.key); delete ex.post; }
   if (!want) return;
-  const key = postTeamActivity('workout', { pr: { exercise: ex.name, kg: want, old: ex.pr.old }, name: `PR em ${ex.name}: ${kgTxt(want)} kg` }, end ? 0 : 6000);
+  const key = postTeamActivity('workout', { pr: { exercise: oldTxt(ex.name), kg: want, old: ex.pr.old }, name: `PR em ${oldTxt(ex.name)}: ${kgTxt(want)} kg` }, end ? 0 : 6000);
   if (key) ex.post = { key, kg: want };
 }
 function muralPr(p, name, avatar, when) {
   return `<div class="mural-item mural-pr">
       <div class="mural-avatar">${avatar}</div>
       <div class="mural-body">
-        <div class="mural-prt"><b>${name}</b> bateu seu PR em <b>${esc(p.exercise || 'um exercício')}</b></div>
+        <div class="mural-prt"><b>${name}</b> bateu seu PR em <b>${esc(oldTxt(p.exercise) || 'um exercício')}</b></div>
         <div class="mural-prk">${TR_SVG.cup}<b>${kgTxt(p.kg)} kg</b>${p.old ? `<span>antes: ${kgTxt(p.old)} kg</span>` : ''}</div>
         <div class="mural-time">${when}</div>
       </div>
@@ -7640,7 +7647,7 @@ function prNext() {
   el.classList.remove('open');
   if (!it) return;
   const [name, { kg, old }] = it, ex = exMatch(name), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, hot = ex ? mmHot(mmParts(ex)) : {};
-  $('prp-name').textContent = name;
+  $('prp-name').textContent = oldTxt(name);
   $('prp-old').textContent = `Antes: ${kgTxt(old)} kg`;
   $('prp-kg').textContent = kgTxt(kg);
   void el.offsetWidth; // recomeca as animacoes do css
@@ -13450,14 +13457,14 @@ function openModal(type) {
   const body = document.getElementById('modal-body');
   if (type === 'add-subject') {
     body.innerHTML = `
-      <h2 class="mb-16">Nova materia</h2>
-      <div class="input-group"><label>Nome da materia</label><input type="text" id="new-subject-name" placeholder="Ex: Matematica"></div>
+      <h2 class="mb-16">Nova matéria</h2>
+      <div class="input-group"><label>Nome da matéria</label><input type="text" id="new-subject-name" placeholder="Ex: Matemática"></div>
       <button class="btn btn-primary w-full" onclick="addSubject()">Adicionar</button>
     `;
   } else if (type === 'add-folder') {
     body.innerHTML = `
       <h2 class="mb-16">Nova pasta de treino</h2>
-      <div class="input-group"><label>Nome da pasta</label><input type="text" id="new-folder-name" placeholder="Ex: Peito e Triceps"></div>
+      <div class="input-group"><label>Nome da pasta</label><input type="text" id="new-folder-name" placeholder="Ex: Peito e Tríceps"></div>
       <button class="btn btn-primary w-full" onclick="addFolder()">Criar pasta</button>
     `;
   } else if (type === 'html') {
@@ -13482,9 +13489,9 @@ function openModal(type) {
     body.innerHTML = `
       <h2 class="mb-16">Nova equipe</h2>
       <div class="input-group"><label>Nome da equipe</label><input type="text" id="new-team-name" placeholder="Ex: Grupo de estudos"></div>
-      <div class="input-group"><label>Descricao (opcional)</label><input type="text" id="new-team-desc" placeholder="Sobre a equipe"></div>
-      <div class="input-group"><label>Maximo de membros</label><input type="number" id="new-team-max" value="10" min="2" max="50"></div>
-      <label class="flex gap-8 items-center mb-12" style="font-size:13px;color:var(--text-secondary)"><input type="checkbox" id="new-team-public" checked> Equipe publica (qualquer pessoa pode pedir para entrar)</label>
+      <div class="input-group"><label>Descrição (opcional)</label><input type="text" id="new-team-desc" placeholder="Sobre a equipe"></div>
+      <div class="input-group"><label>Máximo de membros</label><input type="number" id="new-team-max" value="10" min="2" max="50"></div>
+      <label class="flex gap-8 items-center mb-12" style="font-size:13px;color:var(--text-secondary)"><input type="checkbox" id="new-team-public" checked> Equipe pública (qualquer pessoa pode pedir para entrar)</label>
       <button class="btn btn-primary w-full" onclick="createTeam()">Criar equipe</button>
     `;
   } else if (type === 'create-challenge') {
@@ -13502,7 +13509,7 @@ function openModal(type) {
       </div>
       <div class="input-group"><label>Meta</label><input type="number" id="chal-target" value="10" min="1"></div>
       <div class="flex gap-8">
-        <div class="input-group" style="flex:1"><label>Inicio</label><input type="date" id="chal-start"></div>
+        <div class="input-group" style="flex:1"><label>Início</label><input type="date" id="chal-start"></div>
         <div class="input-group" style="flex:1"><label>Fim</label><input type="date" id="chal-end"></div>
       </div>
       <button class="btn btn-primary w-full" onclick="createChallenge('${teamId}')">Criar desafio</button>
@@ -13573,7 +13580,7 @@ function addSubject() {
   closeModal({ target: document.getElementById('modal-overlay') });
   renderSubjects();
   refreshStudy();
-  showToast(`Materia "${name}" adicionada`, 'success');
+  showToast(`Matéria "${name}" adicionada`, 'success');
 }
 
 function addFolder() {
@@ -13602,7 +13609,7 @@ function aiQuick(text) {
 }
 
 function parseAIChat() {
-  const input = document.getElementById('ai-chat-input').value.trim().toLowerCase();
+  const input = plainTxt(document.getElementById('ai-chat-input').value.trim().toLowerCase());
   if (!input) return;
 
   const daysMatch = input.match(/(\d)\s*(x|dias|vezes)/);
@@ -13746,11 +13753,11 @@ function buildSplit(days, goal, focus) {
     { name: 'Treino D - Inferior', muscles: ['posterior','quadriceps','gluteos','panturrilha','abdomen'], cardio: true },
   ];
   if (days === 5) return [
-    { name: 'Treino A - Peito + Triceps', muscles: ['peito','triceps'], cardio: false },
-    { name: 'Treino B - Costas + Biceps', muscles: ['costas','biceps','antebraco'], cardio: false },
-    { name: 'Treino C - Pernas (Quadriceps)', muscles: ['quadriceps','panturrilha','abdomen'], cardio: true },
-    { name: 'Treino D - Ombros + Trapezio', muscles: ['ombros','trapezio'], cardio: false },
-    { name: 'Treino E - Pernas (Posterior) + Gluteos', muscles: ['posterior','gluteos','panturrilha','abdomen'], cardio: true },
+    { name: 'Treino A - Peito + Tríceps', muscles: ['peito','triceps'], cardio: false },
+    { name: 'Treino B - Costas + Bíceps', muscles: ['costas','biceps','antebraco'], cardio: false },
+    { name: 'Treino C - Pernas (Quadríceps)', muscles: ['quadriceps','panturrilha','abdomen'], cardio: true },
+    { name: 'Treino D - Ombros + Trapézio', muscles: ['ombros','trapezio'], cardio: false },
+    { name: 'Treino E - Pernas (Posterior) + Glúteos', muscles: ['posterior','gluteos','panturrilha','abdomen'], cardio: true },
   ];
   return [
     { name: 'Treino A - Push', muscles: ['peito','ombros','triceps'], cardio: false },
@@ -13799,8 +13806,8 @@ function renderAIPlan(plan, config) {
   const el = document.getElementById('ai-result');
   el.classList.remove('hidden');
 
-  const goalLabels = { hipertrofia: 'Hipertrofia', forca: 'Forca', emagrecimento: 'Emagrecimento', condicionamento: 'Condicionamento', resistencia: 'Resistencia' };
-  const levelLabels = { iniciante: 'Iniciante', intermediario: 'Intermediario', avancado: 'Avancado' };
+  const goalLabels = { hipertrofia: 'Hipertrofia', forca: 'Força', emagrecimento: 'Emagrecimento', condicionamento: 'Condicionamento', resistencia: 'Resistência' };
+  const levelLabels = { iniciante: 'Iniciante', intermediario: 'Intermediário', avancado: 'Avançado' };
 
   let totalEx = 0;
   plan.forEach(d => totalEx += d.exercises.length);
@@ -13816,7 +13823,7 @@ function renderAIPlan(plan, config) {
         <span class="badge">${goalLabels[config.goal]}</span>
         <span class="badge">${levelLabels[config.level]}</span>
         <span class="badge">${config.duration} min</span>
-        <span class="badge">${totalEx} exercicios</span>
+        <span class="badge">${totalEx} exercícios</span>
       </div>
       <button class="btn btn-primary w-full" onclick="saveAIPlanToFolders()" style="margin-bottom:8px">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
@@ -13832,7 +13839,7 @@ function renderAIPlan(plan, config) {
       <div class="card" style="margin-top:8px" id="ai-day-${di}">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
           <h3 style="margin:0;font-size:14px">${esc(day.name)}</h3>
-          <span class="text-secondary text-xs">${day.exercises.length} exercicios</span>
+          <span class="text-secondary text-xs">${day.exercises.length} exercícios</span>
         </div>
         ${day.exercises.map((ex, ei) => `
           <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border)">
@@ -13841,7 +13848,7 @@ function renderAIPlan(plan, config) {
               <div style="font-size:13px;font-weight:500">${esc(ex.name)}</div>
               <div class="text-secondary" style="font-size:11px">${exLine(ex, true)}</div>
             </div>
-            <button class="btn-icon" style="flex-shrink:0" onclick="swapAIExercise(${di},${ei})" title="Trocar exercicio">
+            <button class="btn-icon" style="flex-shrink:0" onclick="swapAIExercise(${di},${ei})" title="Trocar exercício">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
             </button>
           </div>
@@ -13852,7 +13859,7 @@ function renderAIPlan(plan, config) {
 
     <div class="card text-center" style="margin-top:12px;padding:16px">
       <button class="btn btn-primary" onclick="generateAIWorkout()" style="margin-bottom:8px">🔄 Gerar nova rotina</button>
-      <p class="text-secondary text-xs">Cada geracao seleciona exercicios diferentes</p>
+      <p class="text-secondary text-xs">Cada geração seleciona exercícios diferentes</p>
     </div>
   `;
 
@@ -13868,7 +13875,7 @@ function swapAIExercise(dayIdx, exIdx) {
   const ex = day.exercises[exIdx];
   const { goal, level } = window._aiConfig;
   const [newEx] = getExercisesForMuscle(ex.group, level, 1, day.exercises);
-  if (!newEx) { showToast('Nenhum exercicio alternativo disponivel', 'info'); return; }
+  if (!newEx) { showToast('Nenhum exercício alternativo disponível', 'info'); return; }
   // Cardio mantem o tempo combinado; os outros seguem o objetivo
   const adjusted = { ...(ex.group === 'cardio' ? { ...newEx, sets: ex.sets, reps: ex.reps, weight: 0 } : adjustForGoal(newEx, goal, level)), group: ex.group, notes: ex.notes };
   day.exercises[exIdx] = adjusted;
@@ -13878,7 +13885,7 @@ function swapAIExercise(dayIdx, exIdx) {
 
 function saveAIPlanToFolders() {
   if (!window._aiPlan) return;
-  const existing = state.trainingFolders.map(f => f.name);
+  const existing = state.trainingFolders.map(f => oldTxt(f.name));
   for (const day of window._aiPlan) {
     let folderName = day.name;
     if (existing.includes(folderName)) folderName = day.name + ' (IA)';
@@ -13930,7 +13937,7 @@ function exportData() {
 }
 
 async function confirmClear() {
-  if (confirm('Tem certeza que deseja apagar todos os dados? Esta acao nao pode ser desfeita.')) {
+  if (confirm('Tem certeza que deseja apagar todos os dados? Esta ação não pode ser desfeita.')) {
     clearTimeout(syncTimeout); // um envio marcado antes traria tudo de volta
     for (const k of [...STATE_KEYS, 'live', 'mural', 'foodMenu', 'quotes', 'rates', 'sim', 'ivPick', 'cotacoes']) {
       try { localStorage.removeItem('lt_' + k); } catch {}
@@ -13980,7 +13987,7 @@ function importDataFromFile(event) {
       showToast(`Dados importados com sucesso (${count} categorias)`, 'success');
       setTimeout(() => location.reload(), 1000);
     } catch (err) {
-      showToast('Arquivo invalido. Use um backup JSON do Life Tracker.', 'error');
+      showToast('Arquivo inválido. Use um backup JSON do Life Tracker.', 'error');
     }
   };
   reader.readAsText(file);
@@ -14089,7 +14096,7 @@ async function loadNews(category) {
     return;
   }
 
-  feed.innerHTML = '<div class="news-loading" id="news-loading"><div class="spinner"></div><p class="text-secondary text-sm mt-8">Carregando noticias...</p></div>';
+  feed.innerHTML = '<div class="news-loading" id="news-loading"><div class="spinner"></div><p class="text-secondary text-sm mt-8">Carregando notícias...</p></div>';
 
   try {
     const rssUrl = NEWS_FEEDS[category] || NEWS_FEEDS.tudo;
@@ -14134,7 +14141,7 @@ async function loadNews(category) {
     }
 
     if (!newsItems.length) {
-      feed.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma noticia encontrada</p></div>';
+      feed.innerHTML = '<div class="empty-state"><p class="text-secondary">Nenhuma notícia encontrada</p></div>';
       return;
     }
 
@@ -14165,7 +14172,7 @@ async function loadNews(category) {
     newsCache[category] = { html, time: Date.now() };
   } catch (e) {
     console.error('News fetch error:', e);
-    feed.innerHTML = '<div class="empty-state"><p class="text-secondary">Erro ao carregar noticias</p><p class="text-secondary text-xs mt-8">Verifique sua conexao</p><button class="btn btn-primary mt-12" onclick="loadNews(\'' + category + '\')">Tentar novamente</button></div>';
+    feed.innerHTML = '<div class="empty-state"><p class="text-secondary">Erro ao carregar notícias</p><p class="text-secondary text-xs mt-8">Verifique sua conexão</p><button class="btn btn-primary mt-12" onclick="loadNews(\'' + category + '\')">Tentar novamente</button></div>';
   }
 }
 
@@ -14237,7 +14244,7 @@ async function loadPedidos() {
     (recProfiles || []).forEach(p => pm[p.user_id] = p);
     recList.innerHTML = received.map(r => {
       const p = pm[r.requester_id] || {};
-      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'}</div></div><div class="friend-actions"><button class="btn-accept" onclick="acceptFriendRequest('${r.id}')">Aceitar</button><button class="btn-reject" onclick="rejectFriendRequest('${r.id}')">Recusar</button></div></div>`;
+      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuário')}</div><div class="friend-tag">#${p.user_tag || '???'}</div></div><div class="friend-actions"><button class="btn-accept" onclick="acceptFriendRequest('${r.id}')">Aceitar</button><button class="btn-reject" onclick="rejectFriendRequest('${r.id}')">Recusar</button></div></div>`;
     }).join('');
   } else {
     recList.innerHTML = '<div class="empty-state"><p class="text-secondary text-sm">Nenhum pedido recebido</p></div>';
@@ -14253,7 +14260,7 @@ async function loadPedidos() {
     (sentProfiles || []).forEach(p => sm[p.user_id] = p);
     sentList.innerHTML = sent.map(r => {
       const p = sm[r.receiver_id] || {};
-      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'} · <span class="pending-tag">Pendente</span></div></div><div class="friend-actions"><button class="btn-reject" onclick="cancelFriendRequest('${r.id}')">Cancelar</button></div></div>`;
+      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuário')}</div><div class="friend-tag">#${p.user_tag || '???'} · <span class="pending-tag">Pendente</span></div></div><div class="friend-actions"><button class="btn-reject" onclick="cancelFriendRequest('${r.id}')">Cancelar</button></div></div>`;
     }).join('');
   } else {
     sentList.innerHTML = '<div class="empty-state"><p class="text-secondary text-sm">Nenhum pedido enviado</p></div>';
@@ -14275,7 +14282,7 @@ async function loadPedidos() {
       (trProfiles || []).forEach(p => tm[p.user_id] = p);
       teamReqList.innerHTML = teamReqs.map(r => {
         const p = tm[r.user_id] || {};
-        return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'} → ${esc(teamNameMap[r.team_id] || '')}</div></div><div class="friend-actions"><button class="btn-accept" onclick="acceptTeamRequest('${r.id}','${r.team_id}')">Aceitar</button><button class="btn-reject" onclick="rejectTeamRequest('${r.id}','${r.team_id}')">Recusar</button></div></div>`;
+        return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuário')}</div><div class="friend-tag">#${p.user_tag || '???'} → ${esc(teamNameMap[r.team_id] || '')}</div></div><div class="friend-actions"><button class="btn-accept" onclick="acceptTeamRequest('${r.id}','${r.team_id}')">Aceitar</button><button class="btn-reject" onclick="rejectTeamRequest('${r.id}','${r.team_id}')">Recusar</button></div></div>`;
       }).join('');
     } else {
       teamReqList.innerHTML = '<div class="empty-state"><p class="text-secondary text-sm">Nenhum pedido de equipe</p></div>';
@@ -14296,18 +14303,18 @@ async function cancelFriendRequest(friendshipId) {
 }
 
 async function sendFriendRequest() {
-  if (!currentUser) { alert('Faca login primeiro'); return; }
+  if (!currentUser) { alert('Faça login primeiro'); return; }
   const tag = document.getElementById('search-user-input').value.trim().toUpperCase().replace('#', '');
   if (!tag) return;
   const { data: target } = await sb.from('user_profiles').select('user_id, display_name, user_tag').eq('user_tag', tag).single();
-  if (!target) { alert('Usuario nao encontrado'); return; }
-  if (target.user_id === currentUser.id) { alert('Voce nao pode adicionar a si mesmo'); return; }
+  if (!target) { alert('Usuário não encontrado'); return; }
+  if (target.user_id === currentUser.id) { alert('Você não pode adicionar a si mesmo'); return; }
   const { data: existing } = await sb.from('friendships').select('id, status')
     .or(`and(requester_id.eq.${currentUser.id},receiver_id.eq.${target.user_id}),and(requester_id.eq.${target.user_id},receiver_id.eq.${currentUser.id})`);
   if (existing && existing.length) {
     const s = existing[0].status;
-    if (s === 'accepted') { alert('Voces ja sao amigos!'); return; }
-    if (s === 'pending') { alert('Pedido ja enviado!'); return; }
+    if (s === 'accepted') { alert('Vocês já são amigos!'); return; }
+    if (s === 'pending') { alert('Pedido já enviado!'); return; }
   }
   const { error } = await sb.from('friendships').insert({ requester_id: currentUser.id, receiver_id: target.user_id });
   if (error) { alert('Erro ao enviar pedido'); console.error(error); return; }
@@ -14338,9 +14345,9 @@ function esc(s) { const d = document.createElement('div'); d.textContent = s || 
 function genTag(prefix) { return prefix + '-' + String(Math.floor(Math.random() * 10000)).padStart(4, '0'); }
 
 async function createTeam() {
-  if (!currentUser) { alert('Faca login primeiro'); return; }
+  if (!currentUser) { alert('Faça login primeiro'); return; }
   const name = document.getElementById('new-team-name').value.trim();
-  if (!name) { alert('Nome obrigatorio'); return; }
+  if (!name) { alert('Nome obrigatório'); return; }
   const desc = document.getElementById('new-team-desc').value.trim();
   const maxM = parseInt(document.getElementById('new-team-max').value) || 10;
   const isPublic = document.getElementById('new-team-public').checked;
@@ -14442,7 +14449,7 @@ async function loadTeamMural(teamId) {
   }
   el.innerHTML = list.map(a => {
     const p = profileMap[a.user_id] || {};
-    const name = esc(p.display_name || 'Usuario');
+    const name = esc(p.display_name || 'Usuário');
     const avatar = p.avatar_emoji || '👤';
     const d = a.data || {};
     let icon = '📋', text = '';
@@ -14450,9 +14457,9 @@ async function loadTeamMural(teamId) {
     if (a.type === 'workout') {
       icon = '💪';
       const dur = d.duration ? Math.round(d.duration / 60) : 0;
-      text = `Completou treino${d.name ? ' <b>' + esc(d.name) + '</b>' : ''} · ${dur} min`;
+      text = `Completou treino${d.name ? ' <b>' + esc(oldTxt(d.name)) + '</b>' : ''} · ${dur} min`;
       if (d.exercises && d.exercises.length) {
-        text += '<div class="mural-exercises" style="margin-top:4px;font-size:11px;color:var(--text-muted)">' + d.exercises.map(e => esc(e.name || e)).join(', ') + '</div>';
+        text += '<div class="mural-exercises" style="margin-top:4px;font-size:11px;color:var(--text-muted)">' + d.exercises.map(e => esc(oldTxt(e.name || e))).join(', ') + '</div>';
       }
     } else if (a.type === 'study') {
       icon = '📚';
@@ -14532,7 +14539,7 @@ function openAddAgendaEvent(teamId) {
   el.insertAdjacentHTML('afterbegin', `
     <div class="card mb-12" id="add-agenda-form">
       <h3 class="mb-8">Novo evento</h3>
-      <div class="input-group"><label>Titulo</label><input type="text" id="agenda-title" placeholder="Ex: Treino em grupo"></div>
+      <div class="input-group"><label>Título</label><input type="text" id="agenda-title" placeholder="Ex: Treino em grupo"></div>
       <div class="flex gap-8">
         <div class="input-group" style="flex:1"><label>Data</label><input type="date" id="agenda-date" value="${todayStr}"></div>
         <div class="input-group" style="flex:1"><label>Hora</label><input type="time" id="agenda-time" value="08:00"></div>
@@ -14547,7 +14554,7 @@ function openAddAgendaEvent(teamId) {
 
 async function saveAgendaEvent(teamId) {
   const title = document.getElementById('agenda-title').value.trim();
-  if (!title) { alert('Titulo obrigatorio'); return; }
+  if (!title) { alert('Título obrigatório'); return; }
   const date = document.getElementById('agenda-date').value;
   const time = document.getElementById('agenda-time').value;
   const { error } = await sb.from('team_agenda').insert({ team_id: teamId, title, event_date: date, event_time: time, created_by: currentUser.id });
@@ -14575,7 +14582,7 @@ async function loadTeamWorkouts(teamId) {
       const exCount = (w.exercises || []).length;
       return `<div class="shared-workout-card" onclick="openModal('shared-workout-detail','${w.id}','${teamId}')">
         <div class="shared-workout-name">${esc(w.name)}</div>
-        <div class="shared-workout-meta">${exCount} exercicio${exCount !== 1 ? 's' : ''} · por ${esc(p.display_name || '?')}</div>
+        <div class="shared-workout-meta">${exCount} exercício${exCount !== 1 ? 's' : ''} · por ${esc(p.display_name || '?')}</div>
         ${w.description ? '<div class="shared-workout-exercises">' + esc(w.description) + '</div>' : ''}
       </div>`;
     }).join('');
@@ -14587,11 +14594,11 @@ function openAddSharedWorkout(teamId) {
   const body = document.getElementById('modal-body');
   body.innerHTML = `
     <h2 class="mb-12">Novo treino compartilhado</h2>
-    <div class="input-group"><label>Nome do treino</label><input type="text" id="sw-name" placeholder="Ex: Costas e Biceps"></div>
-    <div class="input-group"><label>Descricao (opcional)</label><input type="text" id="sw-desc" placeholder="Ex: Treino pesado para hipertrofia"></div>
-    <h3 class="mb-8 mt-12">Exercicios</h3>
+    <div class="input-group"><label>Nome do treino</label><input type="text" id="sw-name" placeholder="Ex: Costas e Bíceps"></div>
+    <div class="input-group"><label>Descrição (opcional)</label><input type="text" id="sw-desc" placeholder="Ex: Treino pesado para hipertrofia"></div>
+    <h3 class="mb-8 mt-12">Exercícios</h3>
     <div id="sw-exercises-list"></div>
-    <button class="btn w-full mb-12" onclick="addSharedWorkoutExercise()">+ Exercicio</button>
+    <button class="btn w-full mb-12" onclick="addSharedWorkoutExercise()">+ Exercício</button>
     <div class="flex gap-8">
       <button class="btn btn-primary" style="flex:1" onclick="saveSharedWorkout('${teamId}')">Salvar treino</button>
       <button class="btn" style="flex:1" onclick="showTeamDetail('${teamId}')">Voltar</button>
@@ -14605,9 +14612,9 @@ function addSharedWorkoutExercise() {
   const i = swExerciseCount++;
   document.getElementById('sw-exercises-list').insertAdjacentHTML('beforeend', `
     <div class="card mb-8" id="sw-ex-${i}" style="padding:10px">
-      <div class="input-group mb-4"><input type="text" id="sw-ex-name-${i}" placeholder="Nome do exercicio"></div>
+      <div class="input-group mb-4"><input type="text" id="sw-ex-name-${i}" placeholder="Nome do exercício"></div>
       <div class="flex gap-8">
-        <div class="input-group" style="flex:1"><label style="font-size:10px">Series</label><input type="number" id="sw-ex-sets-${i}" value="3" min="1"></div>
+        <div class="input-group" style="flex:1"><label style="font-size:10px">Séries</label><input type="number" id="sw-ex-sets-${i}" value="3" min="1"></div>
         <div class="input-group" style="flex:1"><label style="font-size:10px">Reps</label><input type="number" id="sw-ex-reps-${i}" value="12" min="1"></div>
         <button style="background:none;border:none;color:var(--danger);font-size:18px;cursor:pointer;align-self:flex-end;padding:4px" onclick="document.getElementById('sw-ex-${i}').remove()">✕</button>
       </div>
@@ -14617,7 +14624,7 @@ function addSharedWorkoutExercise() {
 
 async function saveSharedWorkout(teamId) {
   const name = document.getElementById('sw-name').value.trim();
-  if (!name) { alert('Nome obrigatorio'); return; }
+  if (!name) { alert('Nome obrigatório'); return; }
   const desc = document.getElementById('sw-desc').value.trim();
   const exercises = [];
   document.querySelectorAll('[id^="sw-ex-name-"]').forEach(el => {
@@ -14649,13 +14656,13 @@ async function showSharedWorkoutDetail(workoutId, teamId) {
     <h2 class="mb-4">${esc(w.name)}</h2>
     <p class="text-secondary text-sm mb-12">Criado por ${esc(p.display_name || '?')}</p>
     ${w.description ? '<p class="text-secondary text-sm mb-12">' + esc(w.description) + '</p>' : ''}
-    <h3 class="mb-8">Exercicios</h3>
+    <h3 class="mb-8">Exercícios</h3>
     ${(w.exercises || []).map(e => `
       <div class="agenda-event mb-4">
-        <span style="flex:1;font-weight:600">${esc(e.name)}</span>
+        <span style="flex:1;font-weight:600">${esc(oldTxt(e.name))}</span>
         <span class="text-secondary text-xs">${exSR(e)}</span>
       </div>
-    `).join('') || '<p class="text-secondary text-sm">Nenhum exercicio</p>'}
+    `).join('') || '<p class="text-secondary text-sm">Nenhum exercício</p>'}
     <div class="flex gap-8 mt-12">
       <button class="btn btn-primary" style="flex:1" onclick="useSharedWorkout(${escAttr(JSON.stringify(w.exercises || []))})">Usar no meu treino</button>
       ${canEdit ? `<button class="btn btn-danger" style="flex:1" onclick="deleteSharedWorkout('${w.id}','${teamId}')">Deletar</button>` : ''}
@@ -14672,7 +14679,7 @@ function useSharedWorkout(exercises) {
   closeModal({ target: document.getElementById('modal-overlay') });
   navigate('treino');
   renderCurrentExercises();
-  showToast('Exercicios adicionados ao treino!', 'success');
+  showToast('Exercícios adicionados ao treino!', 'success');
 }
 
 async function deleteSharedWorkout(wid, teamId) {
@@ -14710,14 +14717,14 @@ async function loadTeamMembersTab(teamId) {
   if (requests && requests.length) {
     html += '<h3 class="mb-8">Pedidos de entrada</h3>' + requests.map(r => {
       const p = reqProfiles[r.user_id] || {};
-      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'}</div></div><div class="friend-actions"><button class="btn-accept" onclick="acceptTeamRequest('${r.id}','${teamId}')">Aceitar</button><button class="btn-reject" onclick="rejectTeamRequest('${r.id}','${teamId}')">Recusar</button></div></div>`;
+      return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuário')}</div><div class="friend-tag">#${p.user_tag || '???'}</div></div><div class="friend-actions"><button class="btn-accept" onclick="acceptTeamRequest('${r.id}','${teamId}')">Aceitar</button><button class="btn-reject" onclick="rejectTeamRequest('${r.id}','${teamId}')">Recusar</button></div></div>`;
     }).join('');
   }
   html += '<h3 class="mb-8 mt-12">Membros</h3>';
   html += memberIds.map(uid => {
     const p = profileMap[uid] || {};
     const role = roleMap[uid];
-    return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuario')}</div><div class="friend-tag">#${p.user_tag || '???'} · ${role === 'owner' ? 'Dono' : role === 'admin' ? 'Admin' : 'Membro'}</div></div></div>`;
+    return `<div class="friend-card"><div class="friend-avatar">${p.avatar_emoji || '👤'}</div><div class="friend-info"><div class="friend-name">${esc(p.display_name || 'Usuário')}</div><div class="friend-tag">#${p.user_tag || '???'} · ${role === 'owner' ? 'Dono' : role === 'admin' ? 'Admin' : 'Membro'}</div></div></div>`;
   }).join('');
   el.innerHTML = html;
 }
@@ -14725,7 +14732,7 @@ async function loadTeamMembersTab(teamId) {
 function showOfensivaModal() {
   const streak = calculateStreak();
   const body = document.getElementById('modal-body');
-  const weekDays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab'];
+  const weekDays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   const todayDate = new Date();
   const startOfWeek = new Date(todayDate);
   startOfWeek.setDate(todayDate.getDate() - todayDate.getDay());
@@ -14747,8 +14754,8 @@ function showOfensivaModal() {
     { days: 3, label: 'Foco de 3 dias', icon: '⭐' },
     { days: 7, label: 'Semana perfeita', icon: '🌟' },
     { days: 14, label: 'Duas semanas', icon: '💫' },
-    { days: 30, label: 'Mes consistente', icon: '🏅' },
-    { days: 50, label: 'Meio centenario', icon: '🥇' },
+    { days: 30, label: 'Mês consistente', icon: '🏅' },
+    { days: 50, label: 'Meio centenário', icon: '🥇' },
     { days: 100, label: 'Lenda', icon: '👑' },
     { days: 365, label: 'Um ano inteiro', icon: '🏆' },
   ];
@@ -14789,15 +14796,15 @@ function formatDate(d) {
 }
 
 async function requestJoinTeam() {
-  if (!currentUser) { alert('Faca login primeiro'); return; }
+  if (!currentUser) { alert('Faça login primeiro'); return; }
   const tag = document.getElementById('search-team-input').value.trim().toUpperCase().replace('#', '');
   if (!tag) return;
   const { data: team } = await sb.from('teams').select('id, name').eq('team_tag', tag).single();
-  if (!team) { alert('Equipe nao encontrada'); return; }
+  if (!team) { alert('Equipe não encontrada'); return; }
   const { data: existing } = await sb.from('team_members').select('id').eq('team_id', team.id).eq('user_id', currentUser.id);
-  if (existing && existing.length) { alert('Voce ja esta nessa equipe!'); return; }
+  if (existing && existing.length) { alert('Você já está nessa equipe!'); return; }
   const { data: pendingReq } = await sb.from('team_requests').select('id').eq('team_id', team.id).eq('user_id', currentUser.id).eq('status', 'pending');
-  if (pendingReq && pendingReq.length) { alert('Pedido ja enviado!'); return; }
+  if (pendingReq && pendingReq.length) { alert('Pedido já enviado!'); return; }
   const { error } = await sb.from('team_requests').insert({ team_id: team.id, user_id: currentUser.id });
   if (error) { alert('Erro ao pedir entrada'); console.error(error); return; }
   document.getElementById('search-team-input').value = '';
@@ -14820,7 +14827,7 @@ async function rejectTeamRequest(requestId, teamId) {
 }
 
 async function deleteTeam(teamId) {
-  if (!confirm('Tem certeza que quer deletar essa equipe? Isso nao pode ser desfeito.')) return;
+  if (!confirm('Tem certeza que quer deletar essa equipe? Isso não pode ser desfeito.')) return;
   await sb.from('team_activities').delete().eq('team_id', teamId);
   await sb.from('team_agenda').delete().eq('team_id', teamId);
   await sb.from('team_shared_workouts').delete().eq('team_id', teamId);
@@ -14845,7 +14852,7 @@ async function leaveTeam(teamId) {
 
 async function createChallenge(teamId) {
   const name = document.getElementById('chal-name').value.trim();
-  if (!name) { alert('Nome obrigatorio'); return; }
+  if (!name) { alert('Nome obrigatório'); return; }
   const type = document.getElementById('chal-type').value;
   const target = parseInt(document.getElementById('chal-target').value) || 10;
   const start = document.getElementById('chal-start').value;
