@@ -24,6 +24,8 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Cotações e taxas são de agora: um preço guardado passaria por preço novo
+  if (/(^|\.)(binance\.vision|awesomeapi\.com\.br|brapi\.dev|brasilapi\.com\.br|bcb\.gov\.br)$/.test(new URL(e.request.url).hostname)) return;
   // Corpo 3D: usa a cópia guardada para não gastar internet. Se o arquivo mudar, troque o CACHE_NAME
   if (new URL(e.request.url).pathname === '/life-tracker/corpo2.json') {
     e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
