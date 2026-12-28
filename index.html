@@ -4,7 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Life Tracker</title>
-<meta name="claude:search" content="Aplicativo de celular para acompanhar estudos, jejum, treino, alimentação, dinheiro guardado e amigos em um só lugar. A pessoa soma calorias, proteína, carboidrato e gordura do dia, vê metas e dietas por objetivo, monta treinos com mais de 1.700 exercícios em 3D e acompanha o mapa muscular. Em investimentos há cotações, cofrinho com rendimento e simulador com gráfico. Tema escuro preto e roxo ou claro, com menu embaixo. Também: life tracker, contador de calorias, diário de treino, app de hábitos, planner de estudos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Life Tracker">
+<meta property="og:title" content="Life Tracker">
+<meta property="og:description" content="Treinos com exercícios em 3D e mapa muscular, alimentação, estudos e investimentos em um só lugar.">
+<meta property="og:image" content="https://luiscamargo67.github.io/life-tracker/icon-512.png">
+<meta name="claude:search" content="Aplicativo de celular para acompanhar estudos, jejum, treino, alimentação, dinheiro guardado e amigos em um só lugar. A pessoa soma calorias, proteína, carboidrato e gordura do dia, vê metas e dietas por objetivo, monta treinos com mais de 1.700 exercícios em 3D acompanha o mapa muscular e compartilha o treino por link ou imagem. Em investimentos há cotações, cofrinho com rendimento e simulador com gráfico. Tema escuro preto e roxo ou claro, com menu embaixo. Também: life tracker, contador de calorias, diário de treino, app de hábitos, planner de estudos.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Life Tracker">
@@ -1450,6 +1456,43 @@ button.ex-th:not(.off)::after {
 .mural-prk b { font: 700 19px/1.1 var(--font-display); }
 .mural-prk span { font: 400 12px/1.2 var(--font-body); color: var(--text-secondary); }
 
+/* ── Compartilhar treino e treino recebido ── */
+.folder-footer { flex-wrap: wrap; }
+.sh-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.sh-btn svg, #sh-sheet .btn svg, .sr-home .btn svg { flex-shrink: 0; }
+.folder-footer .sh-btn { flex: 1 1 100%; }
+.sh-pre { display: flex; align-items: center; justify-content: center; height: clamp(220px, calc(100vh - 380px), 560px); height: clamp(220px, calc(100dvh - 380px), 560px); transition: opacity 0.2s; }
+.sh-pre.busy img { opacity: 0.45; }
+.sh-pre img { display: block; max-width: 100%; max-height: 100%; border-radius: 14px; box-shadow: 0 0 0 1px var(--border), 0 12px 30px rgba(0,0,0,0.35); -webkit-touch-callout: default; }
+.sh-pre.big { height: auto; }
+.sh-pre.big img { width: 100%; max-height: none; }
+.sh-wait { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 20px; font: 400 13.5px/1.5 var(--font-body); color: var(--text-secondary); text-align: center; }
+.sh-wait i { width: 30px; height: 30px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: shSpin 0.9s linear infinite; }
+@keyframes shSpin { to { transform: rotate(360deg); } }
+#sh-sheet .iv-tog { margin-top: 14px; }
+#sh-sheet .btn, .sr-home .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+#sh-act .btn { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+.sh-more { display: flex; gap: 8px; margin-top: 12px; }
+.sh-more:empty { display: none; }
+.sh-more .btn { flex: 1; min-height: 42px; }
+.sh-raw { margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elevated); }
+.sh-raw p { margin-bottom: 8px; font: 400 13px/1.45 var(--font-body); color: var(--text-secondary); }
+.sh-raw textarea { display: block; width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-card); color: var(--text-primary); font: 400 16px/1.35 var(--font-body); word-break: break-all; resize: none; }
+#sr-sheet { z-index: 205; }
+.sr-list { margin-top: 6px; }
+.sr-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.sr-row:last-child { border-bottom: none; }
+.sr-row .ex-th { flex-shrink: 0; }
+.sr-row > div { flex: 1; min-width: 0; }
+.sr-row b { display: block; font: 600 14px/1.3 var(--font-body); overflow-wrap: anywhere; }
+.sr-row small { display: block; margin-top: 3px; font: 400 12.5px/1.4 var(--font-body); color: var(--text-secondary); overflow-wrap: anywhere; }
+.sr-home { margin-top: 14px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; }
+.sr-home p { margin-bottom: 10px; font: 400 12.5px/1.5 var(--font-body); color: var(--text-secondary); }
+.sr-home .btn { width: 100%; min-height: 42px; }
+/* Na tela de entrar so da para ver: favoritar mexeria nos dados antes de ler a conta */
+.sh-out #exd-act .exb-fav { display: none; }
+@media (prefers-reduced-motion: reduce) { .sh-wait i { animation-duration: 3s; } .sh-pre { transition: none; } }
+
 /* ── Graficos (graf.js) ── */
 :root { --g1: #338ced; --g2: #e76624; --g3: #00a888; --g4: #d28e05; --up: #53c556; --down: #eb6263; }
 [data-theme="light"] { --g1: #257de0; --g2: #f47230; --g3: #00b894; --g4: #f2a600; --up: #006c10; --down: #c02b2f; }
@@ -2434,6 +2477,7 @@ button.fd-it { cursor: pointer; }
   <!-- Exercises tab -->
   <div id="train-exercises-tab" class="hidden">
     <button class="btn btn-primary w-full mb-12" onclick="openModal('add-folder')">+ Nova pasta de treino</button>
+    <button type="button" class="btn btn-secondary w-full mb-12 sh-btn" onclick="shAsk()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M8 11.5l4 4 4-4M5 19.5h14"/></svg>Abrir treino recebido</button>
     <div id="folders-list"></div>
   </div>
 
@@ -2962,7 +3006,36 @@ button.fd-it { cursor: pointer; }
       <button type="button" class="modal-close-x" onclick="mmClose()" aria-label="Fechar">&times;</button>
     </div>
     <div id="mm-body"></div>
-    <div class="exd-act"><button type="button" class="btn btn-secondary" onclick="mmClose()">Fechar</button></div>
+    <div class="exd-act"><button type="button" class="btn btn-secondary" onclick="mmClose()">Fechar</button><button type="button" class="btn btn-primary sh-btn" onclick="shOpen(mmRef)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M5 12.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5.5"/></svg>Compartilhar</button></div>
+  </div>
+</div>
+<div class="exd" id="sr-sheet" role="dialog" aria-modal="true" aria-labelledby="sr-name">
+  <div class="exd-box">
+    <div class="exd-top">
+      <div>
+        <h2 id="sr-name"></h2>
+        <p id="sr-sub"></p>
+      </div>
+      <button type="button" class="modal-close-x" onclick="shGotClose()" aria-label="Fechar">&times;</button>
+    </div>
+    <div id="sr-body"></div>
+    <div class="exd-act"><button type="button" class="btn btn-secondary" style="flex:0 1 auto" onclick="shGotClose()">Fechar</button><button type="button" class="btn btn-primary" onclick="shKeep()">Salvar nos meus treinos</button></div>
+  </div>
+</div>
+<div class="exd" id="sh-sheet" role="dialog" aria-modal="true" aria-labelledby="sh-name" onclick="if(event.target===this)shClose()">
+  <div class="exd-box">
+    <div class="exd-top">
+      <div>
+        <h2 id="sh-name">Compartilhar treino</h2>
+        <p id="sh-sub"></p>
+      </div>
+      <button type="button" class="modal-close-x" onclick="shClose()" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="sh-pre" id="sh-pre" onclick="this.classList.toggle('big')"></div>
+    <button type="button" class="iv-tog" role="switch" aria-checked="true" id="sh-kg" onclick="shKg()"><span>Mostrar pesos e observações<small>Vale para a imagem e para o link</small></span><i></i></button>
+    <div class="sh-more" id="sh-more"></div>
+    <p class="mm-note" id="sh-tip"></p>
+    <div class="exd-act" id="sh-act"></div>
   </div>
 </div>
 <div class="prp" id="pr-pop" onclick="prNext()">
@@ -3093,7 +3166,9 @@ function load(key, fallback) {
   try { const v = localStorage.getItem('lt_' + key); return v ? JSON.parse(v) : fallback; }
   catch { return fallback; }
 }
+let tabAt = load('lastUpdate', 0); // ultima gravacao que esta aba conhece
 function save(key, val) {
+  if (key === 'lastUpdate') tabAt = val;
   try { localStorage.setItem('lt_' + key, JSON.stringify(val)); } catch {}
 }
 
@@ -3127,12 +3202,29 @@ const DEFAULT_STATE = {
   weightLog: [],
 };
 
+// ── Agenda da IA: a versao antiga gravava cada treino um dia depois (comecava na terca) ──
+const AG_SLOTS = { 1: [0], 2: [0, 2], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5] }; // 0 = segunda
+// Volta um dia nas agendas criadas por aquela versao, uma vez so (v: 2 = ja esta certa). As mexidas pela pessoa ficam como estao
+function agFix(list) {
+  let n = 0;
+  for (const s of Array.isArray(list) ? list : []) {
+    if (!s || s.v || !/^Rotina IA/.test(s.name) || !Array.isArray(s.days) || s.days.length !== 7) continue;
+    const on = s.days.map((d, i) => d ? i : -1).filter(i => i >= 0);
+    if (String(on) !== String((AG_SLOTS[on.length] || []).map(i => i + 1))) continue;
+    s.days = [...s.days.slice(1), null];
+    s.v = 2;
+    n++;
+  }
+  return n;
+}
+
 // ── State ──
 const state = {};
 function initState() {
   for (const k of STATE_KEYS) {
     state[k] = load(k, JSON.parse(JSON.stringify(DEFAULT_STATE[k])));
   }
+  if (agFix(state.trainSchedules)) save('trainSchedules', state.trainSchedules);
 }
 initState();
 
@@ -3168,7 +3260,7 @@ async function syncToSupabase() {
       syncTimeout = setTimeout(syncToSupabase, 20000);
       return;
     }
-    if (got === true || got === 'junto') navigate(document.querySelector('.page.active').id.slice(5)); // chegou coisa nova: mostra
+    if (got === true || got === 'junto') pageAgain(); // chegou coisa nova: mostra
   }
   try {
     const dataToSync = {};
@@ -3203,6 +3295,7 @@ async function cloudLoad() {
     cloudRead = id;
     save('cloudUser', id);
     if (!cloud) return false;
+    agFix(cloud.trainSchedules);
     if (was === id && load('lastUpdate', 0) > new Date(data.updated_at).getTime()) return 'local';
     for (const k of STATE_KEYS) {
       if (was && was !== id) state[k] = cloud[k] !== undefined ? cloud[k] : JSON.parse(JSON.stringify(DEFAULT_STATE[k])); // era de outra conta
@@ -3237,7 +3330,7 @@ function cloudJoin(k, a, b) {
   if (['workouts', 'studySessions', 'fasts'].includes(k)) out.sort((x, y) => (x.date + (x.time || '')).localeCompare(y.date + (y.time || '')));
   return out;
 }window.addEventListener('beforeunload', () => {
-  if (currentUser && !isOfflineMode && syncTimeout && cloudRead === currentUser.id) {
+  if (currentUser && !isOfflineMode && syncTimeout && cloudRead === currentUser.id && load('lastUpdate', 0) === tabAt) {
     clearTimeout(syncTimeout);
     const dataToSync = {};
     for (const k of STATE_KEYS) dataToSync[k] = state[k];
@@ -4036,8 +4129,8 @@ function renderTrainWeekChart() {
 }
 
 // ── Schedule / Agenda ──
-const dayNamesShort = ['Seg','Ter','Qua','Qui','Sex'];
-const dayNamesFull = ['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira'];
+const dayNamesShort = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const dayNamesFull = ['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado','Domingo'];
 
 function renderScheduleView() {
   const selector = document.getElementById('schedule-selector');
@@ -4050,7 +4143,7 @@ function renderScheduleView() {
   const activeIdx = state.trainSchedules.findIndex(s => s.active);
   const idx = activeIdx >= 0 ? activeIdx : 0;
   selector.innerHTML = '<div class="schedule-selector">' + state.trainSchedules.map((s, i) => `
-    <button class="schedule-chip ${i === idx ? 'active' : ''}" onclick="selectSchedule(${i})">${s.name}</button>
+    <button class="schedule-chip ${i === idx ? 'active' : ''}" onclick="selectSchedule(${i})">${esc(s.name)}</button>
   `).join('') + '</div>';
   renderScheduleDays(idx);
 }
@@ -4102,11 +4195,11 @@ function editSchedule(idx) {
 function openScheduleModal(existing, editIdx) {
   const body = document.getElementById('modal-body');
   const name = existing ? existing.name : '';
-  const days = existing ? existing.days : [null, null, null, null, null];
+  const days = existing ? existing.days : [];
   const folderOptions = state.trainingFolders.map(f => `<option value="${escAttr(f.name)}">${esc(oldTxt(f.name))}</option>`).join('');
   body.innerHTML = `
-    <h2 class="mb-16">${existing ? 'Editar agenda' : 'Nova agenda'}</h2>
-    <div class="input-group"><label>Nome da agenda</label><input type="text" id="sched-name" value="${name}" placeholder="Ex: Semana de força"></div>
+    <div class="modal-header-row"><h2 class="mb-16">${existing ? 'Editar agenda' : 'Nova agenda'}</h2><button type="button" class="modal-close-x" onclick="closeModal()" aria-label="Fechar">&times;</button></div>
+    <div class="input-group"><label>Nome da agenda</label><input type="text" id="sched-name" value="${escAttr(name)}" placeholder="Ex: Semana de força"></div>
     ${dayNamesShort.map((d, i) => `
       <div class="input-group">
         <label>${dayNamesFull[i]}</label>
@@ -4119,7 +4212,7 @@ function openScheduleModal(existing, editIdx) {
     <button class="btn btn-primary w-full" onclick="saveSchedule(${editIdx !== undefined ? editIdx : -1})">Salvar agenda</button>
   `;
   days.forEach((d, i) => {
-    if (d) document.getElementById('sched-day-' + i).value = d;
+    if (d && i < 7) document.getElementById('sched-day-' + i).value = d;
   });
   document.getElementById('modal-overlay').classList.add('open');
 }
@@ -4131,13 +4224,14 @@ function saveSchedule(editIdx) {
   if (editIdx >= 0) {
     state.trainSchedules[editIdx].name = name;
     state.trainSchedules[editIdx].days = days;
+    state.trainSchedules[editIdx].v = 2;
   } else {
-    state.trainSchedules.push({ name, days, active: state.trainSchedules.length === 0 });
+    state.trainSchedules.push({ name, days, v: 2, active: state.trainSchedules.length === 0 });
   }
   persist();
   closeModal();
   renderScheduleView();
-  showToast(`Agenda "${name}" salva!`, 'success');
+  showToast(`Agenda "${esc(name)}" salva!`, 'success');
 }
 
 // ── Training charts (weekly/monthly/annual) ──
@@ -4224,6 +4318,7 @@ function renderFolders(open) {
         <div class="folder-footer">
           <button class="btn btn-sm btn-secondary" style="flex:1" onclick="openExPicker({fi:${fi}})">+ Exercício</button>
           <button class="btn btn-sm btn-primary" style="flex:1" onclick="loadFolderToWorkout(${fi})">Iniciar treino</button>
+          ${exCount ? `<button type="button" class="btn btn-sm btn-secondary sh-btn" onclick="shOpen('folder:${fi}')">${SH_SVG.send}Compartilhar treino</button>` : ''}
         </div>
       </div>
     </div>`;
@@ -4266,6 +4361,7 @@ function renderTrainHistory() {
       ${w.exercises.map(ex => `<p class="text-secondary text-xs">${esc(oldTxt(ex.name))} — ${exLine(ex)}${ex.pr ? '<i class="pr-tag">PR</i>' : ''}</p>`).join('')}
       ${w.notes ? `<p class="text-secondary text-xs mt-8" style="font-style:italic">${w.notes}</p>` : ''}
       ${mmMini('hist:' + realIdx, w.exercises)}
+      ${w.exercises.length ? `<button type="button" class="btn btn-sm btn-secondary w-full mt-8 sh-btn" onclick="shOpen('hist:${realIdx}')">${SH_SVG.send}Compartilhar treino</button>` : ''}
     </div>`;
   }).join('');
   exWatch(el);
@@ -6256,15 +6352,16 @@ const EXERCISE_LIBRARY = (() => {
 })();
 
 // Exercicios criados pela pessoa
-function exCustomList() {
-  return (state.customExercises || []).map(c => {
+let exGuests = []; // e os criados por quem enviou o treino que esta aberto na tela de treino recebido (share.js)
+function exCustomList(list = state.customExercises || []) {
+  return list.map(c => {
     const g = EXERCISE_LIBRARY.find(x => x.muscle === c.muscle);
     return { name: c.name, fig: c.fig || '', sets: c.sets, reps: c.reps, level: '', desc: c.notes || '', aka: [], pop: 0, muscle: c.muscle, cat: g ? g.cat : 'Meus exercícios', custom: true };
   });
 }
 function exFind(name) {
-  const k = exNorm(name);
-  return EX_INDEX.get(k) || exCustomList().find(c => exNorm(c.name) === k) || null;
+  const k = exNorm(name), mine = c => exNorm(c.name) === k;
+  return EX_INDEX.get(k) || exCustomList().find(mine) || exCustomList(exGuests).find(mine) || null;
 }
 // Nome digitado a mao ("supino reto"): usa a imagem do exercicio da lista que comeca igual
 const exGuess = new Map();
@@ -6610,8 +6707,10 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (document.getElementById('fd-sheet').classList.contains('open')) fdSheetClose();
+  else if (document.getElementById('sh-sheet').classList.contains('open')) shClose();
   else if (document.getElementById('mm-sheet').classList.contains('open')) mmClose();
   else if (document.getElementById('ex-demo').classList.contains('open')) closeExDemo();
+  else if (document.getElementById('sr-sheet').classList.contains('open')) shGotClose();
   else if (document.getElementById('modal-overlay').classList.contains('open')) closeModal();
   else if (document.getElementById('ex-picker').classList.contains('open')) closeExPicker();
   else if (document.getElementById('fd-pick').classList.contains('open')) fdPickClose();
@@ -6982,9 +7081,9 @@ const mmPct = r => r.p ? r.p + '%' : '<1%';
 const MM_SPOT = {};
 'peito 0 41 259|peitoS 0 63 217|ombroF 0 109 230|ombroL 0 134 236|biceps 0 124 319|antebraco 0 150 410|abdomen 0 16 347|infra 0 16 409|obliquos 0 50 366|serratil 0 73 304|flexorQ 0 54 499|quadriceps 0 64 607|adutores 0 21 563|tibial 0 80 780|pescoco 0 17 176|trapezio 1 17 167|ombroT 1 99 220|manguito 1 67 254|meio 1 19 236|triceps 1 123 304|dorsal 1 50 331|lombar 1 13 366|gluteoM 1 64 437|gluteo 1 39 487|posterior 1 46 613|panturrilha 1 57 750|soleo 1 73 813'.split('|').forEach(l => { const [k, ...n] = l.split(' '); MM_SPOT[k] = n.map(Number); });
 const MM_SHORT = { peitoS: 'Peito alto', ombroF: 'Ombro frente', ombroL: 'Ombro lado', ombroT: 'Ombro trás', meio: 'Meio costas', infra: 'Abd. baixo', flexorQ: 'Flexor', posterior: 'Posterior', gluteoM: 'Glút. médio' };
-// Porcentagens em volta das duas figuras, com uma linha ate o musculo (desenho de 340 x 272)
-function mmTags(rows) {
-  const out = [], txt = []; // os textos ficam por cima de todas as linhas
+// Onde fica cada porcentagem em volta das duas figuras, com uma linha ate o musculo (desenho de 340 x 272). A imagem de compartilhar usa a mesma conta
+function mmSpots(rows) {
+  const out = [];
   for (const side of [0, 1]) {
     const L = rows.filter(r => MM_SPOT[r.k][0] === side && r.p >= 2).slice(0, 9).map(r => { const [, x, y] = MM_SPOT[r.k]; return { r, ax: side ? 226 + x * 0.268 : 114 - x * 0.268, ay: y * 0.268 - 6 }; }).sort((a, b) => a.ay - b.ay), GAP = L.length > 8 ? 27 : 29;
     // Espalha na vertical: quem encosta no vizinho divide o espaco com ele
@@ -7002,12 +7101,17 @@ function mmTags(rows) {
       for (let i = 0; i < L.length && !again; i++) for (let j = i + 1; j < L.length && !again; j++) if (cross(L[i], L[j])) { [L[i], L[j]] = [L[j], L[i]]; again = true; }
       if (again) spread();
     }
-    L.forEach(({ r, ax, ay, y }) => {
-      const w = r.p > 9 ? 36 : 27, f = x => side ? 340 - x : x;
-      const d = `M${f(4 + w)} ${y.toFixed(1)}H${f(60)}L${ax.toFixed(1)} ${ay.toFixed(1)}`;
-      out.push(`<path class="mm-l0" d="${d}"/><path class="mm-l1" d="${d}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="2.4"/>`);
-      txt.push(`<g${side ? ' text-anchor="end"' : ''}><text class="mm-tp" x="${f(4)}" y="${(y + 5).toFixed(1)}">${mmPct(r)}</text><text class="mm-tn" x="${f(4)}" y="${(y + 16.4).toFixed(1)}">${MM_SHORT[r.k] || MM_NAMES[r.k]}</text></g>`);
-    });
+    const f = x => side ? 340 - x : x;
+    L.forEach(({ r, ax, ay, y }) => out.push({ r, side, ax, ay, y, x: f(4), x1: f(r.p > 9 ? 40 : 31), x2: f(60) }));
+  }
+  return out;
+}
+function mmTags(rows) {
+  const out = [], txt = []; // os textos ficam por cima de todas as linhas
+  for (const { r, side, ax, ay, y, x, x1, x2 } of mmSpots(rows)) {
+    const d = `M${x1} ${y.toFixed(1)}H${x2}L${ax.toFixed(1)} ${ay.toFixed(1)}`;
+    out.push(`<path class="mm-l0" d="${d}"/><path class="mm-l1" d="${d}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="2.4"/>`);
+    txt.push(`<g${side ? ' text-anchor="end"' : ''}><text class="mm-tp" x="${x}" y="${(y + 5).toFixed(1)}">${mmPct(r)}</text><text class="mm-tn" x="${x}" y="${(y + 16.4).toFixed(1)}">${MM_SHORT[r.k] || MM_NAMES[r.k]}</text></g>`);
   }
   return `<svg class="mm-tags" viewBox="0 0 340 272" aria-hidden="true">${out.concat(txt).join('')}<text class="mm-cap" x="114" y="266">Frente</text><text class="mm-cap" x="226" y="266">Costas</text></svg>`;
 }
@@ -7085,9 +7189,11 @@ function mmFind(ref) {
   if (t === 'now') return { list: currentExercises, title: 'Treino de agora' };
   return f && { list: f.exercises || [], title: t === 'hist' ? 'Treino de ' + mmDate(f.date) : oldTxt(f.name) };
 }
+let mmRef = ''; // treino aberto na janela
 function mmOpen(ref, title, note) {
   const r = mmFind(ref);
   if (!r) return;
+  mmRef = ref;
   const el = document.getElementById('mm-sheet');
   document.getElementById('mm-name').textContent = title || r.title;
   el.classList.add('open');
@@ -7485,7 +7591,7 @@ function trSave(only) {
   const duration = workoutSeconds, from = trFrom && state.trainingFolders.find(f => f.name === trFrom);
   let up = 0; // o peso novo fica guardado na pasta para o proximo treino (na maquina que ajuda, menos peso e que e avanco)
   if (from) for (const o of list) { const it = (from.exercises || []).find(x => exKey(x.name) === exKey(o.name)); const w = it ? kgFix(it.weight) : 0; if (it && o.weight && (exNoPr(o.name) ? o.weight < w : o.weight > w)) { it.weight = o.weight; up++; } }
-  state.workouts.push({ date: today(), duration, exercises: list, notes: document.getElementById('workout-notes').value, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), ts: Date.now() });
+  state.workouts.push({ date: today(), duration, exercises: list, notes: document.getElementById('workout-notes').value, time: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), ts: Date.now(), ...(trFrom ? { name: trFrom } : {}) });
   persist();
   trReset();
   renderTrainWeekChart();
@@ -7680,6 +7786,463 @@ function prNext() {
   requestAnimationFrame(step);
   prEnd = setTimeout(prNext, 5200);
 }
+
+// ══════════ COMPARTILHAR TREINO: LINK E IMAGEM ══════════
+// O treino inteiro vai escrito no proprio link, depois do #: nao passa por servidor e quem recebe nao precisa de conta
+const SH_SITE = 'https://luiscamargo67.github.io/life-tracker/'; // sempre o site, mesmo quando sai da copia do Claude
+const SH_ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz', SH_MAX = 99;
+const SH_SVG = {
+  send: trIcon('M12 15V4M8 7.5L12 3.5l4 4M5 12.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5.5', 2, 18),
+  link: trIcon('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1', 2, 18),
+  save: trIcon('M12 4v11M8 11.5l4 4 4-4M5 19.5h14', 2, 18)
+};
+
+// ── Link ──
+// Cada exercicio da lista vira 5 letras tiradas do nome. Quem mudar um nome precisa deixar o antigo como apelido, senao os links ja enviados perdem esse exercicio
+function shCode(name) {
+  let h = 0x811c9dc5, o = '';
+  for (const ch of exNorm(name)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  h ^= h >>> 15; h = Math.imul(h, 0x85ebca6b) >>> 0; h = (h ^ h >>> 13) >>> 0;
+  for (let i = 0; i < 5; i++) { o += SH_ABC[h % 62]; h = Math.floor(h / 62); }
+  return o;
+}
+let shCodes = null;
+function shNames() {
+  if (shCodes) return shCodes;
+  shCodes = new Map();
+  const add = n => { const k = shCode(n); if (!shCodes.has(k)) shCodes.set(k, n); };
+  for (const c of EXERCISE_LIBRARY) c.exercises.forEach(ex => add(ex.name));
+  for (const c of EXERCISE_LIBRARY) c.exercises.forEach(ex => ex.aka.forEach(add));
+  return shCodes;
+}
+const shB64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const shUn64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+// Texto que vem de fora: sem sinais de codigo, sem letras invisiveis e com tamanho certo
+const shClean = (s, n) => [...String(s || '').normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff\ufffd]/g, ' ').replace(/[<>"`\\]/g, '').replace(/'/g, '’').replace(/&/g, ' e ').replace(/\s+/g, ' ').trim()].slice(0, n).join('').trim();
+// treino=1.<nome>.<exercicio>.<exercicio>.0 O exercicio e codigo + 4x8a10k22v5 (series x repeticoes, kg). Criado pela pessoa: _4x10_<nome|musculo|movimento>. Observacao do anterior: -<texto>
+// O 0 do fim mostra que o link chegou inteiro, e evita terminar em - ou _, que alguns apps de conversa deixam fora do link
+function shLink(title, list, kg) {
+  const out = ['1', shB64(shClean(title, 60) || 'Treino')];
+  for (const it of list.slice(0, SH_MAX)) {
+    const [n, u] = exRepParts(it.reps === undefined || it.reps === null ? 1 : it.reps), w = kg ? kgFix(it.weight) : 0, name = oldTxt(it.name), ex = exFind(name);
+    const spec = Math.max(1, Math.min(TR_MAX, Math.round(+it.sets) || 1)) + 'x' + n.replace('-', 'a') + u + (w ? 'k' + String(w).replace('.', 'v') : ''), code = shCode(name);
+    if (ex && !ex.custom && shNames().has(code)) out.push(code + spec);
+    else out.push('_' + spec + '_' + shB64([shClean(name, 60) || 'Exercício', ex ? ex.muscle : '', ex ? ex.fig : ''].join('|')));
+    const note = kg && shClean(oldTxt(it.notes), 120);
+    if (note) out.push('-' + shB64(note));
+  }
+  return SH_SITE + '#treino=' + out.join('.') + '.0';
+}
+// Le o link (ou a mensagem inteira com o link dentro). null = nao e um treino completo
+function shRead(txt) {
+  let s = String(txt || '');
+  try { s = decodeURIComponent(s); } catch { }
+  const m = /treino=([\w.-]{8,20000})/.exec(s);
+  if (!m) return null;
+  try {
+    const raw = m[1].replace(/[._-]+$/, ''), p = raw.split('.'), list = [], guests = [];
+    if (p[0] !== '1' || p.pop() !== '0' || p.length < 3 || p.length > 2 + SH_MAX * 2) return null; // sem o fim: chegou cortado
+    const title = shClean(shUn64(p[1]), 60) || 'Treino';
+    for (const f of p.slice(2)) {
+      if (f[0] === '-') { list[list.length - 1].notes = shClean(shUn64(f.slice(1)), 120); continue; }
+      const mine = f[0] === '_', cut = mine ? f.indexOf('_', 1) : 0, spec = /^(\d{1,2})x(\d{1,4})(?:a(\d{1,4}))?(s|min|m)?(?:k(\d{1,3})(?:v(\d{1,2}))?)?$/.exec(mine ? f.slice(1, cut) : f.slice(5));
+      if (!spec) return null;
+      const [, sets, r1, r2, u, k1, k2] = spec;
+      const it = { name: mine ? '' : shNames().get(f.slice(0, 5)) || 'Exercício que ainda não está nesta versão', sets: Math.max(1, Math.min(TR_MAX, +sets)), reps: r2 || u ? r1 + (r2 ? '-' + r2 : '') + (u || '') : Math.max(1, +r1), weight: kgFix(k1 ? k1 + '.' + (k2 || 0) : 0), notes: '' };
+      if (mine) {
+        const [a, muscle, fig] = shUn64(f.slice(cut + 1)).split('|');
+        it.name = shClean(a, 60);
+        if (!it.name) return null;
+        // Exercicio criado por quem enviou: so aceita musculo e movimento que existem na lista
+        const cat = EXERCISE_LIBRARY.find(c => c.muscle === muscle);
+        if (cat && !exFind(it.name) && !guests.some(g => exNorm(g.name) === exNorm(it.name))) guests.push({ name: it.name, muscle, sets: it.sets, reps: it.reps, notes: '', fig: EXERCISE_LIBRARY.some(c => c.exercises.some(e => e.fig === fig)) ? fig : '' });
+      }
+      list.push(it);
+    }
+    return list.length <= SH_MAX ? { title, list, guests, raw } : null;
+  } catch { return null; }
+}
+
+// ── Imagem: 1080 x 1920 (tamanho de story). Com muitos exercicios ela cresce para baixo, sem cortar nenhum ──
+const shFont = (w, s, title) => `${w} ${s}px ${title ? "'Space Grotesk', " : ''}'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif`;
+function shWrap(c, txt, max, n) { // quebra em ate n linhas; o que nao couber vira reticencias
+  const out = [], fits = t => c.measureText(t).width <= max;
+  let line = '';
+  for (let w of String(txt).split(/\s+/)) {
+    if (fits(line ? line + ' ' + w : w)) { line = line ? line + ' ' + w : w; continue; }
+    if (line) out.push(line);
+    while (!fits(w)) { let i = w.length - 1; while (i > 1 && !fits(w.slice(0, i))) i--; out.push(w.slice(0, i)); w = w.slice(i); }
+    line = w;
+  }
+  if (line) out.push(line);
+  if (out.length > n) { let s = out[n - 1]; out.length = n; while (s && !fits(s + '…')) s = s.slice(0, -1); out[n - 1] = s.trimEnd() + '…'; }
+  return out;
+}
+function shRound(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+// Do mais folgado ao mais apertado: colunas, letra do nome, letra de baixo, miniatura, linhas do nome
+const SH_FIT = [[1, 38, 30, 136, 2], [1, 34, 27, 104, 2], [1, 31, 26, 88, 1], [2, 29, 25, 112, 3], [2, 27, 24, 92, 3]];
+async function shDraw(d, kg) {
+  const W = 1080, H0 = 1920, L = 40, IN = W - L * 2;
+  await Promise.race([Promise.all([Fig.load(), ...(document.fonts ? [shFont(700, 40, 1), shFont(500, 30), shFont(600, 30), shFont(700, 30)].map(f => document.fonts.load(f, 'ção').catch(() => 0)) : [])]), new Promise(r => setTimeout(r, 9000))]);
+  const cv = document.createElement('canvas'), c = cv.getContext('2d'), s = mmShare(d.list), off = document.createElement('canvas');
+  const paint = (cv, ...a) => { try { return !!Fig.body && !!Fig.paint(cv, ...a); } catch (err) { console.error('Imagem', err); return false; } };
+  off.width = 56; off.height = 100;
+  const map = !!s.rows.length && paint(off, MM_POSE, 0, {}, false, { cam: [0, 4], floor: 0 }), bars = map ? [] : s.rows.slice(0, 8); // sem 3D no aparelho: barras no lugar do corpo
+  const K = 2.72, KMIN = 2.4; // tamanho do corpo: o desenho dele tem 340 x 272
+  cv.width = W; cv.height = 8;
+  const items = d.list.map(ex => {
+    const note = kg && ex.notes ? oldTxt(String(ex.notes)) : '';
+    return { hit: exMatch(ex.name), name: oldTxt(ex.name), sr: exSR(note ? ex : { ...ex, notes: '' }), kg: kg ? exKgLine(ex) : '', note, pr: !!ex.pr };
+  });
+
+  // 1. Medidas
+  let ts = 80, title;
+  do { c.font = shFont(700, ts, 1); title = shWrap(c, d.title, W - 112, 2); ts -= 8; } while (ts >= 56 && title.length > 1 && (title[1].endsWith('…') || ts >= 64));
+  ts += 8;
+  const head = 64 + 44 + 22 + title.length * Math.round(ts * 1.1) + 12 + 40, mapH = map ? 272 * K + 66 : bars.length ? 34 + bars.length * 50 : 0;
+  const plan = ([cols, fn, fs, th, nl]) => {
+    const pad = cols === 1 ? 16 : 14, cw = (IN - 16 * (cols - 1)) / cols;
+    const cells = items.map(it => {
+      c.font = shFont(700, fn, 1);
+      const side = cols === 1 && it.kg ? c.measureText(it.kg).width + 24 : 0, tw = cw - pad * 2 - th - 20 - side - (cols === 1 ? 10 : 0);
+      c.font = shFont(600, fn);
+      const name = shWrap(c, it.name, tw, nl);
+      c.font = shFont(500, fs);
+      const sub = shWrap(c, [it.sr, cols === 1 ? '' : it.kg, it.note].filter(Boolean).join(' · '), tw - (cols === 2 && it.pr ? fs * 2.3 : 0), cols === 1 && nl === 1 ? 1 : 2);
+      return { it, name, sub, tw, h: Math.max(th, name.length * fn * 1.2 + (sub[0] ? 6 + sub.length * fs * 1.28 : 0)) + pad * 2 };
+    });
+    const rows = [];
+    for (let i = 0; i < cells.length; i += cols) rows.push(Math.max(...cells.slice(i, i + cols).map(x => x.h)));
+    return { cols, fn, fs, th, pad, cw, cells, rows, cut: cells.some(x => x.name[x.name.length - 1].endsWith('…')), total: head + mapH + rows.reduce((a, h) => a + h + 12, 0) + 28 + 52 };
+  };
+  let P = null;
+  const slack = map ? (K - KMIN) * 272 : 0; // o corpo pode encolher um pouco para tudo caber
+  for (const f of SH_FIT) { P = plan(f); if (P.total - slack <= H0 && !P.cut) break; }
+  const k = K - Math.min(slack, Math.max(0, P.total - H0)) / 272;
+  P.total -= map ? (K - k) * 272 : 0;
+  const H = Math.max(H0, Math.ceil(P.total));
+  let free = H - P.total;
+  const grow = Math.min(34, free / P.rows.length);
+  P.rows = P.rows.map(h => h + grow);
+  free -= grow * P.rows.length;
+
+  // 2. Fundo e titulo
+  cv.height = H;
+  c.textBaseline = 'middle';
+  let g = c.createLinearGradient(0, 0, 0, H);
+  [[0, '#2b2150'], [0.45, '#171126'], [1, '#0c0a14']].forEach(x => g.addColorStop(...x));
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  let y = 64 + free * 0.4;
+  const glow = y + head - 64 + 125 * k;
+  g = c.createRadialGradient(W / 2, glow, 40, W / 2, glow, 640);
+  g.addColorStop(0, 'rgba(139,104,240,0.42)'); g.addColorStop(1, 'rgba(139,104,240,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#c4b5fd'; c.font = shFont(700, 36, 1); c.fillText('Life Tracker', 56, y + 22);
+  c.textAlign = 'right'; c.fillStyle = '#b7aed2'; c.font = shFont(500, 30); c.fillText(d.when || '', W - 56, y + 22);
+  c.textAlign = 'left'; y += 44 + 22;
+  c.fillStyle = '#fff'; c.font = shFont(700, ts, 1);
+  for (const t of title) { c.fillText(t, 56, y + ts * 0.55); y += Math.round(ts * 1.1); }
+  const n = d.list.length, sets = d.list.reduce((a, ex) => a + (+ex.sets || 1), 0);
+  y += 12; c.fillStyle = '#cfc7e6'; c.font = shFont(500, 32); c.fillText(mmPlural(n, 'exercício', 'exercícios') + ' • ' + mmPlural(sets, 'série', 'séries'), 56, y + 18); y += 40;
+
+  // 3. Mapa muscular, com as mesmas porcentagens do app
+  if (map) {
+    const x0 = (W - 340 * k) / 2, at = (x, v) => [x0 + x * k, y + v * k];
+    off.height = Math.round(268 * k); off.width = Math.round(off.height * 0.56);
+    for (const i of [0, 1]) if (paint(off, MM_POSE, 0, mmHotTone(s.tom), false, { cam: [i * 180, 4], floor: 0 })) c.drawImage(off, at(i ? 226 : 114, 0)[0] - off.width / 2, at(0, -6)[1]);
+    // Porcentagens na margem, com o nome embaixo e uma linha ate o musculo
+    const spots = mmSpots(s.rows), side = (t, x) => t.side ? W - x : x, line = (t, w, col) => {
+      c.beginPath(); c.moveTo(side(t, 56 + t.w + 12), at(0, t.y)[1]); c.lineTo(side(t, 262), at(0, t.y)[1]); c.lineTo(...at(t.ax, t.ay));
+      c.lineJoin = 'round'; c.lineWidth = w * k; c.strokeStyle = col; c.stroke();
+    };
+    c.font = shFont(700, 15 * k);
+    for (const t of spots) t.w = c.measureText(mmPct(t.r)).width;
+    for (const t of spots) {
+      line(t, 2.6, 'rgba(18,14,27,0.7)'); line(t, 0.9, 'rgba(255,255,255,0.75)');
+      c.beginPath(); c.arc(...at(t.ax, t.ay), 2.4 * k, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = k; c.strokeStyle = '#120e1b'; c.stroke();
+    }
+    const word = (t, px, w, col, x, v, al) => { c.font = shFont(w, px * k); c.textAlign = al; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; c.lineWidth = 2.5 * k; c.strokeStyle = '#14101f'; c.strokeText(t, x, at(0, v)[1]); c.fillStyle = col; c.fillText(t, x, at(0, v)[1]); };
+    for (const t of spots) { const al = t.side ? 'right' : 'left', x = side(t, 56); word(mmPct(t.r), 15, 700, '#fff', x, t.y + 5, al); word(MM_SHORT[t.r.k] || MM_NAMES[t.r.k], 11.4, 500, '#d6cfea', x, t.y + 16.4, al); }
+    word('Frente', 11, 600, '#b7aed2', at(114, 0)[0], 266, 'center'); word('Costas', 11, 600, '#b7aed2', at(226, 0)[0], 266, 'center');
+    y += 272 * k;
+    c.textBaseline = 'middle'; c.font = shFont(500, 25); c.fillStyle = '#b7aed2';
+    c.textAlign = 'right'; c.fillText('Menos trabalhado', W / 2 - 150, y + 26);
+    c.textAlign = 'left'; c.fillText('Mais trabalhado', W / 2 + 150, y + 26);
+    g = c.createLinearGradient(W / 2 - 132, 0, W / 2 + 132, 0);
+    [0, 0.2, 0.4, 0.6, 0.8, 1].forEach(q => g.addColorStop(q, mmCss(q)));
+    shRound(c, W / 2 - 132, y + 17, 264, 18, 9); c.fillStyle = g; c.fill();
+    y += 66;
+  } else if (bars.length) {
+    y += 34; c.textBaseline = 'middle';
+    for (const r of bars) {
+      c.textAlign = 'left'; c.fillStyle = '#d6cfea'; c.font = shFont(500, 29); c.fillText(MM_NAMES[r.k], 56, y + 25);
+      shRound(c, 400, y + 16, 480, 18, 9); c.fillStyle = 'rgba(255,255,255,0.1)'; c.fill();
+      shRound(c, 400, y + 16, Math.max(18, 480 * s.tom[r.k]), 18, 9); c.fillStyle = mmCss(s.tom[r.k]); c.fill();
+      c.textAlign = 'right'; c.fillStyle = '#fff'; c.font = shFont(700, 32); c.fillText(mmPct(r), W - 56, y + 25);
+      y += 50;
+    }
+  }
+
+  // 4. Exercicios
+  y += 28 + free * 0.2;
+  const small = document.createElement('canvas');
+  small.width = small.height = Math.round(P.th * 1.25);
+  for (let i = 0; i < P.cells.length; i++) {
+    const { it, name, sub } = P.cells[i], col = i % P.cols, end = i === P.cells.length - 1, h = P.rows[Math.floor(i / P.cols)], x = L + col * (P.cw + 16), th = P.th, ty = y + (h - th) / 2;
+    const cw = end && !col ? IN : P.cw; // o ultimo, quando fica sozinho, ocupa a linha toda
+    shRound(c, x, y, cw, h, 26); c.fillStyle = 'rgba(255,255,255,0.06)'; c.fill(); c.lineWidth = 2; c.strokeStyle = 'rgba(255,255,255,0.1)'; c.stroke();
+    // Boneco do exercicio
+    c.save();
+    shRound(c, x + P.pad, ty, th, th, th * 0.2); c.clip();
+    g = c.createRadialGradient(x + P.pad + th / 2, ty + th * 0.4, 4, x + P.pad + th / 2, ty + th * 0.4, th * 0.75);
+    g.addColorStop(0, '#4a3d78'); g.addColorStop(1, '#241c3a');
+    c.fillStyle = g; c.fillRect(x + P.pad, ty, th, th);
+    const def = exFig(it.hit);
+    if (def && paint(small, def, exPose(it.hit.fig, def), mmHot(mmParts(it.hit)), true)) c.drawImage(small, x + P.pad, ty, th, th);
+    else { // sem desenho: um halter
+      const q = th / 48;
+      c.translate(x + P.pad + th / 4, ty + th / 4); c.scale(q, q); c.lineWidth = 2; c.lineCap = 'round'; c.strokeStyle = '#a99fca';
+      c.beginPath(); [[7, 7, 7, 17], [4, 9.5, 4, 14.5], [17, 7, 17, 17], [20, 9.5, 20, 14.5], [7, 12, 17, 12]].forEach(([a, b, e, f]) => { c.moveTo(a, b); c.lineTo(e, f); }); c.stroke();
+    }
+    c.restore();
+    // Nome, series e peso
+    const tx = x + P.pad + th + 20, hh = name.length * P.fn * 1.2 + (sub[0] ? 6 + sub.length * P.fs * 1.28 : 0);
+    let v = y + (h - hh) / 2;
+    c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.font = shFont(600, P.fn);
+    for (const t of name) { c.fillText(t, tx, v + P.fn * 0.6); v += P.fn * 1.2; }
+    v += 6; c.fillStyle = '#cfc7e6'; c.font = shFont(500, P.fs);
+    for (const t of sub) { c.fillText(t, tx, v + P.fs * 0.64); v += P.fs * 1.28; }
+    const pr = (px, py, z) => { c.font = shFont(700, z); const w = c.measureText('PR').width + z; shRound(c, px - w, py - z * 0.75, w, z * 1.5, z * 0.5); c.fillStyle = '#fbbf24'; c.fill(); c.fillStyle = '#1c1407'; c.textAlign = 'center'; c.fillText('PR', px - w / 2, py + z * 0.05); };
+    if (P.cols === 1) {
+      const mid = y + h / 2, right = x + cw - P.pad - 8, two = it.pr && it.kg;
+      if (it.kg) { c.textAlign = 'right'; c.fillStyle = it.pr ? '#fbbf24' : '#c4b5fd'; c.font = shFont(700, P.fn, 1); c.fillText(it.kg, right, two ? mid - P.fn * 0.42 : mid); }
+      if (it.pr) pr(right, two ? mid + P.fn * 0.72 : mid, P.fs * 0.82);
+    } else if (it.pr) pr(x + cw - P.pad - 2, y + h - P.pad - P.fs * 0.62, P.fs * 0.8);
+    if (col === P.cols - 1 || end) y += h + 12;
+    if (i % 4 === 3) await new Promise(r => setTimeout(r)); // deixa a tela respirar
+  }
+  return new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('imagem vazia')), 'image/png'));
+}
+
+// ── Janela de compartilhar ──
+const shNow = { d: null, kg: true, blob: null, url: '', run: 0, bad: false };
+const shEl = id => document.getElementById(id);
+const shIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const shInApp = () => shEl('app').style.display !== 'none';
+// Na copia do Claude a pagina nao abre o menu de compartilhar do celular e so salva arquivo pelo pedido dela
+const shClaude = () => !!(window.claude && window.claude.use);
+let shDown = null, shDownAsk = false;
+function shAskDown() {
+  if (shDownAsk || !shClaude()) return;
+  shDownAsk = true;
+  window.claude.use('downloads').then(x => { shDown = x; if (shNow.d) shActs(); }).catch(() => { });
+}
+const shWeb = () => !shClaude() && !!navigator.share;
+const shName = () => 'treino-' + (exNorm(shNow.d.title).replace(/^treino /, '').replace(/ /g, '-').slice(0, 40) || 'life-tracker') + '.png';
+const shFile = () => new File([shNow.blob], shName(), { type: 'image/png' });
+const shCanFile = () => { try { return shWeb() && !!shNow.blob && !!navigator.canShare && navigator.canShare({ files: [shFile()] }); } catch { return false; } };
+function shData(ref) {
+  const r = mmFind(ref), [t, i] = ref.split(':'), w = t === 'hist' ? state.workouts[i] : null;
+  if (!r || !(r.list || []).length) return null;
+  const time = w && w.duration >= 60 ? formatDuration(Math.round(w.duration / 60)) : '';
+  return { list: r.list, title: w && w.name ? oldTxt(w.name) : t === 'now' ? oldTxt(trFrom) || 'Treino de hoje' : r.title, when: w ? [w.name && mmDate(w.date), time].filter(Boolean).join(' • ') : '' };
+}
+function shOpen(ref) {
+  stBlur();
+  const d = shData(ref);
+  if (!d) { showToast('Adicione exercícios antes de compartilhar', 'warning', 2500); return; }
+  shAskDown();
+  Object.assign(shNow, { d, kg: true });
+  shEl('sh-sub').textContent = d.title;
+  shEl('sh-kg').classList.toggle('hidden', !d.list.some(x => +x.weight || x.notes));
+  shEl('sh-sheet').classList.add('open');
+  shEl('sh-sheet').querySelector('.exd-box').scrollTop = 0;
+  shMake();
+}
+function shClose() {
+  shEl('sh-sheet').classList.remove('open');
+  shNow.run++;
+  shNow.d = shNow.blob = null;
+  shEl('sh-pre').innerHTML = '';
+  shEl('sh-pre').classList.remove('big');
+  if (shNow.url) URL.revokeObjectURL(shNow.url);
+  shNow.url = '';
+}
+function shKg() { shNow.kg = !shNow.kg; shMake(); }
+async function shMake() {
+  const run = ++shNow.run, pre = shEl('sh-pre');
+  shEl('sh-kg').setAttribute('aria-checked', shNow.kg);
+  shNow.blob = null; shNow.bad = false;
+  if (!pre.querySelector('img')) pre.innerHTML = '<p class="sh-wait"><i></i>Montando a imagem...</p>';
+  pre.classList.add('busy');
+  shActs();
+  let blob = null;
+  try { blob = await shDraw(shNow.d, shNow.kg); } catch (err) { console.error('Imagem do treino', err); }
+  if (run !== shNow.run) return; // fechou ou mudou a opcao no meio
+  shNow.blob = blob; shNow.bad = !blob;
+  pre.classList.remove('busy');
+  if (blob) {
+    const old = shNow.url, img = new Image();
+    shNow.url = URL.createObjectURL(blob);
+    img.alt = `Imagem do treino ${shNow.d.title}, com ${mmPlural(shNow.d.list.length, 'exercício', 'exercícios')} e o mapa muscular`;
+    img.src = shNow.url;
+    pre.replaceChildren(img);
+    if (old) URL.revokeObjectURL(old);
+  } else pre.innerHTML = '<p class="sh-wait">Este aparelho não conseguiu montar a imagem. O link funciona.</p>';
+  shActs();
+}
+// Botoes conforme o que o aparelho deixa fazer
+function shActs() {
+  const web = shWeb(), file = shCanFile(), wait = !shNow.blob && !shNow.bad, save = !shClaude() || shDown, acts = [];
+  const b = (cls, fn, ico, t, off) => `<button type="button" class="btn ${cls}" onclick="${fn}"${off ? ' disabled' : ''}>${ico}${t}</button>`;
+  if (!shNow.bad) {
+    if (file || (web && wait)) acts.push(b('btn-primary', 'shSendImg()', SH_SVG.send, 'Enviar imagem', wait));
+    else if (save) acts.push(b('btn-primary', 'shSaveImg()', SH_SVG.save, 'Salvar imagem', wait));
+  }
+  acts.push(b(acts.length ? 'btn-secondary' : 'btn-primary', web ? 'shSendLink()' : 'shCopy()', SH_SVG.link, web ? 'Enviar link' : 'Copiar link'));
+  shEl('sh-act').innerHTML = acts.join('');
+  shEl('sh-more').innerHTML = (web ? b('btn-secondary btn-sm', 'shCopy()', SH_SVG.link, 'Copiar link') : '') + (file && !shIOS ? b('btn-secondary btn-sm', 'shSaveImg()', SH_SVG.save, 'Salvar imagem') : '');
+  shEl('sh-tip').textContent = (shNow.bad ? '' : web && shIOS ? 'Para guardar nas fotos, toque em Enviar imagem e escolha Salvar imagem. ' : !web && !save ? 'Para guardar a imagem, segure o dedo nela. ' : '') + 'Quem abrir o link vê os exercícios em 3D e o mapa muscular, e pode salvar o treino, mesmo sem conta.';
+  document.querySelectorAll('#sh-sheet .sh-raw').forEach(x => x.remove());
+}
+const shUrl = () => shLink(shNow.d.title, shNow.d.list, shNow.kg);
+function shSendImg() {
+  if (!shNow.blob) return;
+  navigator.share({ files: [shFile()] }).catch(err => { if (err.name !== 'AbortError') shSaveImg(); });
+}
+function shSendLink() {
+  navigator.share({ title: 'Treino: ' + shNow.d.title, text: 'Olha este treino: ' + shNow.d.title, url: shUrl() }).catch(err => { if (err.name !== 'AbortError') shCopy(); });
+}
+async function shSaveImg() {
+  const { blob, url } = shNow, name = shName();
+  if (!blob) return;
+  if (shClaude()) {
+    try { await shDown.save({ filename: name, data: blob }); showToast('Imagem salva', 'success', 2500); } catch (err) { if (!err || err.code !== 'declined') showToast('Não deu para salvar por aqui. Segure o dedo na imagem para guardar.', 'warning', 5000); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  showToast('Imagem salva nos downloads', 'success', 2500);
+}
+async function shCopyText(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch { }
+  const t = document.createElement('textarea'); // navegador antigo ou que nao deixou
+  t.value = txt; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0, txt.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { }
+  t.remove();
+  return ok;
+}
+async function shCopy(txt = shUrl()) {
+  if (await shCopyText(txt)) { showToast('Link copiado. É só colar na conversa.', 'success', 3000); return; }
+  const act = document.querySelector('#sh-sheet.open .exd-act') || document.querySelector('#sr-sheet.open .exd-act');
+  if (!act) return;
+  act.parentNode.querySelectorAll('.sh-raw').forEach(x => x.remove());
+  act.insertAdjacentHTML('beforebegin', `<div class="sh-raw"><p>O aparelho não deixou copiar sozinho. Toque no link abaixo, escolha Copiar e cole na conversa.</p><textarea readonly rows="4" aria-label="Link do treino" onclick="this.select()">${esc(txt)}</textarea></div>`);
+  act.previousElementSibling.scrollIntoView({ block: 'center' });
+}
+
+// ── Quem recebe ──
+let shGot = null;
+document.body.append(shEl('sr-sheet'), shEl('ex-demo')); // saem de dentro do app, que fica escondido na tela de entrar
+function shShow(d) {
+  shGotClose();
+  shGot = d;
+  exGuests = d.guests;
+  const s = mmShare(d.list), { rows } = s, by = Object.fromEntries(rows.map(r => [r.k, r])), box = shEl('sr-body');
+  document.body.classList.toggle('sh-out', !shInApp());
+  shEl('sr-name').textContent = d.title;
+  shEl('sr-sub').textContent = 'Treino enviado para você • ' + mmPlural(d.list.length, 'exercício', 'exercícios') + ' • ' + mmPlural(d.list.reduce((a, x) => a + x.sets, 0), 'série', 'séries');
+  box.innerHTML = `${rows.length ? '<div class="mm-stage"></div>' + MM_RAMP : ''}
+    <h3 class="mm-h">Exercícios</h3>
+    <div class="sr-list">${d.list.map(x => `<div class="sr-row">${exThumb(x.name)}<div><b>${esc(x.name)}</b><small>${exLine(x)}</small></div></div>`).join('')}</div>
+    <p class="mm-note">Toque no boneco para ver como faz.${d.list.some(x => x.weight) ? ' Os pesos são de quem enviou: ao salvar, entram os últimos pesos que você usou.' : ''}</p>
+    ${shIOS && !navigator.standalone && !shClaude() ? `<div class="sr-home"><p>Usa o app pelo ícone da tela de início? Copie o link e, no app, toque em Treino, Pastas e Abrir treino recebido.</p><button type="button" class="btn btn-secondary btn-sm" onclick="shCopy(SH_SITE + '#treino=' + shGot.raw)">${SH_SVG.link}Copiar link</button></div>` : ''}`;
+  shEl('sr-sheet').classList.add('open');
+  shEl('sr-sheet').querySelector('.exd-box').scrollTop = 0;
+  if (rows.length) mmMount(box.querySelector('.mm-stage'), { tom: s.tom, tags: mmTags(rows), tip: k => by[k] ? mmPct(by[k]) + ' do treino' : 'não entra neste treino', label: 'Mapa muscular do treino. ' + mmSay(rows, 6) });
+  exWatch(box);
+}
+function shGotClose() {
+  shEl('sr-sheet').classList.remove('open');
+  shEl('sr-body').innerHTML = '';
+  document.querySelectorAll('#sr-sheet .sh-raw').forEach(x => x.remove());
+  shGot = null;
+  exGuests = [];
+}
+// Vai para uma fila e so entra nas pastas com o app aberto, depois que a nuvem foi lida: na tela de entrar, mexer nos dados poderia passar por cima do que esta na conta
+function shKeep() {
+  const { title, list, guests } = shGot, s = load('supabase_auth', null);
+  save('recebidos', [...shQueue(), { title, list, guests }]);
+  shGotClose();
+  if (shInApp()) shFlush();
+  else showToast(s && s.user ? 'Treino guardado. Ele entra nas suas pastas assim que o app abrir.' : 'Treino guardado. Agora entre na sua conta ou toque em Continuar sem conta.', 'success', 7000);
+}
+const shQueue = () => { const q = load('recebidos', []); return Array.isArray(q) ? q : []; };
+const shFree = name => { // nome que ainda nao existe nas pastas
+  const has = n => state.trainingFolders.some(f => exNorm(oldTxt(f.name)) === exNorm(n));
+  let n = name;
+  for (let i = 2; has(n); i++) n = `${name} (${i})`;
+  return n;
+};
+function shFlush() {
+  const q = shQueue();
+  if (!q.length) return;
+  try { localStorage.removeItem('lt_recebidos'); } catch { }
+  for (const d of q) {
+    for (const g of d.guests || []) if (!exFind(g.name)) (state.customExercises = state.customExercises || []).push(g);
+    exGuess.clear();
+    state.trainingFolders.push({ name: shFree(d.title), exercises: d.list.map(x => ({ name: x.name, sets: x.sets, reps: x.reps, weight: exLastKg(x.name), notes: x.notes || '' })) });
+  }
+  persist();
+  const i = state.trainingFolders.length - 1;
+  navigate('treino');
+  document.querySelector('#page-treino .tab[onclick*="exercises"]').click();
+  renderFolders(-1);
+  renderFolders(i);
+  requestAnimationFrame(() => shEl('folder-' + i).scrollIntoView({ block: 'start' }));
+  showToast('Treino salvo em Pastas: ' + esc(state.trainingFolders[i].name), 'success', 4000);
+}
+// Colar o link dentro do app: na tela de inicio do iPhone o app guarda os dados separado do navegador
+const shAsk = () => openModal('html', `<h2 class="mb-12">Abrir treino recebido</h2><p class="text-secondary text-sm mb-12">Cole aqui o link que mandaram para você. Pode colar a mensagem inteira.</p><div class="input-group"><label for="sh-in">Link do treino</label><textarea id="sh-in" rows="3" style="font-size:16px" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://..."></textarea></div><button type="button" class="btn btn-primary w-full" onclick="shPaste()">Abrir treino</button>`);
+const SH_CUT = 'Esse link de treino chegou incompleto. Peça para enviarem de novo.';
+function shPaste() {
+  const txt = shEl('sh-in').value, d = shRead(txt);
+  if (!d) { showToast(!txt.trim() ? 'Cole o link aqui primeiro' : /treino(=|%3D)/i.test(txt) ? SH_CUT : 'Não achei um treino nesse texto. Cole o link que você recebeu.', 'warning', 4500); return; }
+  closeModal();
+  shShow(d);
+}
+function shArrive() {
+  if (!/^#treino=/.test(location.hash)) return;
+  const d = shRead(location.hash);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch { }
+  if (d) shShow(d); else showToast(SH_CUT, 'warning', 6000);
+}
+addEventListener('hashchange', shArrive);
+
+// ── Duas abas abertas (o link de um treino abre outra): quem volta le o que a outra gravou, para nao passar por cima ──
+let tabOld = false;
+function tabFresh() {
+  const at = load('lastUpdate', 0);
+  if (at !== tabAt) { tabAt = at; initState(); tabOld = true; }
+  if (document.hidden || !shInApp()) return;
+  if (tabOld) { tabOld = false; pageAgain(); }
+  shFlush();
+}
+function pageAgain() { // mostra de novo a pagina aberta, com os dados que chegaram
+  const p = document.querySelector('.page.active').id.slice(5), t = document.querySelector('#page-treino > .tabs .tab.active');
+  navigate(p);
+  if (p === 'treino' && t && /agenda|exercises|history|stats/.test(t.getAttribute('onclick'))) t.click();
+}
+addEventListener('storage', e => { if (e.key === 'lt_lastUpdate' || e.key === 'lt_recebidos') tabFresh(); });
+addEventListener('pageshow', tabFresh);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tabFresh(); });
 
 // ══════════ GRAFICOS (SVG feito aqui: abre sem internet e segue o tema) ══════════
 const gfCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13883,45 +14446,38 @@ function swapAIExercise(dayIdx, exIdx) {
   showToast(`Trocado para: ${adjusted.name}`, 'success');
 }
 
+// Uma pasta para cada dia da rotina da IA. Quem ja criou e nao trocou nada nao ganha pastas repetidas. Devolve o nome da pasta de cada dia
+function aiFolders() {
+  const has = n => state.trainingFolders.some(f => exNorm(oldTxt(f.name)) === exNorm(n)), names = L => (L || []).map(x => x.name).join('|');
+  let made = 0;
+  const out = window._aiPlan.map(day => {
+    const old = day.folder && state.trainingFolders.find(f => f.name === day.folder);
+    if (old && names(old.exercises) === names(day.exercises)) return day.folder;
+    let name = day.name;
+    for (let i = 1; has(name); i++) name = day.name + (i > 1 ? ` (IA ${i})` : ' (IA)');
+    state.trainingFolders.push({ name, exercises: day.exercises.map(ex => ({ name: ex.name, sets: ex.sets, reps: ex.reps, weight: ex.weight || exLastKg(ex.name), notes: ex.notes || '' })) });
+    made++;
+    return day.folder = name;
+  });
+  if (made) persist();
+  renderFolders();
+  return [out, made];
+}
 function saveAIPlanToFolders() {
   if (!window._aiPlan) return;
-  const existing = state.trainingFolders.map(f => oldTxt(f.name));
-  for (const day of window._aiPlan) {
-    let folderName = day.name;
-    if (existing.includes(folderName)) folderName = day.name + ' (IA)';
-    const exercises = day.exercises.map(ex => ({
-      name: ex.name, sets: ex.sets, reps: ex.reps, weight: ex.weight || exLastKg(ex.name), notes: ex.notes || ''
-    }));
-    state.trainingFolders.push({ name: folderName, exercises });
-    existing.push(folderName);
-  }
-  persist();
-  showToast(`${window._aiPlan.length} pastas de treino criadas!`, 'success');
-  renderFolders();
+  const made = aiFolders()[1];
+  showToast(made ? mmPlural(made, 'pasta de treino criada', 'pastas de treino criadas') : 'Essas pastas já foram criadas', 'success');
 }
 
 function saveAIPlanAsSchedule() {
   if (!window._aiPlan) return;
-  saveAIPlanToFolders();
-
-  const dayMap = { 2: [1,3], 3: [1,3,5], 4: [1,2,4,5], 5: [1,2,3,4,5], 6: [1,2,3,4,5,6] };
-  const slots = dayMap[window._aiConfig.days] || [1,2,3,4,5];
-  const days = [null, null, null, null, null, null, null];
-  window._aiPlan.forEach((day, i) => {
-    if (i < slots.length) {
-      let folderName = day.name;
-      const folder = state.trainingFolders.find(f => f.name === folderName || f.name === folderName + ' (IA)');
-      if (folder) days[slots[i]] = folder.name;
-    }
-  });
-
-  state.trainSchedules.push({
-    name: 'Rotina IA - ' + new Date().toLocaleDateString('pt-BR'),
-    days: days,
-    active: state.trainSchedules.length === 0
-  });
+  const [names] = aiFolders(), slots = AG_SLOTS[names.length] || [0, 1, 2, 3, 4, 5, 6], days = Array(7).fill(null);
+  names.forEach((n, i) => { if (i < slots.length) days[slots[i]] = n; });
+  if (state.trainSchedules.some(s => String(s.days) === String(days))) { showToast('Essa agenda já foi criada. Veja na aba Agenda.', 'success'); return; }
+  const first = !state.trainSchedules.length, on = days.map((d, i) => d && dayNamesShort[i]).filter(Boolean);
+  state.trainSchedules.push({ name: 'Rotina IA - ' + new Date().toLocaleDateString('pt-BR'), days, v: 2, active: first });
   persist();
-  showToast('Agenda semanal criada!', 'success');
+  showToast(`Agenda criada: ${on.slice(0, -1).join(', ')} e ${on[on.length - 1]}. ${first ? 'Veja na aba Agenda.' : 'Para usar, toque nela na aba Agenda.'}`, 'success', 5000);
 }
 
 // ══════════ DATA EXPORT / CLEAR ══════════
@@ -13939,7 +14495,7 @@ function exportData() {
 async function confirmClear() {
   if (confirm('Tem certeza que deseja apagar todos os dados? Esta ação não pode ser desfeita.')) {
     clearTimeout(syncTimeout); // um envio marcado antes traria tudo de volta
-    for (const k of [...STATE_KEYS, 'live', 'mural', 'foodMenu', 'quotes', 'rates', 'sim', 'ivPick', 'cotacoes']) {
+    for (const k of [...STATE_KEYS, 'live', 'recebidos', 'mural', 'foodMenu', 'quotes', 'rates', 'sim', 'ivPick', 'cotacoes']) {
       try { localStorage.removeItem('lt_' + k); } catch {}
     }
     if (currentUser) {
@@ -13983,6 +14539,7 @@ function importDataFromFile(event) {
           count++;
         }
       }
+      agFix(state.trainSchedules);
       persist();
       showToast(`Dados importados com sucesso (${count} categorias)`, 'success');
       setTimeout(() => location.reload(), 1000);
@@ -14910,6 +15467,8 @@ function init() {
   showCdiLastUpdate();
   liveRestore();
   muralSend();
+  document.body.classList.remove('sh-out');
+  shFlush();
 }
 
 // Chart.js defaults
@@ -14935,6 +15494,8 @@ function hotRestore(d) {
   if (hot.snapshot) hot.snapshot(() => ({ fields: HOT_FIELDS.map(id => document.getElementById(id).value), days: aiSelectedDays, exercises: currentExercises, seconds: workoutSeconds, running: workoutRunning, from: trFrom, at: Date.now() }));
   if (hot.ready) hot.ready(hotRestore); else hotRestore(hot.data);
 })();
+
+shArrive(); // abriu pelo link de um treino
 
 // Corpo 3D: baixa com calma depois que o app abriu
 setTimeout(() => Fig.load(), 1500);
