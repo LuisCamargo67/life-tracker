@@ -7730,7 +7730,7 @@ function gfSpark(v, w = 64, h = 26, color = '--g1') { // linha pequena das lista
 
 // graf(caixa, { kind: 'line' ou 'bar', x: rotulos do eixo, tip: rotulos inteiros, series: [{ n: nome, v: valores, c: '--g1', area }], goal: { v, n },
 //   at: posicao de cada ponto de 0 a 1 (datas com espacos diferentes), dots: marca todos os pontos,
-//   fmt: valor inteiro, axis: valor curto (valor, passo do eixo), zero: eixo comeca no zero, h: altura, say: resumo falado, live: ponto pulsando, marks: [[indice, rotulo]], rows: tabela pronta { head, body } })
+//   fmt: valor inteiro, axis: valor curto (valor, passo do eixo), zero: eixo comeca no zero, h: altura, say: resumo falado, live: ponto pulsando, marks: [[indice, rotulo]], far: marcas com distancias desiguais, rows: tabela pronta { head, body } })
 const grafs = new WeakMap();
 function graf(el, o) {
   let g = grafs.get(el);
@@ -7790,9 +7790,9 @@ function gfDraw(g, how) { // how: 0 sem animar, 1 entrando na tela, 2 passando d
   let ink = T.map((t, i) => `<line class="${t === 0 && (bar || o.zero) ? 'gf-base' : 'gf-grid'}" x1="${L}" x2="${W}" y1="${Y(t).toFixed(1)}" y2="${Y(t).toFixed(1)}"/><text x="${L - 7}" y="${(Y(t) + 3.8).toFixed(1)}" text-anchor="end">${gfHex(tl[i])}</text>`).join('');
   const lab = (i, s) => { const w = gfWide(s) / 2, x = Math.min(W - w, Math.max(L - 4 + w, X(i))); return { x, w, s: `<text x="${x.toFixed(1)}" y="${H - 5}" text-anchor="middle">${gfHex(s)}</text>` }; };
   const list = (o.marks || o.x.map((s, i) => [i, s])).filter(m => m[1] !== '' && m[0] < n), wide = Math.max(1, ...list.map(m => gfWide(m[1]))) + 12;
-  const every = Math.max(1, Math.ceil(list.length / Math.max(1, Math.floor((R - L + 12) / wide))));
+  const every = o.far ? 1 : Math.max(1, Math.ceil(list.length / Math.max(1, Math.floor((R - L + 12) / wide)))), gap = o.far ? Math.max(10, (wide - 12) * 0.7) : 8;
   let last = 1e9;
-  for (let k = list.length - 1; k >= 0; k -= every) { const t = lab(...list[k]); if (t.x + t.w + 8 <= last) { ink += t.s; last = t.x - t.w; } }
+  for (let k = list.length - 1; k >= 0; k -= every) { const t = lab(...list[k]); if (t.x + t.w + gap <= last) { ink += t.s; last = t.x - t.w; } }
   g.a.innerHTML = ink;
   // Marcas
   const now = o.series.map(s => s.v.map((v, i) => v === null || !isFinite(v) ? null : [X(i), Y(v)]));
@@ -12696,7 +12696,7 @@ up=ombroF|biceps triceps|`);
 })();
 
 // ══════════ COTACOES: a mesma fonte para Investimentos e para a aba Economia ══════════
-// Cripto: Binance, ao vivo e sem chave. Moedas: AwesomeAPI, de 1 em 1 minuto. Acoes: brapi, com uns 30 minutos de atraso (sem chave so libera estas 4)
+// Cripto: Binance, ao vivo e sem chave. Moedas: AwesomeAPI, de 1 em 1 minuto, ou a cotacao do dia do Banco Central. Acoes: brapi, com uns 30 minutos de atraso (sem chave so libera estas 4)
 const COTACAO_GROUPS = [
   { label: 'Moedas', kind: 'moeda', items: 'USD Dólar 🇺🇸|EUR Euro 🇪🇺|GBP Libra 🇬🇧|ARS Peso argentino 🇦🇷|JPY Iene 🇯🇵|CNY Yuan 🇨🇳|CAD Dólar canadense 🇨🇦|AUD Dólar australiano 🇦🇺|CHF Franco suíço 🇨🇭|MXN Peso mexicano 🇲🇽|ILS Shekel 🇮🇱|TRY Lira turca 🇹🇷' },
   { label: 'Criptomoedas', kind: 'cripto', items: 'BTC Bitcoin ₿|ETH Ethereum Ξ|SOL Solana S|XRP XRP X|DOGE Dogecoin Ð|LTC Litecoin Ł|USDT Tether ₮|ADA Cardano ₳|AVAX Avalanche A|DOT Polkadot D|LINK Chainlink L|SHIB Shiba Inu S|UNI Uniswap U|ATOM Cosmos A|FIL Filecoin F' },
@@ -12710,12 +12710,12 @@ function getEnabledCotacoes() { // as que a pessoa escolheu e que tem fonte
 }
 function saveEnabledCotacoes(keys) { save('cotacoes', keys); }
 
-const QT = new Map(Object.entries(load('quotes', {}) || {})); // chave -> { v: preco em reais, p: variacao do dia em %, t: hora do preco, at: quando chegou aqui }
+const QT = new Map(Object.entries(load('quotes', {}) || {})); // chave -> { v: preco em reais, p: variacao do dia em %, t: hora do preco, at: quando chegou aqui, s: preco do dia (1: Banco Central, 2: tabela aberta) }
 let qtOn = null, qtSaved = 0; // qtOn(chave, preco antigo): quem esta na tela
-function qtPut(key, v, p, t = Date.now()) {
+function qtPut(key, v, p, t = Date.now(), s) {
   if (!(v > 0) || !isFinite(v)) return;
   const old = QT.get(key);
-  QT.set(key, { v, p: isFinite(p) ? +(+p).toFixed(3) : 0, t: t || Date.now(), at: Date.now() });
+  QT.set(key, { v, p: isFinite(p) ? +(+p).toFixed(3) : 0, t: t || Date.now(), at: Date.now(), ...(s ? { s } : {}) });
   if (Date.now() - qtSaved > 15000) { qtSaved = Date.now(); save('quotes', Object.fromEntries(QT)); }
   if (qtOn) qtOn(key, old ? old.v : 0);
 }
@@ -12726,40 +12726,74 @@ function qtGet(url, ms = 9000) {
 const qtDigits = v => v >= 1000 ? 0 : v >= 1 ? 2 : v >= 0.01 ? 4 : 7;
 const qtBRL = (v, base = v) => gfBRL(v, qtDigits(base));
 
-// Moedas (e cripto, quando a Binance nao responde)
-const QT_AW = 'https://economia.awesomeapi.com.br/';
+// Moedas. A AwesomeAPI limita quem usa sem chave: quando ela recusa, vale a cotacao do dia
+const QT_AW = 'https://economia.awesomeapi.com.br/', QT_SGS = { USD: 1, EUR: 21619, GBP: 21623, JPY: 21621, CHF: 21625, CAD: 21635, AUD: 21633 }; // series do Banco Central
+const qtRest = { moeda: 0, cripto: 0 }; // depois de uma recusa, so pergunta de novo em 5 minutos
+async function qtAw(kind, keys) { // devolve as que vieram. Serve tambem para cripto, quando a Binance nao responde
+  if (Date.now() < qtRest[kind]) throw new Error('espera');
+  const ask = l => qtGet(QT_AW + 'last/' + l.map(k => k + '-BRL').join(','));
+  try {
+    const d = await ask(keys).catch(async e => { // uma desconhecida derruba o pedido todo, e o navegador nao mostra o motivo: se a primeira responde sozinha, pergunta uma por uma
+      if (keys.length < 2) throw e;
+      return Object.assign({}, await ask(keys.slice(0, 1)), ...(await Promise.allSettled(keys.slice(1).map(k => ask([k])))).map(r => r.value));
+    });
+    const got = keys.filter(k => d && d[k + 'BRL'] && d[k + 'BRL'].bid > 0);
+    if (!got.length) throw new Error('sem cotacao');
+    for (const k of got) { const q = d[k + 'BRL']; qtPut(k, +q.bid, +q.pctChange, qtMs(q.timestamp)); }
+    return got;
+  } catch (e) { qtRest[kind] = Date.now() + 3e5; throw e; }
+}
 async function qtMoney(keys) {
-  let d;
-  try { d = await qtGet(QT_AW + 'last/' + keys.map(k => k + '-BRL').join(',')); }
-  catch (e) {
-    if (e.status !== 404 || keys.length < 2) throw e;
-    d = Object.assign({}, ...await Promise.all(keys.map(k => qtGet(QT_AW + 'last/' + k + '-BRL').catch(() => ({}))))); // uma desconhecida derruba o pedido todo: pergunta uma por uma
-  }
-  let n = 0;
-  for (const k of keys) { const q = d && d[k + 'BRL']; if (q) { n++; qtPut(k, +q.bid, +q.pctChange, qtMs(q.timestamp)); } }
-  if (!n) throw new Error('sem cotacao');
+  const got = await qtAw('moeda', keys).catch(() => []), rest = keys.filter(k => !got.includes(k)), done = await Promise.allSettled(rest.map(qtDay));
+  qtLive.day = !got.length;
+  if (!got.length && !done.some(x => x.status === 'fulfilled')) { qtRest.moeda = 0; throw new Error('sem cotacao'); }
+}
+async function qtDay(key) { // cotacao do dia: Banco Central ou, para as moedas que ele nao publica, a tabela aberta
+  let s = 1, rows = QT_SGS[key] && await qtBC(key).catch(() => null);
+  if (!rows) { s = 2; rows = await qtDays(key, [0, 1, 2]); }
+  const b = rows[rows.length - 1], a = rows[rows.length - 2] || b, was = QT.get(key);
+  if (!was || was.t < b[0]) qtPut(key, b[1], (b[1] / a[1] - 1) * 100, b[0], s); // um preco mais novo que ja estava aqui fica
+}
+const qtBox = new Map(); // o que muda uma vez por dia fica guardado por meia hora
+function qtOnce(id, job) {
+  const was = qtBox.get(id), p = was && Date.now() - was.at < 18e5 ? was.p : job();
+  if (!was || was.p !== p) { qtBox.set(id, { p, at: Date.now() }); p.catch(() => qtBox.delete(id)); }
+  return p;
+}
+const qtBC = key => qtOnce(key, async () => { // ultimo ano: [[hora, preco]]
+  const day = n => isoDay(new Date(Date.now() - n * 864e5)).split('-').reverse().join('/');
+  const a = await qtGet(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${QT_SGS[key]}/dados?formato=json&dataInicial=${day(374)}&dataFinal=${day(0)}`);
+  const rows = a.map(x => [+new Date(x.data.split('/').reverse().join('-') + 'T13:00:00'), +x.valor]).filter(r => r[0] && r[1] > 0);
+  if (rows.length < 2) throw new Error('sem cotacao');
+  return rows;
+});
+const qtTable = day => qtOnce('dia ' + day, () => qtGet(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${day}/v1/currencies/brl.min.json`).then(x => [Date.parse(x.date + 'T06:00:00Z'), x.brl], e => { if (e.status === 404 && day !== 'latest') return [0, {}]; throw e; })); // quanto 1 real compra de cada moeda. Dia que faltou fica de fora
+async function qtDays(key, back) { // precos de tantos dias atras
+  const last = await qtTable('latest'), k = key.toLowerCase();
+  const all = await Promise.allSettled(back.map(n => n ? qtTable(new Date(last[0] - n * 864e5).toISOString().slice(0, 10)) : last));
+  const rows = all.filter(x => x.value && x.value[1][k] > 0).map(x => [x.value[0], 1 / x.value[1][k]]).sort((a, b) => a[0] - b[0]);
+  if (!rows.length) throw new Error('sem cotacao');
+  return rows;
 }
 const qtMs = t => { const n = +t; return n > 0 ? n < 1e11 ? n * 1000 : n : Date.now(); }; // segundos ou milissegundos
 
 // Cripto. Quem nao tem par em reais usa o par em dolar digital vezes o valor dele em reais
-const QT_BN = 'https://data-api.binance.vision/api/v3/', qtPair = new Map(); // chave -> 'BRL', 'USDT' ou '' (nao tem)
+const QT_BN = 'https://data-api.binance.vision/api/v3/', qtPair = new Map(['DOT', 'UNI', 'ATOM', 'FIL'].map(k => [k, 'USDT'])); // chave -> 'BRL', 'USDT' ou '' (nao achou). Estas quatro nao tem par em reais (dezembro de 2026)
 const qtLines = (sym, every, n) => qtGet(`${QT_BN}klines?symbol=${sym}&interval=${every}&limit=${n}`).then(a => a.map(k => [k[6] + 1, +k[4]])); // [fim do periodo, preco]
 async function qtCoins(keys) {
-  const ask = async list => { // [simbolo] -> { simbolo: [preco, variacao] }
+  const ask = async list => { // [simbolo] -> { simbolo: [preco, preco de 24 horas atras] }
     const a = await qtGet(`${QT_BN}ticker/24hr?type=MINI&symbols=${encodeURIComponent(JSON.stringify(list))}`);
     return Object.fromEntries(a.map(x => [x.symbol, [+x.lastPrice, +x.openPrice]]));
   };
   const sym = k => k + (qtPair.get(k) || 'BRL'), use = keys.filter(k => qtPair.get(k) !== '');
   let d;
   try { d = await ask([...new Set([...use.map(sym), 'USDTBRL'])]); }
-  catch (e) {
-    if (e.status !== 400) throw e;
-    d = {}; // algum par nao existe: descobre qual
-    await Promise.all([...use, 'USDT'].map(async k => {
-      for (const to of k === 'USDT' ? ['BRL'] : ['BRL', 'USDT']) {
-        try { Object.assign(d, await ask([k + to])); qtPair.set(k, to); return; } catch (x) { if (x.status !== 400) throw x; }
-      }
-      qtPair.set(k, '');
+  catch (e) { // um par que deixou de existir derruba o pedido todo, e o navegador nao mostra o motivo
+    d = await ask(['USDTBRL']); // nem este: a Binance esta fora
+    await Promise.all(use.filter(k => k !== 'USDT').map(async k => {
+      const [a, b] = await Promise.allSettled([ask([k + 'BRL']), ask([k + 'USDT'])]);
+      Object.assign(d, a.value || b.value);
+      qtPair.set(k, a.value ? 'BRL' : b.value ? 'USDT' : '');
     }));
   }
   const usd = d.USDTBRL || [0, 0];
@@ -12801,29 +12835,29 @@ function qtSpan(key, span) {
   const wait = (async () => {
     if (kind === 'acao') { const rows = await qtShare(key, span === '3M' ? '3mo' : '1mo'); return span === '3M' ? done(rows) : qtHist.get(id); }
     if (kind === 'cripto' && qtPair.get(key) !== '') {
-      const [every, n] = { '1D': ['15m', 97], '1S': ['1h', 169], '1M': ['4h', 181], '1A': ['1d', 366] }[span];
-      for (const to of qtPair.has(key) ? [qtPair.get(key)] : ['BRL', 'USDT']) {
-        try {
-          const a = await qtLines(key + to, every, n), m = to === 'USDT' ? new Map((await qtLines('USDTBRL', every, n)).map(x => [x[0], x[1]])) : null;
-          qtPair.set(key, to);
-          return done(a.map(x => [x[0], m ? x[1] * (m.get(x[0]) || 0) : x[1]]));
-        } catch (e) { if (e.status !== 400) break; }
-      }
-      if (span === '1D') throw new Error('sem historico');
+      const [every, n] = { '1D': ['15m', 97], '1S': ['1h', 169], '1M': ['4h', 181], '1A': ['1d', 366] }[span], to = qtPair.get(key) || 'BRL';
+      try {
+        const [a, m] = await Promise.all([qtLines(key + to, every, n), to === 'USDT' ? qtLines('USDTBRL', every, n).then(x => new Map(x)) : null]);
+        return done(a.map(x => [x[0], m ? x[1] * (m.get(x[0]) || 0) : x[1]]));
+      } catch (e) {}
     }
-    const a = await qtGet(`${QT_AW}json/daily/${key}-BRL/${{ '1S': 8, '1M': 31, '1A': 360 }[span]}`);
-    return done((Array.isArray(a) ? a : []).map(x => [qtMs(x.timestamp), +x.bid]));
+    if (span === '1D') throw new Error('sem historico');
+    const days = { '1S': 7, '1M': 30, '1A': 365 }[span], step = { '1S': 1, '1M': 2, '1A': 14 }[span];
+    if (QT_SGS[key]) try { const rows = await qtBC(key), n = rows.filter(r => r[0] > Date.now() - days * 864e5).length; return done(rows.slice(-n - 1)); } catch (e) {}
+    if (Date.now() >= qtRest[kind]) try { return done((await qtGet(`${QT_AW}json/daily/${key}-BRL/${Math.min(360, days + 1)}`)).map(x => [qtMs(x.timestamp), +x.bid])); } catch (e) {}
+    return done(await qtDays(key, [...Array(Math.floor(days / step) + 1)].map((_, i) => i * step)));
   })();
   qtHist.set(id, { ...(was || {}), wait });
   return wait.catch(e => { if (was) qtHist.set(id, was); else qtHist.delete(id); throw e; });
 }
 
 // Motor: so funciona com a tela aberta
-const qtLive = { on: false, timer: 0, ws: null, tries: 0, next: 0, heard: 0, coins: 0, money: 0, share: 0, bad: {}, ok: {} }; // bad: falhas seguidas, ok: deu certo
+const qtLive = { on: false, timer: 0, ws: null, born: 0, tries: 0, next: 0, heard: 0, coins: 0, money: 0, share: 0, spare: 0, bad: {}, ok: {}, day: false }; // bad: falhas seguidas, ok: deu certo, spare: hora da ultima cripto pela reserva, day: moedas so com o preco do dia
 const qtOf = kind => getEnabledCotacoes().filter(k => qtItem(k).kind === kind);
 function qtStart() {
   if (qtLive.on) return;
-  Object.assign(qtLive, { on: true, tries: 0, next: 0, heard: 0, coins: 0, money: 0, share: 0, bad: {}, ok: {} });
+  for (const [k, to] of qtPair) if (!to) qtPair.delete(k); // procura de novo
+  Object.assign(qtLive, { on: true, tries: 0, next: 0, heard: 0, coins: 0, money: 0, share: 0, spare: 0, bad: {}, ok: {} });
   qtLive.timer = setInterval(qtTick, 1000);
   qtTick();
 }
@@ -12841,11 +12875,11 @@ function qtTick() {
   const run = (kind, job) => job.then(() => { L.bad[kind] = 0; L.ok[kind] = 1; }, () => { L.bad[kind] = (L.bad[kind] || 0) + 1; }).finally(() => { if (qtOn) qtOn(''); });
   if (coin.length) {
     const names = [...new Set([...coin.map(k => qtPair.get(k) === '' ? '' : k + (qtPair.get(k) || 'BRL')), 'USDTBRL'])].filter(Boolean), want = names.join(), mute = now - L.heard > 8000;
-    if (L.ws && L.want !== want) qtHang(); // mudou a escolha, ou descobriu o par certo
+    if (L.ws && (L.want !== want || now - Math.max(L.heard, L.born) > 45000)) { qtHang(); L.next = 0; } // mudou a escolha, descobriu o par certo, ou o canal morreu calado
     if (!L.ws && now >= L.next) { L.want = want; qtSocket(coin, names); }
     if (now - L.coins >= (!mute ? 60000 : L.bad.cripto > 1 ? 20000 : 5000)) { // canal mudo: pergunta de 5 em 5 s. Com ele falando, de minuto em minuto, pelas moedas pouco negociadas
       L.coins = now;
-      run('cripto', qtCoins(coin).catch(e => { if (mute) return qtMoney(coin); }));
+      run('cripto', qtCoins(coin).then(() => { L.spare = 0; }, async () => { if (mute && now - L.spare >= 60000) { await qtAw('cripto', coin); L.spare = now; } })); // Binance fora: a reserva, de minuto em minuto
     }
   } else qtHang();
   if (cash.length && now - L.money >= (L.bad.moeda ? 20000 : 60000)) { L.money = now; run('moeda', qtMoney(cash)); }
@@ -12857,6 +12891,7 @@ function qtSocket(coin, names) {
   const lost = () => { if (L.ws === w) { L.ws = null; L.next = Date.now() + Math.min(30000, 1500 * 2 ** L.tries++); } };
   try { w = new WebSocket('wss://data-stream.binance.vision/stream?streams=' + names.map(n => n.toLowerCase() + '@miniTicker').join('/')); } catch (e) { L.next = Date.now() + 30000; return; }
   L.ws = w;
+  L.born = Date.now();
   w.onmessage = e => {
     let d;
     try { d = JSON.parse(e.data); } catch (x) { return; }
@@ -12898,7 +12933,7 @@ async function loadCotacoes() {
   if (!keys.length) return;
   renderCotacoes(keys);
   const old = (kind, ms) => keys.filter(k => qtItem(k).kind === kind && !(QT.get(k) && now - QT.get(k).at < ms)), cash = old('moeda', 6e4), coin = old('cripto', 3e4), share = old('acao', 3e5);
-  await Promise.allSettled([cash.length && qtMoney(cash), coin.length && qtCoins(coin).catch(() => qtMoney(coin)), ...share.map(k => qtShare(k))]);
+  await Promise.allSettled([cash.length && qtMoney(cash), coin.length && qtCoins(coin).catch(() => qtAw('cripto', coin)), ...share.map(k => qtShare(k))]);
   save('quotes', Object.fromEntries(QT));
   renderCotacoes(getEnabledCotacoes(), true);
 }
@@ -12948,14 +12983,14 @@ function ivBeat() {
   if (++iv.n % 30 === 0) { ivChart(); ivSparks(); }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) ivRest(); else if (ivOn()) refreshInvest(); });
-for (const n of ['online', 'offline']) addEventListener(n, () => { if (ivShown()) { Object.assign(qtLive, { money: 0, share: 0, coins: 0, next: 0 }); ivStatus(); } });
+for (const n of ['online', 'offline']) addEventListener(n, () => { if (ivShown()) { qtRest.moeda = qtRest.cripto = 0; Object.assign(qtLive, { money: 0, share: 0, coins: 0, next: 0 }); ivStatus(); } });
 
 const IV_DO = {
   tab: t => ivShow(t, true),
   see(k) { if (k === iv.key) return ivEl('page-invest').scrollTo({ top: 0, behavior: gfCalm() ? 'auto' : 'smooth' }); iv.key = k; save('ivPick', k); ivHero(true); ivEl('page-invest').scrollTo({ top: 0, behavior: gfCalm() ? 'auto' : 'smooth' }); },
   span(s) { iv.span[qtItem(iv.key).kind] = s; ivHero(); ivChart(); },
   pick: () => openModal('cotacoes-config'),
-  retry() { Object.assign(qtLive, { money: 0, share: 0, coins: 0, next: 0, bad: {} }); ivStatus(); ivChart(); ivSparks(); },
+  retry() { qtRest.moeda = qtRest.cripto = 0; Object.assign(qtLive, { money: 0, share: 0, coins: 0, next: 0, bad: {} }); ivStatus(); ivChart(); ivSparks(); },
   pv(n) { iv.pv = +n; ivEvo(); },
   cdi: () => fetchCdiRate(true),
   add(v) { const i = ivEl('piggy-amount'); delete i.dataset.all; i.value = ivMoneyTxt(+(ivMoney(i.value) + +v).toFixed(2)); },
@@ -12983,8 +13018,9 @@ function ivState(kind) { // [texto, jeito]
   if (!IV_HOME && L.bad[kind] && !L.ok[kind]) return ['Só pelo site', 'off'];
   if (L.bad[kind] > 1) return ['Sem resposta', 'off'];
   if (!L.ok[kind]) return ['Buscando...', 'off'];
-  if (kind === 'cripto') return Date.now() - L.heard < 8000 ? ['Ao vivo', 'on'] : ['A cada 5 s', 'slow'];
-  return kind === 'moeda' ? ['A cada 1 min', 'slow'] : ['Atraso de até 30 min', 'slow'];
+  if (kind === 'cripto') return L.ws && L.ws.readyState === 1 && Date.now() - L.heard < 30000 ? // sem negocio por uns segundos continua ao vivo
+    ['Ao vivo', 'on'] : [L.spare ? 'A cada 1 min' : 'A cada 5 s', 'slow'];
+  return kind === 'moeda' ? [L.day ? '1 vez por dia' : 'A cada 1 min', 'slow'] : ['Atraso de até 30 min', 'slow'];
 }
 const IV_HOME = /(^|\.)github\.io$|^localhost$/.test(location.hostname); // no link do Claude a pagina nao pode buscar nada fora
 function ivStatus() {
@@ -13012,7 +13048,7 @@ function ivPaint() { // monta a lista e o cartao grande
     const has = g.items.filter(c => keys.includes(c.key));
     return has.length ? `<section class="card iv-grp"><header><h3>${g.label}</h3><span class="iv-live off" data-live="${g.kind}"></span></header>${has.map(ivRow).join('')}</section>` : '';
   }).join('') : '<p class="card fd-p">Nenhuma cotação escolhida. Toque no botão e marque o que quer acompanhar.</p>';
-  ivEl('iv-src').textContent = 'Preços em reais. Fontes: Binance (cripto), AwesomeAPI (moedas) e brapi (ações). As linhas pequenas mostram as últimas 24 horas nas criptos e os últimos 7 dias nas moedas e ações.';
+  ivEl('iv-src').textContent = 'Preços em reais. Fontes: Binance (cripto), AwesomeAPI, Banco Central e currency-api (moedas) e brapi (ações). As linhas pequenas mostram as últimas 24 horas nas criptos e os últimos 7 dias nas moedas e ações.';
   if (iv.key) ivHero(was !== iv.key);
   ivStatus();
   keys.forEach(ivRowSet);
@@ -13030,10 +13066,17 @@ function ivRowSet(k) {
     r.querySelector('.dl').innerHTML = gfDelta(q.p);
   }
   if (h && h.v) {
-    const step = Math.max(1, Math.floor(h.v.length / 28)), v = h.v.filter((_, i) => (h.v.length - 1 - i) % step === 0);
-    if (q.at >= h.at) v[v.length - 1] = q.v;
-    r.querySelector('.sp').innerHTML = gfSpark(v);
+    const all = ivTail(h, q, qtItem(k).kind === 'cripto').v, step = Math.max(1, Math.floor(all.length / 28));
+    r.querySelector('.sp').innerHTML = gfSpark(all.filter((_, i) => (all.length - 1 - i) % step === 0));
   }
+}
+function ivTail(h, q, live) { // historico com o preco de agora na ponta
+  const t = h.t.slice(), v = h.v.slice(), n = t.length - 1;
+  if (q && (q.at > h.at - 60000 || q.t > t[n])) {
+    const at = Math.max(live ? q.at : q.t, t[n]);
+    if (!live && isoDay(new Date(at)) !== isoDay(new Date(t[n]))) { t.push(at); v.push(q.v); } else { t[n] = at; v[n] = q.v; }
+  }
+  return { t, v };
 }
 let ivSparking = false;
 async function ivSparks() { // historico curto das linhas pequenas, poucos pedidos por vez
@@ -13069,7 +13112,7 @@ function ivHero(fresh) { // cartao grande do ativo escolhido
   ivEl('iv-u').textContent = IV_ONE[c.kind](c);
   ivEl('iv-seg').innerHTML = QT_SPAN[c.kind].map(s => `<button type="button" class="${s === span ? 'on' : ''}" aria-pressed="${s === span}" data-iv="span|${s}">${QT_SPAN_NAME[s][0]}</button>`).join('');
   document.querySelectorAll('#iv-list .iv-row').forEach(r => r.classList.toggle('on', r.dataset.row === iv.key));
-  if (fresh) { delete p.dataset.v; p.textContent = '–'; ivEl('iv-d').innerHTML = ivEl('iv-dn').textContent = ''; ivStatus(); }
+  if (fresh) { delete p.dataset.v; gfRun(p, 0, () => { p.textContent = '–'; }); ivEl('iv-d').innerHTML = ivEl('iv-dn').textContent = ''; ivStatus(); }
   ivPriceSet(fresh);
   if (fresh || !grafs.get(ivEl('iv-graf'))) ivChart(true);
 }
@@ -13080,7 +13123,7 @@ function ivPriceSet(fresh) {
   if (was !== q.v) { gfCount(p, q.v, v => qtBRL(v, q.v), was ? 600 : 750); if (was && !fresh) ivFlash(p, q.v > was); }
   ivEl('iv-d').innerHTML = gfDelta(q.p);
   const d = new Date(q.t), old = Date.now() - q.t > 3 * 36e5, day = isoDay(d) === today() ? 'hoje' : `${IV_WD[d.getDay()]}, ${d.getDate()}/${ivTwo(d.getMonth() + 1)}`;
-  ivEl('iv-dn').textContent = c.kind === 'cripto' ? `em 24 horas · ${ivTwo(d.getHours())}:${ivTwo(d.getMinutes())}:${ivTwo(d.getSeconds())}` : `no dia · preço de ${day} às ${ivTwo(d.getHours())}:${ivTwo(d.getMinutes())}${old ? ' (mercado fechado)' : ''}`;
+  ivEl('iv-dn').textContent = c.kind === 'cripto' ? `em 24 horas · ${ivTwo(d.getHours())}:${ivTwo(d.getMinutes())}:${ivTwo(d.getSeconds())}` : q.s ? `no dia · cotação ${q.s === 1 ? 'oficial ' : ''}de ${day}` : `no dia · preço de ${day} às ${ivTwo(d.getHours())}:${ivTwo(d.getMinutes())}${old ? ' (mercado fechado)' : ''}`;
 }
 async function ivChart(enter) {
   const key = iv.key, span = ivSpan(), box = ivEl('iv-graf'), job = ++iv.job, was = qtHist.get(key + span), have = was && was.v;
@@ -13104,11 +13147,7 @@ const ivAxis = (lo, hi) => { const k = hi >= 1e4 ? 1e3 : 1; return (v, step) => 
 function ivDraw(enter, tick) { // tick: so chegou um preco novo
   const key = iv.key, c = qtItem(key), span = ivSpan(), h = qtHist.get(key + span), q = QT.get(key), box = ivEl('iv-graf');
   if (!h || !h.v) return;
-  const t = h.t.slice(), v = h.v.slice(), n = t.length - 1;
-  if (q && q.at > h.at - 60000) { // o ultimo ponto e o preco de agora
-    const at = Math.max(c.kind === 'cripto' ? q.at : q.t, t[n]);
-    if (c.kind !== 'cripto' && isoDay(new Date(at)) !== isoDay(new Date(t[n]))) { t.push(at); v.push(q.v); } else { t[n] = at; v[n] = q.v; }
-  }
+  const { t, v } = ivTail(h, q, c.kind === 'cripto');
   const D = t.map(x => new Date(x)), now = v[v.length - 1], day = d => d.getDate() + '/' + ivTwo(d.getMonth() + 1), marks = [], fine = c.kind === 'cripto';
   const tip = D.map(d => span === '1D' ? `${isoDay(d) === today() ? 'hoje' : 'ontem'}, ${ivTwo(d.getHours())}:${ivTwo(d.getMinutes())}` : span === '3M' || span === '1A' ? `${d.getDate()} ${IV_MON[d.getMonth()]} ${d.getFullYear()}` : `${IV_WD[d.getDay()]}, ${day(d)}${fine ? ', ' + d.getHours() + 'h' : ''}`);
   D.forEach((d, i) => {
@@ -13121,7 +13160,7 @@ function ivDraw(enter, tick) { // tick: so chegou um preco novo
   const lo = Math.min(...v), hi = Math.max(...v), chg = span === '1D' && q ? q.p : (now / v[0] - 1) * 100, name = QT_SPAN_NAME[span], none = document.querySelector('.iv-none');
   box.hidden = false;
   if (none) { none.hidden = true; none.style.display = 'none'; }
-  graf(box, { kind: 'line', x: tip, tip, marks, at: t.map(x => (x - t[0]) / (t[t.length - 1] - t[0] || 1)), series: [{ n: c.name, v, c: '--g1', area: true }], fmt: x => qtBRL(x, now), axis: ivAxis(lo, hi), live: ivState(c.kind)[1] === 'on', fast: tick ? 0 : 600, h: 190, enter, xn: 'Quando',
+  graf(box, { kind: 'line', x: tip, tip, marks, far: true, at: t.map(x => (x - t[0]) / (t[t.length - 1] - t[0] || 1)), series: [{ n: c.name, v, c: '--g1', area: true }], fmt: x => qtBRL(x, now), axis: ivAxis(lo, hi), live: ivState(c.kind)[1] === 'on', fast: tick ? 0 : 600, h: 190, enter, xn: 'Quando',
     say: `${c.name} ${name[1]}: de ${qtBRL(v[0], now)} para ${qtBRL(now)}, mínima de ${qtBRL(lo, now)} e máxima de ${qtBRL(hi, now)}` });
   ivEl('iv-3').innerHTML = `<div><span>Mínima</span><b>${qtBRL(lo, now)}</b></div><div><span>Máxima</span><b>${qtBRL(hi, now)}</b></div><div><span>${name[0]}</span>${gfDelta(chg)}</div>`;
   ivFit(ivEl('iv-3'));
