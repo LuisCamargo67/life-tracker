@@ -1901,6 +1901,13 @@ button.fd-it { cursor: pointer; }
 .hl-path span { font: 600 11px/1.2 var(--font-body); text-align: center; }
 .hl-path span:last-child { color: var(--accent); }
 .hl-path svg { flex-shrink: 0; color: var(--text-secondary); opacity: 0.7; }
+.hl-q { margin-bottom: 8px; font: 400 13.5px/1.4 var(--font-body); color: var(--text-secondary); }
+.hl-guide .gf-seg { margin-bottom: 8px; }
+.hl-pick { display: grid; gap: 8px; margin: 10px 0 12px; }
+.hl-pick button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 0 14px 0 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-input); color: var(--text-primary); font: 600 14.5px/1.2 var(--font-body); text-align: left; cursor: pointer; }
+.hl-pick button:active { border-color: var(--accent); }
+.hl-pick svg { flex-shrink: 0; color: var(--accent); }
+.hl-guide .gf-seg button { min-height: 42px; font-size: 13px; }
 .hl-steps { list-style: none; margin: 0; padding: 0; }
 .hl-steps > li + li { border-top: 1px solid var(--border); }
 .hl-steps > li > button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 0; border: none; background: none; color: var(--text-secondary); font: 500 14px/1.3 var(--font-body); text-align: left; cursor: pointer; }
@@ -2319,7 +2326,7 @@ button.fd-it { cursor: pointer; }
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
         </div>
         <div>
-          <h3 id="home-halo-name">Halo Band</h3>
+          <h3 id="home-halo-name">Pulseira</h3>
           <p class="text-secondary text-xs mt-8" id="home-halo-sub"></p>
         </div>
       </div>
@@ -2744,7 +2751,7 @@ button.fd-it { cursor: pointer; }
 <div class="page" id="page-halo">
   <button type="button" class="hl-back" onclick="navigate('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Início</button>
   <div class="hl-top">
-    <div><h1 id="hl-title">Halo Band</h1><p id="hl-when"></p></div>
+    <div><h1 id="hl-title">Pulseira</h1><p id="hl-when"></p></div>
     <button type="button" class="hl-ic" id="hl-sync" data-hl="pull" aria-label="Buscar dados novos" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 6.3M20 5v6h-6"/></svg></button>
   </div>
   <div id="hl-body"></div>
@@ -14630,8 +14637,9 @@ function hlStage(s) {
   if (/^\d$/.test(s)) return 'buwcdr'[s] || '';
   return /awake|acordad|despiert|despert|vigilia/.test(s) ? 'w' : /rem\b|paradox/.test(s) ? 'r' : /deep|profund/.test(s) ? 'd' : /core|light|lev|ligeir|essencial|esencial|principal|central|basic|nucle|superficial/.test(s) ? 'c' : /bed|cama/.test(s) ? 'b' : /sleep|dorm|adormec|sono|sue/.test(s) ? 'u' : '';
 }
-const hlSrc = s => /halo/i.test(s) ? 'Halo' : /watch/i.test(s) ? 'Apple Watch' : /iphone|ipad|celular/i.test(s) || /^(sa[uú]de|health|atalhos|shortcuts)$/i.test(s.trim()) ? 'iPhone' : [...s.replace(/[<>"&\u0000-\u001f]/g, ' ').trim()].slice(0, 30).join('') || 'Outro';
-const hlRank = s => s === 'Halo' ? 0 : s === 'Apple Watch' ? 2 : s === 'iPhone' ? 9 : 1;
+const hlSrc = s => /halo/i.test(s) ? 'Halo' : /apple\s?watch/i.test(s) ? 'Apple Watch' : /iphone|ipad|celular/i.test(s) || /^(sa[uú]de|health|atalhos|shortcuts)$/i.test(s.trim()) ? 'iPhone' : [...s.replace(/[<>"&\u0000-\u001f]/g, ' ').trim()].slice(0, 30).join('') || 'Outro';
+const hlKind = s => /halo/i.test(s) ? 'halo' : /zepp|amazfit/i.test(s) ? 'zepp' : ''; // pulseira conhecida pelo nome da origem
+const hlRank = s => hlKind(s) ? 0 : s === 'Apple Watch' ? 2 : s === 'iPhone' ? 9 : 1;
 const HL_FIX = { // tudo na mesma medida. O que nao existe em gente (sensor solto, tipo trocado) fica de fora
   passos: v => v > 0 && v < 60000 && v,
   calorias: (v, u) => { v = /j/i.test(u) && !/cal/i.test(u) ? v / 4.184 : v; return v > 0 && v < 9000 && v; },
@@ -14898,7 +14906,20 @@ const hlAgo = ms => { const d = isoDay(new Date(ms)), w = fdWhen(d); return (/^(
 const hlList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
 const hlNames = a => [...new Set(a.map(t => HL_T[t === 'oxigenio2' ? 'oxigenio' : t] || t))];
 const hlHas = box => !!box && Object.keys(box.days).length > 0;
-const hlName = box => !hlHas(box) || /"f":"Halo"/.test(JSON.stringify(box.days)) || hlMine('haloRaw', box.u, { src: ['Halo'] }).src.includes('Halo') ? 'Halo Band' : 'Pulseira';
+// Pulseiras do passo a passo: nome, app no iPhone, como falar dele e onde liga o Apple Saude
+const HL_BAND = {
+  halo: ['Halo Band', 'HALO', 'app da Halo', 'No app <b>HALO</b>, procure <b>Apple Saúde</b> no perfil ou nas configurações. Ligue e permita todos os dados.'],
+  zepp: ['Amazfit', 'Zepp', 'app Zepp', 'No app <b>Zepp</b>, toque em <b>Perfil</b> e em <b>Adicionar contas</b> (ou contas de terceiros). Escolha <b>Saúde</b>, ative tudo e toque em <b>Permitir</b>.'],
+  outra: ['Pulseira', '', 'app da pulseira', 'No app da sua pulseira ou relógio, procure <b>Apple Saúde</b> (ou Apple Health) no perfil ou nas configurações. Ligue e permita todos os dados.']
+};
+function hlBand(box) { // a que a pessoa escolheu neste aparelho ou, se nao escolheu, a mais nova nos dados. Vazio: ainda nao se sabe
+  if (!box) return '';
+  const key = hlMine('haloKey', box.u, {});
+  return (HL_BAND[key.b] && key.b) || Object.keys(box.days).sort().reverse().map(d => hlKind((box.days[d].s || {}).f || '')).find(Boolean)
+    || hlMine('haloRaw', box.u, { src: [] }).src.map(hlKind).find(Boolean) || (hlHas(box) ? 'outra' : key.k ? 'halo' : '');
+}
+const hlName = box => (HL_BAND[hlBand(box)] || HL_BAND.outra)[0];
+const hlCut = box => { const key = hlMine('haloKey', box.u, {}); return key.s || (key.k || hlBand(box) === 'halo' ? 'Halo' : 'Pulseira'); }; // nome do atalho instalado. Codigo sem nome guardado: de quando so existia o Halo
 function hlMean(box, d, m, n, min = 3) { // media dos n dias antes de d. O dia de hoje, ainda pela metade, nao entra
   const v = [];
   for (let i = 1; i <= n; i++) { const x = hlVal(box, fdShift(d, -i), m); if (x) v.push(x); }
@@ -14933,18 +14954,18 @@ function hlShow() {
   fdEl('hl-sync').hidden = !box || shClaude() || !(box.on || has);
   if (el.dataset.mode !== mode) { el.dataset.mode = mode; el.innerHTML = mode === 'dia' ? HL_DAY : ''; if (mode === 'dia') hlTouch(); }
   if (mode === 'dia') { hlDay(box); return; }
-  el.innerHTML = mode === 'guia' ? hlPath + (shIOS ? hlGuide(box) : `<div class="card hl-say"><p>Os dados saem do Apple Saúde, que só existe no iPhone. <b>Abra esta página no seu iPhone</b> para conectar. Depois você vê tudo aqui também.</p></div>`)
+  el.innerHTML = mode === 'guia' ? hlPath((HL_BAND[hlBand(box)] || HL_BAND.outra)[2]) + (shIOS ? hlGuide(box) : `<div class="card hl-say"><p>Os dados saem do Apple Saúde, que só existe no iPhone. <b>Abra esta página no seu iPhone</b> para conectar. Depois você vê tudo aqui também.</p></div>`)
     : `<div class="card hl-say">${mode === 'claude' ? `<p>A cópia dentro do Claude não recebe dados do iPhone. Abra o Life Tracker pelo site:</p><p><b>${HL_SITE.slice(8, -1)}</b></p>`
       : mode === 'conta' ? '<p>Os dados da pulseira ficam guardados na sua conta, e só você vê. Entre na conta para conectar.</p><button type="button" class="btn btn-primary w-full" data-hl="login">Entrar na conta</button>'
       : '<p>Falta um passo de quem cuida do app: colar o arquivo <b>halo.sql</b> no SQL Editor do Supabase e tocar em Run. É uma vez só.</p><button type="button" class="btn btn-primary w-full" data-hl="pull">Já fiz, verificar</button>'}</div>`;
 }
 
 // ── Passo a passo ──
-const hlPath = `<div class="card hl-path" role="img" aria-label="Caminho dos dados: pulseira, app da Halo, Apple Saúde, atalho do iPhone e Life Tracker">${['Pulseira', 'App da Halo', 'Apple Saúde', 'Atalho', 'Life Tracker'].map(x => `<span>${x}</span>`).join(trIcon('M9 6l6 6-6 6', 2.2, 14))}</div>`;
+const hlPath = app => `<div class="card hl-path" role="img" aria-label="Caminho dos dados: pulseira, ${app}, Apple Saúde, atalho do iPhone e Life Tracker">${['Pulseira', app.replace('a', 'A'), 'Apple Saúde', 'Atalho', 'Life Tracker'].map(x => `<span>${x}</span>`).join(trIcon('M9 6l6 6-6 6', 2.2, 14))}</div>`;
 const hlBtn = (cmd, txt, kind = 'primary') => `<button type="button" class="btn btn-${kind}" data-hl="${cmd}">${txt}</button>`;
 function hlRunTxt(box) { // como anda o envio
   const r = box.run || {}, all = r.lista || [], got = (r.feitos || []).filter(t => all.includes(t)), stop = all.find(t => !got.includes(t)), idle = r.em ? Date.now() - Date.parse(r.em) : 0;
-  if (!r.inicio) return HL.wait && Date.now() - HL.wait > 45e3 ? 'Ainda não chegou nada. Confira se o atalho se chama Halo, se o código foi colado inteiro e se você tocou em Permitir.' : HL.wait ? 'Esperando o iPhone…' : '';
+  if (!r.inicio) return HL.wait && Date.now() - HL.wait > 45e3 ? 'Ainda não chegou nada. Confira se o atalho se chama ' + hlCut(box) + ', se o código foi colado inteiro e se você tocou em Permitir.' : HL.wait ? 'Esperando o iPhone…' : '';
   const got1 = hlNames(got);
   if (!stop) return `Pronto. Chegou tudo o que o iPhone tem: ${esc(hlList(got1).toLowerCase())}.`;
   const some = got1.length ? `Já chegou: ${esc(hlList(got1).toLowerCase())}. ` : '';
@@ -14953,25 +14974,30 @@ function hlRunTxt(box) { // como anda o envio
 function hlGuide(box) {
   const key = hlMine('haloKey', box.u, { step: 0 }), mine = !!key.k && key.h === HL.hash, got = ((box.run || {}).feitos || []).length > 0;
   const upto = box.on ? Math.max(3, got ? 5 : 0, key.step) : Math.max(Math.min(key.step, 2), hlHas(box) ? 2 : 0), at = HL.step >= 0 ? HL.step : Math.min(5, upto), app = navigator.standalone;
+  const b = hlBand(box), [, B, its, turn] = HL_BAND[b] || [], cut = hlCut(box), who = B ? 'o ' + B : 'o app dela';
+  const pick = `<p class="hl-q" id="hl-q">Qual é a sua pulseira?</p><div class="${b ? 'gf-seg' : 'hl-pick'}" role="group" aria-labelledby="hl-q">${Object.entries({ halo: 'Halo Band', zepp: 'Amazfit', outra: b ? 'Outra' : 'Outra pulseira ou relógio' }).map(([k, n]) =>
+    `<button type="button" data-hl="band|${k}"${b ? ` class="${k === b ? 'on' : ''}" aria-pressed="${k === b}"` : ''}>${n}${b ? '' : trIcon('M9 6l6 6-6 6', 2.2, 16)}</button>`).join('')}</div>`;
+  if (!b) return `<div class="card hl-guide"><div class="mm-cardhead"><h3>Conectar</h3></div>${pick}<p class="mm-note">Serve qualquer uma que mande os dados para o Apple Saúde.</p></div>`;
   const run = hlRunTxt(box), steps = [
-    ['Ligue o Apple Saúde no app da Halo', `<p>No app <b>HALO</b>, procure <b>Apple Saúde</b> no perfil ou nas configurações. Ligue e permita todos os dados. Se não achar, atualize o app na App Store.</p><p>Para conferir, abra o app <b>Saúde</b>, entre no seu perfil e toque em <b>Apps</b>: o HALO precisa estar lá, com tudo ligado.</p>${hlBtn('next|1', 'Já fiz')}`],
+    [`Ligue o Apple Saúde no ${its}`, `<p>${turn} Se não achar, atualize o app na App Store.</p><p>Para conferir, abra o app <b>Saúde</b>, entre no seu perfil e toque em <b>Apps</b>: ${who} precisa estar lá, com tudo ligado.</p>${hlBtn('next|1', 'Já fiz')}`],
     ['Libere o app Atalhos', `<p>No iPhone, abra <b>Ajustes › Apps › Atalhos › Avançado</b> e ligue a opção de <b>compartilhar grandes quantidades de dados</b>. Sem ela o iPhone barra o envio.</p>${hlBtn('next|2', 'Já fiz')}`],
     ['Copie o seu código', box.on && !mine
-      ? `<p>Você já tem um código em uso. Se o atalho Halo já está instalado, pule este passo. Um código novo faz o atalho antigo parar.</p><div class="hl-two">${hlBtn('next|3', 'Pular')}${hlBtn('copy', 'Código novo', 'secondary')}</div>`
+      ? `<p>Você já tem um código em uso. Se o atalho ${cut} já está instalado, pule este passo. Um código novo faz o atalho antigo parar.</p><div class="hl-two">${hlBtn('next|3', 'Pular')}${hlBtn('copy', 'Código novo', 'secondary')}</div>`
       : `<p>É ele que diz ao atalho que os dados são seus. Não mande para ninguém.</p>${hlBtn('copy', mine ? 'Copiar de novo' : 'Copiar código')}`],
-    ['Instale o atalho', `<p>${app ? 'O Safari vai abrir. ' : ''}Toque em <b>Baixar</b> e depois abra o arquivo <b>Halo</b> na setinha de downloads do Safari. Cole o código quando ele pedir e toque em <b>Adicionar Atalho</b>.</p>
-      <a class="btn btn-primary" ${app ? `href="x-safari-${HL_SITE}Halo.shortcut"` : 'href="Halo.shortcut" download="Halo.shortcut"'}>Baixar o atalho</a>${hlBtn('next|4', 'Já instalei', 'secondary')}
-      ${app ? `<p class="hl-sm">Não abriu? Entre no Safari e digite ${HL_SITE.slice(8)}Halo.shortcut</p>` : ''}`],
+    ['Instale o atalho', `<p>${app ? 'O Safari vai abrir. ' : ''}Toque em <b>Baixar</b> e depois abra o arquivo <b>${cut}</b> na setinha de downloads do Safari. Cole o código quando ele pedir e toque em <b>Adicionar Atalho</b>.</p>
+      <a class="btn btn-primary" ${app ? `href="x-safari-${HL_SITE}${cut}.shortcut"` : `href="${cut}.shortcut" download="${cut}.shortcut"`}>Baixar o atalho</a>${hlBtn('next|4', 'Já instalei', 'secondary')}
+      ${app ? `<p class="hl-sm">Não abriu? Entre no Safari e digite ${HL_SITE.slice(8)}${cut}.shortcut</p>` : ''}`],
     ['Mande os dados agora', `<p>O iPhone vai perguntar se pode ler o Saúde e mandar para <b>supabase.co</b>, que é a nuvem do app. Toque em <b>Permitir</b> e em <b>Sempre Permitir</b>. Depois volte para cá.</p>${hlBtn('run', got || run ? 'Enviar de novo' : 'Enviar agora')}${got ? hlBtn('next|5', 'Próximo', 'secondary') : ''}<p class="hl-run" id="hl-run" aria-live="polite">${run}</p>`],
-    ['Deixe automático', `<p>No app <b>Atalhos</b>, abra a aba <b>Automação</b> e crie uma nova:</p><ol><li>Escolha <b>App</b> e selecione <b>HALO</b></li><li>Deixe marcado só quando o app é <b>fechado</b></li><li>Escolha <b>executar imediatamente</b>, sem perguntar</li><li>Toque em <b>Seguinte</b> e escolha o atalho <b>Halo</b></li></ol><p>Pronto: abra o app da Halo para a pulseira sincronizar e, quando você sair dele, os dados vêm sozinhos para cá.</p>${hlBtn('next|6', 'Já fiz')}`]
+    ['Deixe automático', `<p>No app <b>Atalhos</b>, abra a aba <b>Automação</b> e crie uma nova:</p><ol><li>Escolha <b>App</b> e selecione ${B ? `<b>${B}</b>` : 'o <b>app da sua pulseira</b>'}</li><li>Deixe marcado só quando o app é <b>fechado</b></li><li>Escolha <b>executar imediatamente</b>, sem perguntar</li><li>Toque em <b>Seguinte</b> e escolha o atalho <b>${cut}</b></li></ol><p>Pronto: abra o ${its} para a pulseira sincronizar e, quando você sair dele, os dados vêm sozinhos para cá.</p>${hlBtn('next|6', 'Já fiz')}`]
   ];
-  return `<div class="card hl-guide"><div class="mm-cardhead"><h3>Conectar</h3><span>${upto > 5 ? 'Tudo pronto' : `Passo ${at + 1} de 6`}</span></div><ol class="hl-steps">${steps.map(([name, body], i) =>
+  return `<div class="card hl-guide"><div class="mm-cardhead"><h3>Conectar</h3><span>${upto > 5 ? 'Tudo pronto' : `Passo ${at + 1} de 6`}</span></div>${pick}<ol class="hl-steps">${steps.map(([name, body], i) =>
     `<li class="${i < upto ? 'ok' : ''}${i === at ? ' on' : ''}"><button type="button" data-hl="step|${i}" aria-expanded="${i === at}"><i>${i < upto ? FD_IC.check : i + 1}</i>${name}</button>${i === at ? `<div>${body}</div>` : ''}</li>`).join('')}</ol></div>`;
 }
 async function hlCopy() {
   const box = hlBox();
   if (!box) return;
   const id = box.u, key = hlMine('haloKey', id, { step: 0 }), good = !!key.k && key.h === HL.hash;
+  Object.assign(key, { b: hlBand(box), s: hlCut(box) });
   if (!good) key.k = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
   const txt = `${SUPABASE_URL}/rest/v1/rpc/health_receive#${SUPABASE_ANON_KEY}#${key.k}`, did = await shCopyText(txt); // copia primeiro: o iPhone so deixa no toque
   if (!good) { // a nuvem guarda so a impressao digital do codigo
@@ -14984,6 +15010,7 @@ async function hlCopy() {
   }
   key.step = good ? Math.max(key.step, 3) : 3; save('haloKey', key);
   HL.step = 3;
+  HL.guide = hlHas(box); // quem ja tem dados na tela continua vendo o passo a passo
   hlShow();
   if (did) { showToast('Código copiado. Agora instale o atalho.', 'success', 3500); return; }
   HL.step = 2; hlShow();
@@ -14991,7 +15018,7 @@ async function hlCopy() {
 }
 let hlGo = url => { location.href = url; };
 function hlSend() { // se faltar um tipo de dado o atalho para com erro. O endereco de erro chama de novo, e a lista ja vem sem ele
-  const one = 'shortcuts://x-callback-url/run-shortcut?name=Halo&input=text&text=manual';
+  const one = `shortcuts://x-callback-url/run-shortcut?name=${hlCut(hlBox())}&input=text&text=manual`;
   let url = one;
   for (let i = 0; i < 7; i++) url = one + '&x-error=' + encodeURIComponent(url);
   HL.wait = Date.now();
@@ -15013,7 +15040,7 @@ function hlWatch() { // depois de mandar, olha a caixa de entrada a cada 3 segun
 }
 async function hlOff(all) {
   const box = hlBox();
-  if (!box || !confirm(all ? 'Apagar daqui todos os dados da pulseira e desligar? O Apple Saúde e o app da Halo não mudam.' : 'Desligar a pulseira? O atalho para de mandar dados. O que já chegou continua aqui.')) return;
+  if (!box || !confirm(all ? 'Apagar daqui todos os dados da pulseira e desligar? O Apple Saúde e o app da pulseira não mudam.' : 'Desligar a pulseira? O atalho para de mandar dados. O que já chegou continua aqui.')) return;
   const id = box.u, a = await (all ? sb.from('health_band').delete() : sb.from('health_band').update({ key_hash: null, run: {} })).eq('user_id', id);
   const b = a.error ? a : await sb.from('health_inbox').delete().eq('user_id', id);
   if (b.error) { showToast('A nuvem não respondeu. Tente de novo.', 'error', 4000); return; }
@@ -15137,11 +15164,11 @@ function hlTrend(box, t) {
 function hlLink(box) { // ligacao com o iPhone e o que esta chegando
   const el = fdEl('hl-link'), raw = hlMine('haloRaw', box.u, { src: [], t: {}, got: {} }), r = box.run || {}, no = r.vazios || {}, open = (HL.guide ? 'g' : '') + (el.querySelector('details[open]') ? 'd' : ''), key = hlMine('haloKey', box.u, { step: 0 });
   const what = k => { const T = raw.t[k], z = no[k] || (k === 'oxigenio' && no.oxigenio2); return T && T.list.length ? [1, hlAgo(T.at * 1000)] : T && T.n ? [0, 'formato desconhecido'] : z || T ? [0, 'sem dado no Saúde'] : [0, 'ainda não chegou']; };
-  const eg = Object.keys(HL_T).filter(k => raw.t[k] && raw.t[k].eg && raw.t[k].eg.length);
+  const eg = Object.keys(HL_T).filter(k => raw.t[k] && raw.t[k].eg && raw.t[k].eg.length), guide = shIOS && (HL.guide || !box.on) ? hlGuide(box).replace('class="card hl-guide"', 'class="hl-guide"') : '';
   el.innerHTML = `<div class="mm-cardhead"><h3>Ligação com o iPhone</h3><span>${box.on ? 'ligada' : 'desligada'}</span></div>
     ${!shIOS ? `<p class="hl-off">${box.on ? 'Os dados chegam pelo atalho no seu iPhone.' : 'Para conectar de novo, abra esta página no iPhone.'}</p>` : HL.guide || !box.on ? '' : `<div class="hl-two">${hlBtn('run', 'Enviar agora')}${hlBtn('guide', key.step > 5 ? 'Passo a passo' : 'Deixar automático', 'secondary')}</div>`}
-    <p class="hl-run" id="hl-run" aria-live="polite">${HL.wait ? hlRunTxt(box) : ''}</p>
-    ${shIOS && (HL.guide || !box.on) ? hlGuide(box).replace('class="card hl-guide"', 'class="hl-guide"') : ''}
+    ${guide.includes('id="hl-run"') ? '' : `<p class="hl-run" id="hl-run" aria-live="polite">${HL.wait ? hlRunTxt(box) : ''}</p>`}
+    ${guide}
     <details class="gf-tab"${open.includes('d') ? ' open' : ''}><summary>O que está chegando</summary>
       <div class="hl-types">${Object.keys(HL_T).map(k => { const [ok, txt] = what(k); return `<p class="${ok ? 'ok' : ''}"><i>${ok ? FD_IC.check : ''}</i><b>${HL_T[k]}</b><span>${txt}</span></p>`; }).join('')}</div>
       ${raw.src.length ? `<p class="mm-note">Vem de: ${esc(hlList(raw.src))}. Quando a pulseira e o iPhone contam a mesma hora, vale a pulseira.</p>` : ''}
@@ -15151,11 +15178,19 @@ function hlLink(box) { // ligacao com o iPhone e o que esta chegando
 const HL_DO = {
   pull: async () => { const b = fdEl('hl-sync'); b.classList.add('go'); const on = await hlPull(); b.classList.remove('go'); hlShow(); hlHome(); if (HL.fail === 'rede') showToast('A nuvem não respondeu. Tente de novo daqui a pouco.', 'warning', 3500); else if (HL.fail === 'sql') showToast('As tabelas ainda não estão no Supabase.', 'warning', 3500); else if (!on && hlHas(hlBox())) showToast('Nada novo por enquanto', 'success', 2000); },
   login: () => handleLogout(),
+  band: b => { // o atalho ja instalado serve para qualquer pulseira e continua com o nome que tem
+    const box = hlBox(), key = hlMine('haloKey', box.u, { step: 0 }), cut = hlCut(box);
+    if (b === hlBand(box)) return;
+    Object.assign(key, { b, s: key.step > 3 || (box.on && hlHas(box)) ? cut : b === 'halo' ? 'Halo' : 'Pulseira' });
+    save('haloKey', key);
+    HL.step = 0; // muda onde liga o Apple Saude
+    hlShow(); hlHome();
+  },
   day: n => { const d = fdShift(HL.day, +n); if (d <= today()) { HL.day = d; hlShow(); } },
   m: k => { HL.m = k; hlTrend(hlBox(), today()); },
   span: n => { HL.span = +n; hlTrend(hlBox(), today()); },
   step: i => { const box = hlBox(); HL.step = +i; if (box) hlShow(); },
-  next: i => { const box = hlBox(), key = hlMine('haloKey', box.u, { step: 0 }); key.step = Math.max(key.step, +i); save('haloKey', key); HL.step = +i > 5 ? -1 : +i; if (+i > 5) { HL.guide = false; showToast('Pronto! Os dados chegam quando você sair do app da Halo.', 'success', 4500); } hlShow(); },
+  next: i => { const box = hlBox(), key = hlMine('haloKey', box.u, { step: 0 }); key.step = Math.max(key.step, +i); save('haloKey', key); HL.step = +i > 5 ? -1 : +i; if (+i > 5) { HL.guide = false; showToast(`Pronto! Os dados chegam quando você sair do ${(HL_BAND[hlBand(box)] || HL_BAND.outra)[2]}.`, 'success', 4500); } hlShow(); },
   guide: () => { HL.guide = true; HL.step = hlMine('haloKey', hlBox().u, { step: 0 }).step > 5 ? 0 : 5; hlShow(); fdEl('hl-link').scrollIntoView({ block: 'start', behavior: gfCalm() ? 'auto' : 'smooth' }); },
   copy: hlCopy, run: hlSend, off: () => hlOff(false), wipe: () => hlOff(true)
 };
