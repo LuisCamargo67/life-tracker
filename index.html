@@ -1880,6 +1880,90 @@ button.fd-it { cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) { .iv-live.on::after { animation: none; opacity: 0; } .iv-pig * { animation: none !important; } .iv-cmp > i > i, .iv-tog > i, .iv-tog > i::after { transition: none; } }
 
+/* ── Pulseira (halo.js) ── */
+:root { --hl-w: #e76624; --hl-r: #338ced; --hl-c: #00a888; --hl-d: #8b5cf6; --hl-u: #8b5cf6; --hl-b: #6f688a; --hl-h: #eb5a78; }
+[data-theme="light"] { --hl-w: #e8641f; --hl-r: #257de0; --hl-c: #00a383; --hl-d: #6d3fd6; --hl-u: #6d3fd6; --hl-b: #9a94ad; --hl-h: #d43d60; }
+#page-halo [hidden] { display: none; }
+.hl-back { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; margin: -14px 0 0 -7px; padding: 0 12px 0 0; border: none; background: none; color: var(--accent); font: 500 15px/1 var(--font-body); cursor: pointer; }
+.hl-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.hl-top > div { flex: 1; min-width: 0; }
+.hl-top p { margin-top: 3px; font: 400 12.5px/1.3 var(--font-body); color: var(--text-secondary); }
+.hl-ic { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 13px; background: var(--bg-card); color: var(--accent); cursor: pointer; }
+.hl-ic.go svg { animation: hlGo 0.8s linear infinite; }
+@keyframes hlGo { to { transform: rotate(360deg); } }
+#home-halo-go { flex-shrink: 0; margin-left: 10px; font-size: 14px; }
+#page-halo h3 { font: 600 16px/1.25 var(--font-display); }
+.hl-off, .hl-say p { font: 400 13.5px/1.5 var(--font-body); color: var(--text-secondary); text-wrap: pretty; }
+.hl-say b, .hl-steps b { color: var(--text-primary); font-weight: 600; }
+.hl-say p + p { margin-top: 8px; overflow-wrap: anywhere; }
+.hl-say .btn { margin-top: 14px; min-height: 46px; }
+.hl-path { display: flex; align-items: center; justify-content: space-between; gap: 2px; padding: 13px 12px; }
+.hl-path span { font: 600 11px/1.2 var(--font-body); text-align: center; }
+.hl-path span:last-child { color: var(--accent); }
+.hl-path svg { flex-shrink: 0; color: var(--text-secondary); opacity: 0.7; }
+.hl-steps { list-style: none; margin: 0; padding: 0; }
+.hl-steps > li + li { border-top: 1px solid var(--border); }
+.hl-steps > li > button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 0; border: none; background: none; color: var(--text-secondary); font: 500 14px/1.3 var(--font-body); text-align: left; cursor: pointer; }
+.hl-steps > li > button i { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 26px; height: 26px; border: 1.5px solid var(--border); border-radius: 50%; font: 600 12.5px/1 var(--font-body); }
+.hl-steps > li.ok > button { color: var(--text-primary); }
+.hl-steps > li.ok > button i { border-color: var(--accent); color: var(--accent); }
+.hl-steps > li.on > button { color: var(--text-primary); font-weight: 600; }
+.hl-steps > li.on > button i { border-color: var(--accent); background: var(--accent); color: var(--check-contrast); }
+.hl-steps > li > div { padding: 0 0 16px 38px; font: 400 13.5px/1.5 var(--font-body); color: var(--text-secondary); }
+.hl-steps > li > div > p { text-wrap: pretty; }
+.hl-steps ol { margin: 8px 0; padding-left: 18px; }
+.hl-steps ol li { margin-top: 5px; }
+.hl-steps .btn { width: 100%; min-height: 46px; margin-top: 12px; text-decoration: none; }
+.hl-steps .hl-two .btn { margin-top: 0; }
+.hl-steps .hl-sm { margin-top: 10px; font-size: 12px; overflow-wrap: anywhere; }
+.hl-two { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.hl-two .btn { flex: 1 1 130px; min-height: 46px; padding: 0 10px; }
+.hl-run { font: 400 13px/1.5 var(--font-body); color: var(--text-secondary); }
+.hl-run:empty { display: none; }
+.hl-run:not(:empty) { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--bg-elevated); }
+.hl-run b { color: var(--text-primary); font-weight: 600; }
+.hl-w { --c: var(--hl-w); } .hl-r { --c: var(--hl-r); } .hl-c { --c: var(--hl-c); } .hl-d { --c: var(--hl-d); } .hl-u { --c: var(--hl-u); } .hl-b { --c: var(--hl-b); }
+.hl-hyp { --lh: 24px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; margin-top: 16px; }
+.hl-lanes span { display: flex; align-items: center; height: var(--lh); font: 400 11px/1 var(--font-body); color: var(--text-secondary); }
+.hl-plot { position: relative; height: calc(var(--n) * var(--lh)); outline: none; border-radius: 4px; touch-action: pan-y; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 1px), var(--chart-grid) calc(var(--lh) - 1px) var(--lh)); }
+[data-theme="dark"] .hl-plot { background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 1px), #272139 calc(var(--lh) - 1px) var(--lh)); }
+.hl-plot:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.hl-plot > i { position: absolute; top: calc(var(--l) * var(--lh) + 4px); height: calc(var(--lh) - 9px); min-width: 2px; border-radius: 4px; background: var(--c); transition: opacity 0.15s; }
+.hl-plot.hov > i:not(.on) { opacity: 0.4; }
+.hl-plot > u { position: absolute; top: calc(var(--a) * var(--lh) + 11px); width: 1px; height: calc((var(--b) - var(--a)) * var(--lh)); margin-left: -0.5px; background: var(--text-secondary); opacity: 0.45; }
+.hl-plot .gf-tip { max-width: none; pointer-events: none; }
+.hl-ax { grid-column: 2; position: relative; height: 18px; margin-top: 5px; }
+.hl-ax span { position: absolute; transform: translateX(-50%); font: 400 11px/1.3 var(--font-body); font-variant-numeric: tabular-nums; color: var(--text-secondary); white-space: nowrap; }
+.hl-st { display: grid; gap: 9px; margin-top: 12px; }
+.hl-st p { display: grid; grid-template-columns: 9px 66px minmax(0, 1fr) 66px 32px; align-items: center; gap: 8px; font: 400 12.5px/1.2 var(--font-body); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.hl-st i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
+.hl-st em { display: block; height: 7px; border-radius: 4px; background: var(--bg-elevated); overflow: hidden; }
+.hl-st em em { background: var(--c); }
+.hl-st b { font-weight: 600; color: var(--text-primary); text-align: right; white-space: nowrap; }
+.hl-st small { font-size: 11.5px; text-align: right; }
+.hl-tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+#hl-ht .hl-tiles:not(:empty) { margin-top: 12px; }
+#hl-night .hl-tiles > div { flex-basis: 112px; }
+.hl-tiles > div { display: flex; flex: 1 1 90px; flex-direction: column; min-width: 0; padding: 11px 12px; border-radius: 13px; background: var(--bg-elevated); }
+.hl-tiles small { display: block; font: 400 11.5px/1.25 var(--font-body); color: var(--text-secondary); }
+.hl-tiles b { margin-top: auto; padding-top: 6px; font: 700 20px/1.1 var(--font-display); letter-spacing: -0.01em; white-space: nowrap; }
+.hl-tiles b i { font: 500 11.5px/1 var(--font-body); letter-spacing: 0; color: var(--text-secondary); }
+.hl-tiles span { display: block; margin-top: 5px; font: 400 11px/1.3 var(--font-body); color: var(--text-secondary); }
+.hl-tr { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font: 400 12px/1.35 var(--font-body); color: var(--text-secondary); }
+.hl-tr svg { flex-shrink: 0; color: var(--hl-h); }
+.hl-tr span { min-width: 0; }
+.hl-tr span:nth-of-type(1) { flex: 1; }
+.hl-tr span:nth-of-type(2) { text-align: right; white-space: nowrap; }
+.hl-tr b { display: block; font: 600 13.5px/1.3 var(--font-body); color: var(--text-primary); overflow-wrap: anywhere; }
+#hl-tg { margin-top: 14px; }
+.hl-types { margin-top: 4px; }
+.hl-types p { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 40px; padding: 6px 0; font: 400 12px/1.3 var(--font-body); color: var(--text-secondary); }
+.hl-types p + p { border-top: 1px solid var(--border); }
+.hl-types i { display: flex; color: var(--up); }
+.hl-types b { font: 500 13px/1.3 var(--font-body); color: var(--text-secondary); }
+.hl-types .ok b { color: var(--text-primary); }
+#hl-link pre { max-height: 220px; margin: 8px 0 0; padding: 10px; overflow: auto; border-radius: 10px; background: var(--bg-elevated); color: var(--text-secondary); font: 400 11px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .hl-ic.go svg { animation: none; } }
 /* ── Toast notifications ── */
 .toast-container {
   position: fixed;
@@ -2224,6 +2308,21 @@ button.fd-it { cursor: pointer; }
     </div>
     <div class="module-progress">
       <div class="module-progress-fill" id="home-food-bar" style="width:0%;background:var(--g3)"></div>
+    </div>
+  </div>
+
+  <div class="module-card" onclick="hlOpen()">
+    <div class="module-header" style="margin-bottom:0">
+      <div class="flex gap-12" style="align-items:center">
+        <div class="module-icon" style="background:rgba(235,90,120,0.15);color:var(--hl-h)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
+        </div>
+        <div>
+          <h3 id="home-halo-name">Halo Band</h3>
+          <p class="text-secondary text-xs mt-8" id="home-halo-sub"></p>
+        </div>
+      </div>
+      <span class="fw-600" style="color:var(--hl-h)" id="home-halo-go"></span>
     </div>
   </div>
 
@@ -2640,7 +2739,15 @@ button.fd-it { cursor: pointer; }
   <div id="fd-evo" class="hidden"></div>
 </div>
 
-<!-- ═══════════ PAGE: INVEST ═══════════ -->
+<!-- ═══════════ PAGE: PULSEIRA ═══════════ -->
+<div class="page" id="page-halo">
+  <button type="button" class="hl-back" onclick="navigate('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Início</button>
+  <div class="hl-top">
+    <div><h1 id="hl-title">Halo Band</h1><p id="hl-when"></p></div>
+    <button type="button" class="hl-ic" id="hl-sync" data-hl="pull" aria-label="Buscar dados novos" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 6.3M20 5v6h-6"/></svg></button>
+  </div>
+  <div id="hl-body"></div>
+</div><!-- ═══════════ PAGE: INVEST ═══════════ -->
 <div class="page" id="page-invest">
   <h1 class="mb-16">Investimentos</h1>
   <div class="tabs" role="tablist" aria-label="Partes dos investimentos">
@@ -3507,12 +3614,13 @@ function formatHM(secs) {
 function navigate(page) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + page).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === (page === 'halo' ? 'home' : page)));
   if (page === 'home') refreshHome();
   if (page === 'estudos') refreshStudy();
   if (page === 'jejum') refreshFast();
   if (page === 'treino') refreshTrain();
   if (page === 'dieta') refreshFood();
+  if (page === 'halo') refreshHalo();
   if (page === 'invest') refreshInvest(); else ivRest();
   if (page === 'news') refreshNews();
   if (page === 'social') refreshSocial();
@@ -3576,6 +3684,7 @@ function refreshHome() {
   document.getElementById('streak-count').textContent = calculateStreak();
 
   fdHome();
+  hlHome();
 
   // Today's training schedule
   renderHomeTodaySchedule();
@@ -4360,6 +4469,7 @@ function renderTrainHistory() {
       </div>
       ${w.exercises.map(ex => `<p class="text-secondary text-xs">${esc(oldTxt(ex.name))} — ${exLine(ex)}${ex.pr ? '<i class="pr-tag">PR</i>' : ''}</p>`).join('')}
       ${w.notes ? `<p class="text-secondary text-xs mt-8" style="font-style:italic">${w.notes}</p>` : ''}
+      ${hlPulse(w)}
       ${mmMini('hist:' + realIdx, w.exercises)}
       ${w.exercises.length ? `<button type="button" class="btn btn-sm btn-secondary w-full mt-8 sh-btn" onclick="shOpen('hist:${realIdx}')">${SH_SVG.send}Compartilhar treino</button>` : ''}
     </div>`;
@@ -14480,6 +14590,576 @@ function saveAIPlanAsSchedule() {
   showToast(`Agenda criada: ${on.slice(0, -1).join(', ')} e ${on[on.length - 1]}. ${first ? 'Veja na aba Agenda.' : 'Para usar, toque nela na aba Agenda.'}`, 'success', 5000);
 }
 
+// ══════════ PULSEIRA (Halo Band e outras) ══════════
+// Caminho: app da pulseira -> Apple Saude -> atalho do iPhone -> caixa de entrada na nuvem (halo.sql) -> aqui.
+const HL_T = {
+  sono: 'Sono', batimentos: 'Batimentos', repouso: 'Batimento em repouso', vfc: 'Variação dos batimentos', oxigenio: 'Oxigênio no sangue',
+  respiracao: 'Respiração', temperatura: 'Temperatura', passos: 'Passos', distancia: 'Distância', calorias: 'Calorias em movimento'
+};
+const HL_KEYS = { passos: 'p', calorias: 'k', distancia: 'm', repouso: 'r', vfc: 'v', oxigenio: 'o', respiracao: 'x', temperatura: 't' };
+const HL_24 = 86400, HL_GAP = 3 * 3600;
+const hlMid = d => { const [y, m, x] = d.split('-').map(Number); return Math.round(new Date(y, m - 1, x) / 1000); }; // meia-noite do dia, em segundos
+const hlIso = t => isoDay(new Date(t * 1000));
+
+// ── Ler o que o iPhone escreveu ──
+const HL_MON = { jan: 0, fev: 1, feb: 1, mar: 2, abr: 3, apr: 3, mai: 4, may: 4, jun: 5, jul: 6, ago: 7, aug: 7, set: 8, sep: 8, out: 9, oct: 9, nov: 10, dez: 11, dec: 11 };
+function hlTime(s) { // o atalho manda a data no formato internacional. Os outros jeitos sao para o caso de ela vir escrita
+  s = String(s ?? '').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
+  if (/^\d{4}-\d\d-\d\dT/.test(s)) { const t = Date.parse(s.replace(/([+-]\d\d)(\d\d)$/, '$1:$2')); if (!isNaN(t)) return Math.round(t / 1000); }
+  const low = plainTxt(s).toLowerCase(), h = low.match(/(\d{1,2}):(\d\d)(?::(\d\d))?(?:\s?([ap])\.?\s?m)?/);
+  let y, m, d, q;
+  if ((q = low.match(/(\d{4})-(\d\d)-(\d\d)/))) { y = +q[1]; m = q[2] - 1; d = +q[3]; }
+  else if ((q = low.match(/(\d{1,2})[/.](\d{1,2})[/.](\d{4}|\d\d)/))) { d = +q[1]; m = q[2] - 1; y = +q[3]; if (m > 11) [d, m] = [m + 1, d - 1]; }
+  else if ((q = low.match(/(\d{1,2})(?: de)? ([a-z]{3})[a-z]*\.?,?(?: de)? (\d{4})/))) { d = +q[1]; m = HL_MON[q[2]]; y = +q[3]; }
+  else if ((q = low.match(/([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})/))) { m = HL_MON[q[1]]; d = +q[2]; y = +q[3]; }
+  if (!(m >= 0 && m < 12) || !(d >= 1 && d <= 31)) return null;
+  const H = h ? h[4] ? h[1] % 12 + (h[4] === 'p' ? 12 : 0) : +h[1] : 0;
+  return Math.round(new Date(y < 100 ? y + 2000 : y, m, d, H, h ? +h[2] : 0, h && h[3] ? +h[3] : 0) / 1000);
+}
+function hlNum(s, like) { // '1.234,5' ou '1,234.5'. like: como este iPhone escreve o numero 1234.5
+  const q = String(s ?? '').replace(/[\s\u00a0\u202f]/g, '').match(/-?\d[\d.,]*/);
+  if (!q) return NaN;
+  const n = q[0].replace(/[.,]+$/, ''), tip = String(like || '').match(/([.,])5\d*$/), pt = n.lastIndexOf('.'), vg = n.lastIndexOf(',');
+  let dec = tip ? tip[1] : pt >= 0 && vg >= 0 ? (pt > vg ? '.' : ',') : n.split(/[.,]/).length > 2 ? '' : pt >= 0 ? '.' : ',';
+  return +(dec ? n.split(dec === ',' ? '.' : ',').join('').replace(dec, '.') : n.replace(/[.,]/g, ''));
+}
+// Fases: w acordado, r REM, c leve, d profundo, u dormindo sem fase, b so na cama
+function hlStage(s) {
+  s = plainTxt(String(s ?? '')).toLowerCase().trim();
+  if (/^\d$/.test(s)) return 'buwcdr'[s] || '';
+  return /awake|acordad|despiert|despert|vigilia/.test(s) ? 'w' : /rem\b|paradox/.test(s) ? 'r' : /deep|profund/.test(s) ? 'd' : /core|light|lev|ligeir|essencial|esencial|principal|central|basic|nucle|superficial/.test(s) ? 'c' : /bed|cama/.test(s) ? 'b' : /sleep|dorm|adormec|sono|sue/.test(s) ? 'u' : '';
+}
+const hlSrc = s => /halo/i.test(s) ? 'Halo' : /watch/i.test(s) ? 'Apple Watch' : /iphone|ipad|celular/i.test(s) || /^(sa[uú]de|health|atalhos|shortcuts)$/i.test(s.trim()) ? 'iPhone' : [...s.replace(/[<>"&\u0000-\u001f]/g, ' ').trim()].slice(0, 30).join('') || 'Outro';
+const hlRank = s => s === 'Halo' ? 0 : s === 'Apple Watch' ? 2 : s === 'iPhone' ? 9 : 1;
+const HL_FIX = { // tudo na mesma medida. O que nao existe em gente (sensor solto, tipo trocado) fica de fora
+  passos: v => v > 0 && v < 60000 && v,
+  calorias: (v, u) => { v = /j/i.test(u) && !/cal/i.test(u) ? v / 4.184 : v; return v > 0 && v < 9000 && v; },
+  distancia: (v, u) => { v *= /^mi/i.test(u) ? 1.609344 : /^(m|metros?|meters?)$/i.test(u) ? 0.001 : /^(ft|p[eé]|feet)/i.test(u) ? 0.0003048 : 1; return v > 0 && v < 300 && v; },
+  batimentos: (v, u) => { v = /\/s\b/.test(u) ? v * 60 : v; return v >= 25 && v <= 250 && v; },
+  vfc: (v, u) => { v = u === 's' || v < 1 ? v * 1000 : v; return v >= 1 && v <= 400 && v; },
+  oxigenio: (v, u) => { v = v <= 1.5 ? v * 100 : v; return !/count|cont|min|cal|km|ms|bpm/i.test(u) && v >= 50 && v <= 100 && v; },
+  respiracao: (v, u) => { v = /\/s\b/.test(u) || v < 1 ? v * 60 : v; return v >= 4 && v <= 60 && v; },
+  temperatura: (v, u) => { v = /f/i.test(u) || v > 60 ? (v - 32) / 1.8 : v; return v >= 25 && v <= 45 && v; }
+};
+HL_FIX.repouso = HL_FIX.batimentos;
+function hlRows(b, tipo, src) { // colunas de texto -> [inicio, duracao, valor, origem]
+  const col = k => { const t = String(b[k] ?? ''); return t.trim() ? t.replace(/\r/g, '').split('\n') : []; };
+  const v = col('valores'), a = col('inicios'), z = col('fins'), f = col('fontes'), u = (col('unidades').find(x => x.trim()) || '').trim(), n = a.length;
+  const out = { n: Math.max(n, v.length), u, odd: '', list: [], eg: a.slice(0, 3).map((x, i) => [v[i], x, z[i], f[i], u].map(y => String(y ?? '-').slice(0, 60)).join(' | ')) };
+  if (v.length !== n) { if (out.n) out.odd = `${v.length} valores para ${n} datas`; return out; }
+  for (let i = 0; i < n; i++) {
+    const t = hlTime(a[i]), e = z.length === n ? hlTime(z[i]) : t;
+    if (t === null) { out.odd = out.odd || a[i].slice(0, 60); continue; }
+    let x;
+    if (tipo === 'sono') { x = hlStage(v[i]); if (!x) { out.odd = out.odd || v[i].slice(0, 60); x = 'u'; } } else x = HL_FIX[tipo](hlNum(v[i], b.numero), u);
+    if (!x) continue;
+    const who = hlSrc(f.length === n ? f[i] : f[0] || '');
+    if (!src.includes(who)) src.push(who);
+    out.list.push([t, Math.max(0, (e || t) - t), tipo === 'sono' ? x : +x.toFixed(3), src.indexOf(who)]);
+  }
+  return out;
+}
+
+// ── Juntar os envios. Cada um traz os registros mais novos: do mais velho dele para ca, vale so o que veio agora ──
+function hlAdd(raw, b, at, night = () => null) {
+  const tipo = b.tipo === 'oxigenio2' ? 'oxigenio' : b.tipo;
+  if (!HL_T[tipo]) return {};
+  const got = hlRows(b, tipo, raw.src), old = raw.t[tipo], note = { at, n: got.n, u: got.u, odd: got.odd, eg: got.eg };
+  if (!got.list.length) { if (!old || !old.list.length) raw.t[tipo] = { cover: 0, list: [], ...note }; return {}; }
+  const full = got.n >= (+b.limite || 60), // o atalho diz quantos registros manda por vez
+     from = full ? Math.min(...got.list.map(r => r[0])) : at - 30 * HL_24 + 3600;
+  let list = got.list, cover = from;
+  if (full && old && old.list.length && old.at >= from && old.cover <= from) { // lista cheia: o que veio antes completa
+    const has = new Set(list.filter(r => r[0] === from).map(String));
+    list = [...list, ...old.list.filter(r => r[0] < from || (r[0] === from && !has.has(String(r))))];
+    cover = old.cover;
+  }
+  raw.t[tipo] = { cover, list, ...note };
+  return hlCalc(raw, tipo, night);
+}
+const hlPrune = (raw, d) => { const cut = hlMid(d); for (const T of Object.values(raw.t)) { T.list = T.list.filter(r => r[0] + r[1] >= cut - HL_24 / 2); if (T.cover) T.cover = Math.max(T.cover, cut); } };
+
+// ── Resumo de cada dia ──
+function hlBusy(busy, x, y) { // quanto de x a y ja esta ocupado
+  let lo = 0, hi = busy.length, sum = 0;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (busy[m][1] <= x) lo = m + 1; else hi = m; }
+  for (; lo < busy.length && busy[lo][0] < y; lo++) sum += Math.min(y, busy[lo][1]) - Math.max(x, busy[lo][0]);
+  return sum;
+}
+function hlUnion(list) {
+  const out = [];
+  for (const [a, b] of list.filter(x => x[1] > x[0]).sort((p, q) => p[0] - q[0])) { const l = out[out.length - 1]; if (l && a <= l[1]) l[1] = Math.max(l[1], b); else out.push([a, b]); }
+  return out;
+}
+const hlOf = list => { const m = new Map(); for (const r of list) { if (!m.has(r[3])) m.set(r[3], []); m.get(r[3]).push(r); } return m; };
+function hlSum(list, a, b, src) { // soma sem contar duas vezes: a pulseira vale primeiro, e o celular so completa os horarios em que ela nao marcou nada
+  const by = [...hlOf(list.filter(r => r[0] < b && (r[1] ? r[0] + r[1] > a : r[0] >= a)))].map(([s, L]) => {
+    const it = L.map(([t, d, v]) => { const x = Math.max(a, t), y = Math.min(b, t + d); return [x, y, d ? v * (y - x) / d : v]; });
+    return { s, it, sum: it.reduce((n, i) => n + i[2], 0), dot: it.reduce((n, i) => n + (i[1] > i[0] ? 0 : i[2]), 0) };
+  }).sort((p, q) => hlRank(src[p.s]) - hlRank(src[q.s]) || q.sum - p.sum);
+  if (!by.length) return 0;
+  if (by[0].dot > by[0].sum / 2) return Math.max(...by.map(x => x.sum)); // registros sem duracao: nao da para saber o que se repete
+  let busy = [], sum = 0;
+  for (const { it } of by) {
+    for (const [x, y, v] of it) sum += v * (y > x ? 1 - hlBusy(busy, x, y) / (y - x) : hlBusy(busy, x, x + 1) ? 0 : 1);
+    busy = hlUnion([...busy, ...it]);
+  }
+  return sum;
+}
+function hlBest(list, src) { // so a melhor origem, para nao misturar aparelhos
+  const by = [...hlOf(list)].sort((p, q) => hlRank(src[p[0]]) - hlRank(src[q[0]]) || q[1].length - p[1].length);
+  return ((by.find(x => x[1].length > 2) || by[0] || [])[1] || []).sort((p, q) => p[0] - q[0]);
+}
+const hlAvg = L => L.reduce((n, r) => n + r[2], 0) / L.length;
+function hlFlat(items) { // um rotulo por horario: acordado, depois as fases, depois dormindo, depois na cama
+  const W = { w: 4, r: 3, c: 3, d: 3, u: 2, b: 1 }, cut = [...new Set(items.flatMap(i => [i[0], i[0] + i[1]]))].sort((a, b) => a - b), out = [];
+  for (let k = 0; k + 1 < cut.length; k++) {
+    let best = null;
+    for (const i of items) if (i[0] <= cut[k] && i[0] + i[1] >= cut[k + 1] && (!best || W[i[2]] > W[best[2]] || (W[i[2]] === W[best[2]] && i[0] > best[0]))) best = i;
+    const c = best ? best[2] : 'n', l = out[out.length - 1]; // n = sem registro
+    if (l && l[0] === c) l[2] = cut[k + 1]; else out.push([c, cut[k], cut[k + 1]]);
+  }
+  while (out.length && 'bn'.includes(out[0][0]) && out.some(x => !'bn'.includes(x[0]))) out.shift();
+  while (out.length && 'bn'.includes(out[out.length - 1][0]) && out.some(x => !'bn'.includes(x[0]))) out.pop();
+  return out;
+}
+function hlNights(list, cover, src) { // dia em que acordou -> { b: minuto em que comecou, h: 'c25d40...', f: origem, n: minutos de cochilo }
+  const days = {};
+  for (const [s, L] of hlOf(list)) {
+    const run = [];
+    for (const r of L.filter(x => x[1] > 0).sort((p, q) => p[0] - q[0])) { const l = run[run.length - 1]; if (l && r[0] - l.end <= HL_GAP) { l.it.push(r); l.end = Math.max(l.end, r[0] + r[1]); } else run.push({ it: [r], from: r[0], end: r[0] + r[1] }); }
+    for (const q of run) {
+      if (q.from < cover) continue; // comeco cortado
+      const seg = hlFlat(q.it), a = Math.round(seg[0][1] / 60);
+      let h = '', at = a;
+      for (const [c, , y] of seg) { const m = Math.round(y / 60) - at; if (m > 0) { h += c + m; at += m; } }
+      if (!h) continue;
+      const T = hlTot({ h }), D = days[hlIso(q.end)] = days[hlIso(q.end)] || {};
+      (D[s] = D[s] || []).push({ b: a, h, t: T.t, z: T.t || T.b });
+    }
+  }
+  const out = {};
+  for (const [d, by] of Object.entries(days)) {
+    const all = Object.entries(by).map(([s, L]) => { L.sort((p, q) => q.z - p.z); return { s, L, t: L[0].t, z: L[0].z }; });
+    const top = Math.max(...all.map(x => x.t)), ok = all.filter(x => x.t >= top * 0.6).sort((p, q) => hlRank(src[p.s]) - hlRank(src[q.s]) || q.z - p.z)[0];
+    const nap = ok.L.slice(1).reduce((n, x) => n + (x.t >= 15 ? x.t : 0), 0);
+    out[d] = { b: ok.L[0].b, h: ok.L[0].h, f: src[ok.s], ...(nap ? { n: nap } : {}) };
+  }
+  return out;
+}
+const hlSegs = s => { const out = []; let at = s.b; for (const [, c, n] of s.h.matchAll(/([a-z])(\d+)/g)) { out.push([c, at, at + +n]); at += +n; } return out; };
+function hlTot(s) { // minutos: t dormindo, w acordado, r REM, c leve, d profundo, u sem fase, b so na cama, all do comeco ao fim
+  const o = { w: 0, r: 0, c: 0, d: 0, u: 0, b: 0, n: 0 };
+  for (const [, c, n] of s.h.toLowerCase().matchAll(/([a-z])(\d+)/g)) o[c] += +n;
+  o.t = o.r + o.c + o.d + o.u;
+  o.all = o.t + o.w + o.b + o.n;
+  return o;
+}
+function hlCalc(raw, tipo, night) { // { dia: { campo: valor, ou null se o dia ficou sem } }, so dos dias inteiros que os registros cobrem
+  const T = raw.t[tipo], out = {}, end = hlIso(T.at);
+  const N = tipo === 'sono' ? hlNights(T.list, T.cover, raw.src) : null, key = HL_KEYS[tipo];
+  let d = hlIso(T.cover);
+  while (hlMid(d) - (N ? HL_24 / 2 : 0) < T.cover) d = fdShift(d, 1); // a noite comeca no dia anterior
+  for (; d <= end; d = fdShift(d, 1)) {
+    if (N) { out[d] = { s: N[d] || null }; continue; }
+    const a = hlMid(d), b = hlMid(fdShift(d, 1));
+    if ('pkm'.includes(key || '-')) { const v = hlSum(T.list, a, b, raw.src); out[d] = { [key]: v ? +v.toFixed(key === 'm' ? 2 : 0) : null, ...(key === 'p' ? { c: d === end && v ? Math.floor((T.at - a) / 60) : null } : {}) }; continue; } // c: ate que minuto do dia contou
+    const L = hlBest(T.list.filter(r => r[0] >= a && r[0] < b), raw.src), s = night(d);
+    const seen = !s || s.b * 60 >= T.cover, S = s && seen ? hlBest(T.list.filter(r => r[0] >= s.b * 60 && r[0] <= (s.b + hlTot(s).all) * 60), raw.src) : [];
+    if (tipo === 'batimentos') {
+      const slot = Array(48).fill(0).map(() => []);
+      L.forEach(r => { const x = new Date(r[0] * 1000); slot[x.getHours() * 2 + (x.getMinutes() >= 30 ? 1 : 0)].push(r); });
+      const m = slot.map(x => x.length ? Math.round(hlAvg(x)) : ''), on = m.filter(Boolean), five = [...hlOf(S.map(r => [0, 0, r[2], Math.floor(r[0] / 300)])).values()].map(hlAvg);
+      out[d] = { h: L.length ? [Math.round(Math.min(...L.map(r => r[2]))), Math.round(on.reduce((p, q) => p + q, 0) / on.length), Math.round(Math.max(...L.map(r => r[2])))] : null, z: on.length > 1 ? m.join(',').replace(/,+$/, '') : null, ...(seen ? { l: five.length > 2 ? [Math.round(Math.min(...five)), Math.round(hlAvg(S))] : null } : {}) };
+      continue;
+    }
+    const v = tipo === 'repouso' ? L.length && L[L.length - 1][2] : S.length > 1 ? hlAvg(S) : L.length && hlAvg(L);
+    out[d] = { [key]: v ? +v.toFixed('xt'.includes(key) ? 1 : 0) : null };
+  }
+  return out;
+}
+function hlApply(D, patch) { // poe o resumo novo no lugar do antigo. Devolve quantos dias mudaram
+  const old = fdShift(today(), -35), gone = fdShift(today(), -400);
+  let n = 0;
+  for (const [d, p] of Object.entries(patch)) {
+    const o = D[d] || {}, was = JSON.stringify(o);
+    for (const k in p) if (p[k] === null) delete o[k]; else o[k] = p[k];
+    if (JSON.stringify(o) === was) continue;
+    n++;
+    if (Object.keys(o).length) D[d] = o; else delete D[d];
+  }
+  for (const d in D) { // dias antigos guardam so os totais
+    if (d < gone) { delete D[d]; n++; continue; }
+    if (d >= old || !(D[d].z || (D[d].s && /[a-z]/.test(D[d].s.h)))) continue;
+    delete D[d].z;
+    if (D[d].s) { const T = hlTot(D[d].s); D[d].s.e = D[d].s.b + T.all; D[d].s.h = [...'wrcdub'].map(c => T[c] ? c.toUpperCase() + T[c] : '').join(''); }
+    n++;
+  }
+  return n;
+}
+function hlTrain(days, raw) { // batimentos durante os treinos gravados no app: { minuto em que acabou: [media, maximo] }
+  const T = raw.t.batimentos;
+  let n = 0;
+  for (const w of T ? state.workouts : []) {
+    const z = Math.round(w.ts / 1000), a = z - w.duration, D = days[w.date], k = Math.round(w.ts / 60000);
+    if (!D || !(w.duration >= 300 && w.duration <= 4 * 3600) || !(a >= T.cover && z <= T.at)) continue;
+    const L = hlBest(T.list.filter(r => r[0] >= a && r[0] <= z), raw.src), v = L.length > 2 && [Math.round(hlAvg(L)), Math.round(Math.max(...L.map(r => r[2])))];
+    if (!v || (D.w && String(D.w[k]) === String(v))) continue;
+    D.w = { ...D.w, [k]: v };
+    n++;
+  }
+  return n;
+}
+
+// ── Buscar na nuvem ──
+// lt_halo: resumo dos dias e estado da ligacao. lt_haloRaw: registros soltos dos ultimos dias. lt_haloKey: o codigo secreto.
+// Nada disso entra no pacote do app (user_data): o resumo tem linha propria na nuvem (health_band), que so a propria pessoa le.
+// Assim uma chegada automatica nunca passa por cima do que foi mudado em outro aparelho
+const HL = { box: null, busy: null, fail: '', hash: '', day: '', m: '', span: 7, step: -1, wait: 0, timer: 0 };
+const hlMine = (key, id, blank) => { const v = load(key, null); return v && v.u === id ? v : { u: id, ...blank }; };
+function hlBox() { // a pulseira da conta aberta
+  const id = currentUser && !isOfflineMode ? currentUser.id : '';
+  if (!id) return null;
+  if (!HL.box || HL.box.u !== id) { HL.box = hlMine('halo', id, { on: false, at: '', chk: 0, days: {}, run: {} }); Object.assign(HL, { hash: '', day: '', step: -1, fail: '' }); }
+  return HL.box;
+}
+const hlPull = () => HL.busy = HL.busy || hlRead().catch(e => { console.error('Halo:', e); HL.fail = 'rede'; return false; }).finally(() => { HL.busy = null; });
+async function hlRead() { // true: chegou coisa nova
+  const box = hlBox();
+  if (!box || shClaude()) return false;
+  const id = box.u, gone = () => !hlBox() || hlBox().u !== id, band = c => sb.from('health_band').select(c).eq('user_id', id).maybeSingle();
+  const [A, B] = await Promise.all([band('key_hash,run,days_at'), sb.from('health_inbox').select('tipo,at').eq('user_id', id).order('at').limit(500)]);
+  if (gone()) return false;
+  const bad = A.error || B.error;
+  HL.fail = !bad ? '' : /PGRST205|42P01/.test(bad.code) ? 'sql' : 'rede';
+  if (HL.fail !== 'rede') box.chk = Date.now();
+  if (bad) { save('halo', box); return false; }
+  const b = A.data || {}, rows = B.data || [], was = JSON.stringify([box.on, box.at, box.run]), night = d => (box.days[d] || {}).s;
+  let raw = hlMine('haloRaw', id, { src: [], t: {}, got: {} }), n = 0, slept = false;
+  if (!A.data && box.at) { Object.assign(box, { days: {}, at: '' }); raw = { u: id, src: [], t: {}, got: {} }; } // apagado em outro aparelho
+  box.on = !!b.key_hash; box.run = b.run || {}; HL.hash = b.key_hash || '';
+  if (b.days_at && b.days_at > box.at) { // outro aparelho ja leu mais que este
+    const q = await band('days,days_at');
+    if (q.error || !q.data || gone()) { HL.fail = 'rede'; return false; }
+    box.days = { ...box.days, ...q.data.days }; box.at = q.data.days_at;
+  }
+  const last = Object.fromEntries(rows.map(r => [r.tipo, r.at])), want = rows.filter(r => r.at > box.at || (r.at === last[r.tipo] && r.at !== raw.got[r.tipo]));
+  for (let i = 0; i < want.length; i += 3) {
+    const q = await sb.from('health_inbox').select('at,body').eq('user_id', id).in('at', want.slice(i, i + 3).map(r => r.at)).order('at');
+    if (gone()) return false;
+    if (q.error) { HL.fail = 'rede'; break; }
+    for (const r of q.data) {
+      n += hlApply(box.days, hlAdd(raw, r.body, Math.floor(Date.parse(r.at) / 1000), night));
+      raw.got[r.body.tipo] = r.at;
+      slept = slept || r.body.tipo === 'sono';
+      if (r.at > box.at) box.at = r.at;
+    }
+  }
+  if (slept) for (const t of ['batimentos', 'vfc', 'oxigenio', 'respiracao', 'temperatura']) if (raw.t[t] && raw.t[t].list.length) n += hlApply(box.days, hlCalc(raw, t, night)); // a noite pode ter chegado depois
+  n += hlTrain(box.days, raw);
+  hlPrune(raw, fdShift(today(), -3));
+  if (n || want.length) box.due = 1;
+  if (Object.keys(raw.t).length) save('haloRaw', raw);
+  save('halo', box);
+  if (box.due) {
+    const q = await sb.from('health_band').update({ days: box.days, days_at: box.at }).eq('user_id', id).or(`days_at.is.null,days_at.lte."${box.at}"`);
+    if (gone()) return false;
+    if (!q.error) { delete box.due; save('halo', box); }
+  }
+  return n > 0 || want.length > 0 || was !== JSON.stringify([box.on, box.at, box.run]);
+}
+function hlAuto() { // ao abrir o app e ao voltar para ele
+  const box = hlBox(), wait = Date.now() - ((box || {}).chk || 0);
+  if (!box || document.hidden || !(wait > (box.on ? 60e3 : 12 * 3600e3) || HL.wait)) return;
+  hlPull().then(on => { if (on) { hlHome(); hlShow(); } });
+}
+document.addEventListener('visibilitychange', hlAuto);
+
+// ── Tela ──
+const HL_SITE = 'https://luiscamargo67.github.io/life-tracker/';
+const HL_FASE = { w: 'Acordado', r: 'REM', c: 'Leve', d: 'Profundo', u: 'Dormindo', b: 'Na cama' };
+const HL_M = { // numeros da evolucao: nome, de onde sai no dia, como escreve, valor no eixo, barra ou linha
+  s: ['Sono', D => D.s && hlTot(D.s).t / 60, v => formatDuration(Math.round(v * 60)), v => gfNum(v, v % 1 ? 1 : 0) + 'h', 'bar'],
+  p: ['Passos', D => D.p, v => gfNum(v) + ' passos', 0, 'bar'],
+  r: ['Repouso', D => D.r, v => gfNum(v) + ' bpm', 0, 'line'],
+  l: ['Menor dormindo', D => D.l && D.l[0], v => gfNum(v) + ' bpm', 0, 'line'],
+  h: ['Média do dia', D => D.h && D.h[1], v => gfNum(v) + ' bpm', 0, 'line'],
+  v: ['VFC', D => D.v, v => gfNum(v) + ' ms', 0, 'line'],
+  o: ['Oxigênio', D => D.o, v => gfNum(v) + '%', 0, 'line'],
+  x: ['Respiração', D => D.x, v => gfNum(v, 1) + ' por min', 0, 'line'],
+  t: ['Temperatura', D => D.t, v => gfNum(v, 1) + ' °C', 0, 'line'],
+  m: ['Distância', D => D.m, v => gfNum(v, 1) + ' km', 0, 'bar'],
+  k: ['Em movimento', D => D.k, v => gfNum(v) + ' kcal', 0, 'bar']
+};
+const hlVal = (box, d, m) => { const D = box.days[d]; return D && HL_M[m][1](D) || null; };
+const hlHour = m => { const d = new Date(m * 60000); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const hlAgo = ms => { const d = isoDay(new Date(ms)), w = fdWhen(d); return (/^(Hoje|Ontem)$/.test(w) ? w.toLowerCase() : mmDate(d)) + ' às ' + hlHour(ms / 60000); };
+const hlList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
+const hlNames = a => [...new Set(a.map(t => HL_T[t === 'oxigenio2' ? 'oxigenio' : t] || t))];
+const hlHas = box => !!box && Object.keys(box.days).length > 0;
+const hlName = box => !hlHas(box) || /"f":"Halo"/.test(JSON.stringify(box.days)) || hlMine('haloRaw', box.u, { src: ['Halo'] }).src.includes('Halo') ? 'Halo Band' : 'Pulseira';
+function hlMean(box, d, m, n, min = 3) { // media dos n dias antes de d. O dia de hoje, ainda pela metade, nao entra
+  const v = [];
+  for (let i = 1; i <= n; i++) { const x = hlVal(box, fdShift(d, -i), m); if (x) v.push(x); }
+  return v.length >= min ? v.reduce((a, b) => a + b, 0) / v.length : null;
+}
+
+function hlHome() { // cartao da tela inicial
+  const box = hlBox(), has = hlHas(box), t = today(), D = has && box.days[t] || {}, bits = [];
+  if (D.s && hlTot(D.s).t) bits.push('Dormiu ' + formatDuration(hlTot(D.s).t));
+  if (D.p) bits.push(gfNum(D.p) + ' passos');
+  if (!bits.length && D.h) bits.push('Média de ' + D.h[1] + ' bpm hoje');
+  fdEl('home-halo-name').textContent = hlName(box);
+  fdEl('home-halo-sub').textContent = bits.join(' · ') || (has ? 'Nada chegou hoje ainda' : box && box.on ? 'Esperando o primeiro envio' : 'Sono, batimentos e passos');
+  fdEl('home-halo-go').textContent = has || (box && box.on) ? '' : 'Conectar';
+}
+const hlPulse = w => { // linha dos batimentos no historico de treinos
+  const box = hlBox(), v = box && ((box.days[w.date] || {}).w || {})[Math.round(w.ts / 60000)];
+  return v ? `<p class="text-secondary text-xs mt-8">Batimentos: média ${v[0]}, máximo ${v[1]} bpm</p>` : '';
+};
+function hlOpen() { navigate('halo'); scrollTo(0, 0); }
+function refreshHalo() { // ao entrar na pagina
+  hlShow();
+  if (hlBox()) hlPull().then(() => { hlShow(); hlHome(); });
+}
+
+function hlShow() {
+  const el = fdEl('hl-body'), box = hlBox(), has = hlHas(box);
+  if (!fdEl('page-halo').classList.contains('active')) return;
+  const mode = shClaude() ? 'claude' : !box ? 'conta' : has ? 'dia' : HL.fail === 'sql' ? 'sql' : 'guia';
+  fdEl('hl-title').textContent = hlName(box);
+  fdEl('hl-when').textContent = HL.fail === 'rede' ? 'A nuvem não respondeu agora' : has && box.at ? 'Chegou ' + hlAgo(Date.parse(box.at)) : 'Sono, batimentos e passos';
+  fdEl('hl-sync').hidden = !box || shClaude() || !(box.on || has);
+  if (el.dataset.mode !== mode) { el.dataset.mode = mode; el.innerHTML = mode === 'dia' ? HL_DAY : ''; if (mode === 'dia') hlTouch(); }
+  if (mode === 'dia') { hlDay(box); return; }
+  el.innerHTML = mode === 'guia' ? hlPath + (shIOS ? hlGuide(box) : `<div class="card hl-say"><p>Os dados saem do Apple Saúde, que só existe no iPhone. <b>Abra esta página no seu iPhone</b> para conectar. Depois você vê tudo aqui também.</p></div>`)
+    : `<div class="card hl-say">${mode === 'claude' ? `<p>A cópia dentro do Claude não recebe dados do iPhone. Abra o Life Tracker pelo site:</p><p><b>${HL_SITE.slice(8, -1)}</b></p>`
+      : mode === 'conta' ? '<p>Os dados da pulseira ficam guardados na sua conta, e só você vê. Entre na conta para conectar.</p><button type="button" class="btn btn-primary w-full" data-hl="login">Entrar na conta</button>'
+      : '<p>Falta um passo de quem cuida do app: colar o arquivo <b>halo.sql</b> no SQL Editor do Supabase e tocar em Run. É uma vez só.</p><button type="button" class="btn btn-primary w-full" data-hl="pull">Já fiz, verificar</button>'}</div>`;
+}
+
+// ── Passo a passo ──
+const hlPath = `<div class="card hl-path" role="img" aria-label="Caminho dos dados: pulseira, app da Halo, Apple Saúde, atalho do iPhone e Life Tracker">${['Pulseira', 'App da Halo', 'Apple Saúde', 'Atalho', 'Life Tracker'].map(x => `<span>${x}</span>`).join(trIcon('M9 6l6 6-6 6', 2.2, 14))}</div>`;
+const hlBtn = (cmd, txt, kind = 'primary') => `<button type="button" class="btn btn-${kind}" data-hl="${cmd}">${txt}</button>`;
+function hlRunTxt(box) { // como anda o envio
+  const r = box.run || {}, all = r.lista || [], got = (r.feitos || []).filter(t => all.includes(t)), stop = all.find(t => !got.includes(t)), idle = r.em ? Date.now() - Date.parse(r.em) : 0;
+  if (!r.inicio) return HL.wait && Date.now() - HL.wait > 45e3 ? 'Ainda não chegou nada. Confira se o atalho se chama Halo, se o código foi colado inteiro e se você tocou em Permitir.' : HL.wait ? 'Esperando o iPhone…' : '';
+  const got1 = hlNames(got);
+  if (!stop) return `Pronto. Chegou tudo o que o iPhone tem: ${esc(hlList(got1).toLowerCase())}.`;
+  const some = got1.length ? `Já chegou: ${esc(hlList(got1).toLowerCase())}. ` : '';
+  return idle < 60e3 ? some + 'Recebendo…' : some + `O iPhone parou em <b>${esc(hlNames([stop])[0].toLowerCase())}</b>, porque o Apple Saúde não tem esse dado ou não deixou ler. Toque em Enviar de novo: ele pula esse e segue.`;
+}
+function hlGuide(box) {
+  const key = hlMine('haloKey', box.u, { step: 0 }), mine = !!key.k && key.h === HL.hash, got = ((box.run || {}).feitos || []).length > 0;
+  const upto = box.on ? Math.max(3, got ? 5 : 0, key.step) : Math.max(Math.min(key.step, 2), hlHas(box) ? 2 : 0), at = HL.step >= 0 ? HL.step : Math.min(5, upto), app = navigator.standalone;
+  const run = hlRunTxt(box), steps = [
+    ['Ligue o Apple Saúde no app da Halo', `<p>No app <b>HALO Device</b>, procure <b>Apple Saúde</b> no perfil ou nas configurações. Ligue e permita todos os dados.</p>${hlBtn('next|1', 'Já fiz')}`],
+    ['Libere o app Atalhos', `<p>No iPhone, abra <b>Ajustes › Apps › Atalhos › Avançado</b> e ligue a opção de <b>compartilhar grandes quantidades de dados</b>. Sem ela o iPhone barra o envio.</p>${hlBtn('next|2', 'Já fiz')}`],
+    ['Copie o seu código', box.on && !mine
+      ? `<p>Você já tem um código em uso. Se o atalho Halo já está instalado, pule este passo. Um código novo faz o atalho antigo parar.</p><div class="hl-two">${hlBtn('next|3', 'Pular')}${hlBtn('copy', 'Código novo', 'secondary')}</div>`
+      : `<p>É ele que diz ao atalho que os dados são seus. Não mande para ninguém.</p>${hlBtn('copy', mine ? 'Copiar de novo' : 'Copiar código')}`],
+    ['Instale o atalho', `<p>${app ? 'O Safari vai abrir. ' : ''}Toque em <b>Baixar</b> e depois abra o arquivo <b>Halo</b> na setinha de downloads do Safari. Cole o código quando ele pedir e toque em <b>Adicionar Atalho</b>.</p>
+      <a class="btn btn-primary" ${app ? `href="x-safari-${HL_SITE}Halo.shortcut"` : 'href="Halo.shortcut" download="Halo.shortcut"'}>Baixar o atalho</a>${hlBtn('next|4', 'Já instalei', 'secondary')}
+      ${app ? `<p class="hl-sm">Não abriu? Entre no Safari e digite ${HL_SITE.slice(8)}Halo.shortcut</p>` : ''}`],
+    ['Mande os dados agora', `<p>O iPhone vai perguntar se pode ler o Saúde e mandar para <b>supabase.co</b>, que é a nuvem do app. Toque em <b>Permitir</b> e em <b>Sempre Permitir</b>. Depois volte para cá.</p>${hlBtn('run', got || run ? 'Enviar de novo' : 'Enviar agora')}${got ? hlBtn('next|5', 'Próximo', 'secondary') : ''}<p class="hl-run" id="hl-run" aria-live="polite">${run}</p>`],
+    ['Deixe automático', `<p>No app <b>Atalhos</b>, abra a aba <b>Automação</b> e crie uma nova:</p><ol><li>Escolha <b>App</b> e selecione <b>HALO Device</b></li><li>Deixe marcado só quando o app é <b>fechado</b></li><li>Escolha <b>executar imediatamente</b>, sem perguntar</li><li>Toque em <b>Seguinte</b> e escolha o atalho <b>Halo</b></li></ol><p>Pronto: abra o app da Halo para a pulseira sincronizar e, quando você sair dele, os dados vêm sozinhos para cá.</p>${hlBtn('next|6', 'Já fiz')}`]
+  ];
+  return `<div class="card hl-guide"><div class="mm-cardhead"><h3>Conectar</h3><span>${upto > 5 ? 'Tudo pronto' : `Passo ${at + 1} de 6`}</span></div><ol class="hl-steps">${steps.map(([name, body], i) =>
+    `<li class="${i < upto ? 'ok' : ''}${i === at ? ' on' : ''}"><button type="button" data-hl="step|${i}" aria-expanded="${i === at}"><i>${i < upto ? FD_IC.check : i + 1}</i>${name}</button>${i === at ? `<div>${body}</div>` : ''}</li>`).join('')}</ol></div>`;
+}
+async function hlCopy() {
+  const box = hlBox();
+  if (!box) return;
+  const id = box.u, key = hlMine('haloKey', id, { step: 0 }), good = !!key.k && key.h === HL.hash;
+  if (!good) key.k = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+  const txt = `${SUPABASE_URL}/rest/v1/rpc/health_receive#${SUPABASE_ANON_KEY}#${key.k}`, did = await shCopyText(txt); // copia primeiro: o iPhone so deixa no toque
+  if (!good) { // a nuvem guarda so a impressao digital do codigo
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key.k)))].map(x => x.toString(16).padStart(2, '0')).join('');
+    const { error } = await sb.from('health_band').upsert({ user_id: id, key_hash: h, run: {} }, { onConflict: 'user_id' });
+    if (!hlBox() || hlBox().u !== id) return;
+    if (error) { HL.fail = /PGRST205|42P01/.test(error.code) ? 'sql' : 'rede'; hlShow(); showToast('A nuvem não guardou o código. Toque em copiar de novo.', 'error', 4500); return; }
+    key.h = HL.hash = h; box.on = true; box.run = {}; HL.fail = '';
+    save('halo', box);
+  }
+  key.step = good ? Math.max(key.step, 3) : 3; save('haloKey', key);
+  HL.step = 3;
+  hlShow();
+  if (did) { showToast('Código copiado. Agora instale o atalho.', 'success', 3500); return; }
+  HL.step = 2; hlShow();
+  document.querySelector('.hl-steps li.on > div').insertAdjacentHTML('beforeend', `<div class="sh-raw"><p>O aparelho não deixou copiar sozinho. Toque no código, escolha Copiar e siga para o próximo passo.</p><textarea readonly rows="4" aria-label="Seu código" onclick="this.select()">${esc(txt)}</textarea></div>${hlBtn('next|3', 'Copiei')}`);
+}
+let hlGo = url => { location.href = url; };
+function hlSend() { // se faltar um tipo de dado o atalho para com erro. O endereco de erro chama de novo, e a lista ja vem sem ele
+  const one = 'shortcuts://x-callback-url/run-shortcut?name=Halo&input=text&text=manual';
+  let url = one;
+  for (let i = 0; i < 7; i++) url = one + '&x-error=' + encodeURIComponent(url);
+  HL.wait = Date.now();
+  hlWatch();
+  hlShow();
+  hlGo(url);
+}
+function hlWatch() { // depois de mandar, olha a caixa de entrada a cada 3 segundos
+  clearTimeout(HL.timer);
+  HL.timer = setTimeout(async () => {
+    if (!document.hidden) {
+      const box = hlBox();
+      if (await hlPull()) { hlHome(); hlShow(); } else if (fdEl('hl-run') && box) fdEl('hl-run').innerHTML = hlRunTxt(box);
+      const r = box && box.run || {};
+      if (!box || Date.now() - HL.wait > 240e3 || (Date.parse(r.inicio) > HL.wait - 60e3 && (r.lista || []).every(t => (r.feitos || []).includes(t)))) { HL.wait = 0; hlShow(); return; }
+    }
+    hlWatch();
+  }, 3000);
+}
+async function hlOff(all) {
+  const box = hlBox();
+  if (!box || !confirm(all ? 'Apagar daqui todos os dados da pulseira e desligar? O Apple Saúde e o app da Halo não mudam.' : 'Desligar a pulseira? O atalho para de mandar dados. O que já chegou continua aqui.')) return;
+  const id = box.u, a = await (all ? sb.from('health_band').delete() : sb.from('health_band').update({ key_hash: null, run: {} })).eq('user_id', id);
+  const b = a.error ? a : await sb.from('health_inbox').delete().eq('user_id', id);
+  if (b.error) { showToast('A nuvem não respondeu. Tente de novo.', 'error', 4000); return; }
+  if (!hlBox() || hlBox().u !== id) return;
+  Object.assign(box, { on: false, run: {} }, all ? { days: {}, at: '' } : {});
+  save('halo', box);
+  for (const k of all ? ['haloKey', 'haloRaw'] : ['haloKey']) localStorage.removeItem('lt_' + k);
+  Object.assign(HL, { hash: '', step: -1, wait: 0, guide: false });
+  hlShow(); hlHome();
+  showToast(all ? 'Dados da pulseira apagados. Se criou a automação, apague no app Atalhos.' : 'Pulseira desligada. Se criou a automação, apague no app Atalhos.', 'success', 5000);
+}
+
+// ── O dia ──
+const HL_DAY = `<div class="mm-nav"><button type="button" data-hl="day|-1" id="hl-prev" aria-label="Dia anterior">${FD_IC.left}</button><div aria-live="polite"><b id="hl-day"></b><span id="hl-date"></span></div><button type="button" data-hl="day|1" id="hl-next" aria-label="Próximo dia">${FD_IC.right}</button></div>
+  <div class="card" id="hl-none"><p class="hl-off"></p></div>
+  <div class="card" id="hl-sleep"></div>
+  <div class="card" id="hl-heart"><div class="mm-cardhead"><h3>Batimentos</h3><span id="hl-hx"></span></div><div id="hl-hr"></div><div id="hl-ht"></div></div>
+  <div class="card" id="hl-night"></div>
+  <div class="card" id="hl-move"></div>
+  <div class="card" id="hl-trend"><div class="mm-cardhead"><h3>Evolução</h3><span id="hl-tx"></span></div><div class="gf-seg" role="group" aria-label="Período"><button type="button" data-hl="span|7">7 dias</button><button type="button" data-hl="span|30">30 dias</button></div><div class="fd-grp" id="hl-tm" role="group" aria-label="O que mostrar"></div><div id="hl-tg"></div><p class="mm-note" id="hl-tn"></p></div>
+  <div class="card" id="hl-link"></div>
+  <p class="fd-src">Só você vê estes dados. Eles vêm da pulseira e do iPhone e não são avaliação médica. Se algo preocupar você, fale com um profissional de saúde.</p>`;
+const hlTile = (name, val, unit, sub = '') => `<div><small>${name}</small><b>${val}${unit ? `<i>${unit}</i>` : ''}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+function hlDay(box) {
+  const t = today(), all = Object.keys(box.days).sort(), first = all[0], last = all[all.length - 1];
+  if (!HL.day || HL.day > t) HL.day = box.days[t] ? t : last;
+  const d = HL.day, D = box.days[d] || {}, any = f => all.some(x => box.days[x][f]);
+  fdEl('hl-day').textContent = fdWhen(d);
+  fdEl('hl-date').textContent = mmDate(d);
+  fdEl('hl-prev').disabled = d <= first;
+  fdEl('hl-next').disabled = d >= t;
+  const card = (id, on) => { fdEl(id).hidden = !on; return on; }, none = !Object.keys(D).length;
+  if (card('hl-none', none)) fdEl('hl-none').firstChild.textContent = d === t ? 'Ainda não chegou nada de hoje.' : 'Nada chegou neste dia.';
+  if (card('hl-sleep', !none && any('s'))) hlSleep(D, box);
+  if (card('hl-heart', !!(D.z || D.h || D.r || D.l))) hlHeart(D, d);
+  // Sinais da noite, comparados com a media da propria pessoa
+  const sig = ['v', 'o', 'x', 't'].filter(m => D[m]);
+  if (card('hl-night', sig.length)) fdEl('hl-night').innerHTML = `<div class="mm-cardhead"><h3>${D.s ? 'Durante o sono' : 'Outros sinais'}</h3></div><div class="hl-tiles">${sig.map(m => {
+    const [name, , fmt] = HL_M[m], [v, ...u] = fmt(D[m]).split(/(?<=\d)(?= |%)/), avg = hlMean(box, d, m, 14);
+    return hlTile(m === 'v' ? 'Variação (VFC)' : m === 'o' ? 'Oxigênio no sangue' : name, v, u.join(''), avg ? 'sua média: ' + fmt(avg) : '');
+  }).join('')}</div>`;
+  if (card('hl-move', !!(D.p || D.k || D.m))) {
+    const avg = D.p && !D.c && hlMean(box, d, 'p', 14);
+    fdEl('hl-move').innerHTML = `<div class="mm-cardhead"><h3>Movimento</h3><span>${D.c && d === t ? 'contado até ' + pad(Math.floor(D.c / 60)) + ':' + pad(D.c % 60) : ''}</span></div><div class="hl-tiles">${[D.p && hlTile('Passos', gfNum(D.p), '', avg ? 'sua média: ' + gfNum(Math.round(avg)) : ''), D.m && hlTile('Distância', gfNum(D.m, 1), ' km'), D.k && hlTile('Gasto em movimento', gfNum(D.k), ' kcal')].filter(Boolean).join('')}</div>`;
+  }
+  hlTrend(box, t);
+  hlLink(box);
+}
+function hlSleep(D, box) {
+  const el = fdEl('hl-sleep'), s = D.s, T = s && hlTot(s), k = s ? s.b + s.h + (s.n || '') : '-', p = state.foodGoal, age = p && p.age && p.at ? fdAge(p) : 0;
+  if (el.dataset.k === k) return;
+  el.dataset.k = k;
+  if (!s) { el.innerHTML = '<div class="mm-cardhead"><h3>Sono</h3></div><p class="hl-off">Nenhum sono registrado nesta noite.</p>'; return; }
+  const end = s.e || s.b + T.all, segs = hlSegs(s), on = [...'wrcdub'].filter(c => T[c]), sum = T.t + T.w || T.b, x = m => ((m - s.b) / (end - s.b) * 100).toFixed(2), lane = c => on.indexOf(c);
+  let plot = '';
+  if (segs.length) {
+    const step = end - s.b > 600 ? 120 : end - s.b > 200 ? 60 : 30, tz = new Date(s.b * 60000).getTimezoneOffset(), marks = [];
+    for (let m = Math.ceil((s.b - tz) / step) * step + tz; m <= end; m += step) marks.push(m);
+    const few = Math.ceil(marks.length / 5), cut = segs.filter(q => q[0] !== 'n');
+    plot = `<div class="hl-hyp" style="--n:${on.length}"><div class="hl-lanes">${on.map(c => `<span>${HL_FASE[c]}</span>`).join('')}</div><div class="hl-plot" id="hl-plot" tabindex="0" role="img" aria-label="Fases do sono, das ${hlHour(s.b)} às ${hlHour(end)}. Use as setas para ver cada parte.">${
+      cut.map(([c, a, b], i) => { const p = cut[i - 1], j = p && p[2] === a ? [lane(p[0]), lane(c)].sort((q, w) => q - w) : null; return (j ? `<u style="left:${x(a)}%;--a:${j[0]};--b:${j[1]}"></u>` : '') + `<i class="hl-${c}" data-i="${i}" style="left:${x(a)}%;width:${((b - a) / (end - s.b) * 100).toFixed(2)}%;--l:${lane(c)}"></i>`; }).join('')
+      }<div class="gf-tip" hidden></div></div><div class="hl-ax">${marks.filter((_, i) => i % few === 0).map(m => +x(m) > 3 && +x(m) < 97 ? `<span style="left:${x(m)}%">${hlHour(m).replace(':00', 'h')}</span>` : '').join('')}</div></div>`;
+    el.segs = cut;
+  }
+  el.innerHTML = `<div class="mm-cardhead"><h3>Sono</h3><span>${hlHour(s.b)} às ${hlHour(end)}</span></div>
+    <div class="fd-hero"><b>${formatDuration(T.t || T.b)}</b><span>${T.t ? 'dormindo' : 'na cama'}${s.n ? ` + ${formatDuration(s.n)} de cochilo` : ''}</span></div>${plot}
+    <div class="hl-st">${on.map(c => `<p><i class="hl-${c}"></i><span>${HL_FASE[c]}</span><em><em class="hl-${c}" style="width:${Math.max(1.5, T[c] / sum * 100).toFixed(1)}%"></em></em><b>${formatDuration(T[c])}</b><small>${Math.round(T[c] / sum * 100)}%</small></p>`).join('')}</div>
+    <p class="mm-note">${age >= 13 && age < 18 ? 'Na sua idade, o recomendado é dormir de 8 a 10 horas.' : age >= 18 ? 'Para adultos, o recomendado é dormir pelo menos 7 horas.' : 'O recomendado é de 8 a 10 horas na adolescência e pelo menos 7 horas para adultos.'}${T.r + T.c + T.d ? ' As fases são uma estimativa da pulseira.' : ''}</p>`;
+}
+function hlTouch() { // toque nas fases do sono
+  const el = fdEl('hl-sleep');
+  let at = -1, off = 0;
+  const show = i => {
+    const box = el.querySelector('.hl-plot'), tip = box && box.querySelector('.gf-tip'), q = el.segs && el.segs[i];
+    clearTimeout(off); at = q ? i : -1;
+    if (!box) return;
+    box.classList.toggle('hov', !!q);
+    box.querySelectorAll('i').forEach(x => x.classList.toggle('on', +x.dataset.i === i));
+    tip.hidden = !q;
+    if (!q) return;
+    tip.innerHTML = `<b>${hlHour(q[1])} às ${hlHour(q[2])}</b><p><strong>${HL_FASE[q[0]]}</strong><span>${formatDuration(q[2] - q[1])}</span></p>`;
+    const b = box.querySelector(`i[data-i="${i}"]`), mid = b.offsetLeft + b.offsetWidth / 2, w = tip.offsetWidth;
+    tip.style.transform = `translate(${Math.max(0, Math.min(box.clientWidth - w, mid - w / 2)).toFixed(0)}px, ${-tip.offsetHeight - 6}px)`;
+  };
+  const near = e => { const r = el.querySelector('.hl-plot').getBoundingClientRect(), S = el.segs, m = S[0][1] + (e.clientX - r.left) / r.width * (S[S.length - 1][2] - S[0][1]); let i = S.findIndex(q => m < q[2]); show(i < 0 ? S.length - 1 : i); };
+  el.addEventListener('pointermove', e => { if (e.target.closest('.hl-plot') && (e.pointerType === 'mouse' || e.buttons)) near(e); });
+  el.addEventListener('pointerdown', e => { if (e.target.closest('.hl-plot')) near(e); });
+  el.addEventListener('pointerup', () => { clearTimeout(off); off = setTimeout(() => show(-1), 2600); });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(-1); });
+  el.addEventListener('focusout', () => show(-1));
+  el.addEventListener('keydown', e => {
+    if (!e.target.closest('.hl-plot')) return;
+    const n = el.segs.length - 1, i = { ArrowRight: Math.min(n, at + 1), ArrowLeft: at < 0 ? n : Math.max(0, at - 1), Home: 0, End: n, Escape: -1 }[e.key];
+    if (i !== undefined) { e.preventDefault(); show(i); }
+  });
+}
+function hlHeart(D, d) {
+  const z = (D.z || '').split(','), v = Array.from({ length: 48 }, (_, i) => +z[i] || null), hm = i => pad(i >> 1) + (i % 2 ? ':30' : ':00');
+  fdEl('hl-hx').textContent = D.h ? `${D.h[0]} a ${D.h[2]} bpm` : '';
+  fdEl('hl-hr').hidden = !D.z;
+  if (D.z) graf(fdEl('hl-hr'), { kind: 'line', x: v.map((_, i) => hm(i)), tip: v.map((_, i) => `${hm(i)} às ${hm((i + 1) % 48)}`), series: [{ n: 'Média', v, c: '--hl-h', area: true }], marks: [[0, '0h'], [12, '6h'], [24, '12h'], [36, '18h'], [47, '24h']], fmt: x => Math.round(x) + ' bpm', axis: x => String(Math.round(x)), h: 160, say: `Batimentos do dia, média a cada 30 minutos` });
+  const tr = state.workouts.filter(w => w.date === d && D.w && D.w[Math.round(w.ts / 60000)]);
+  fdEl('hl-ht').innerHTML = `<div class="hl-tiles">${[D.h && hlTile('Média do dia', D.h[1], ' bpm'), D.r && hlTile('Em repouso', D.r, ' bpm'), D.l && hlTile('Menor dormindo', D.l[0], ' bpm')].filter(Boolean).join('')}</div>`
+    + tr.map(w => { const [a, m] = D.w[Math.round(w.ts / 60000)]; return `<p class="hl-tr">${trIcon('M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12', 2, 17)}<span><b>${esc(oldTxt(w.name || 'Treino'))}</b>${hlHour(w.ts / 60000 - w.duration / 60)} às ${hlHour(w.ts / 60000)}</span><span><b>${a} bpm</b>máximo ${m}</span></p>`; }).join('');
+}
+function hlTrend(box, t) {
+  const n = HL.span, all = Object.keys(HL_M).filter(m => Object.keys(box.days).filter(d => hlVal(box, d, m)).length > 1);
+  fdEl('hl-trend').hidden = !all.length;
+  if (!all.length) return;
+  if (!all.includes(HL.m)) HL.m = all[0];
+  const m = HL.m, [name, , fmt, ax, kind] = HL_M[m], days = Array.from({ length: n }, (_, i) => fdShift(t, i - n + 1)), v = days.map(d => hlVal(box, d, m)), part = !!(box.days[t] || {}).c && 'pkm'.includes(m);
+  fdEl('hl-trend').querySelectorAll('.gf-seg button').forEach(b => { const on = b.dataset.hl === 'span|' + n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const chips = all.map(k => `<button type="button" class="${k === m ? 'on' : ''}" data-hl="m|${k}" aria-pressed="${k === m}">${HL_M[k][0]}</button>`).join(''), tm = fdEl('hl-tm');
+  if (tm.dataset.k !== all.join() + m) { const x = tm.scrollLeft; tm.dataset.k = all.join() + m; tm.innerHTML = chips; tm.scrollLeft = x; }
+  const wk = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'], col = { s: '--hl-d', p: '--hl-c', m: '--hl-c', k: '--hl-c', o: '--hl-r', x: '--hl-r', t: '--hl-w' }[m] || '--hl-h';
+  graf(fdEl('hl-tg'), { kind, x: days.map(d => n === 7 ? wk[new Date(d + 'T12:00').getDay()] : +d.slice(8) + '/' + +d.slice(5, 7)), tip: days.map(d => `${fdWhen(d)}, ${mmDate(d)}${d === t && part ? ' (até agora)' : ''}`.replace(/^(\S+), \1.*/, '$1')), series: [{ n: name, v, c: col }], fmt, ...(ax ? { axis: ax } : {}), zero: kind === 'bar', dots: true, h: 170, say: `${name} nos últimos ${n} dias` });
+  const end = part ? fdShift(t, 0) : fdShift(t, 1), now = hlMean(box, end, m, n, 2), old = hlMean(box, fdShift(end, -n), m, n, Math.ceil(n * 0.4)), diff = now && old ? now - old : 0;
+  fdEl('hl-tx').textContent = now ? 'média: ' + fmt(now) : '';
+  fdEl('hl-tn').textContent = !old || !now ? 'A linha do tempo cresce a cada envio.' : fmt(Math.abs(diff)) === fmt(0) ? `Igual à média dos ${n} dias anteriores.` : `${fmt(Math.abs(diff))} ${diff > 0 ? 'a mais' : 'a menos'} que a média dos ${n} dias anteriores (${fmt(old)}).`;
+}
+function hlLink(box) { // ligacao com o iPhone e o que esta chegando
+  const el = fdEl('hl-link'), raw = hlMine('haloRaw', box.u, { src: [], t: {}, got: {} }), r = box.run || {}, no = r.vazios || {}, open = (HL.guide ? 'g' : '') + (el.querySelector('details[open]') ? 'd' : ''), key = hlMine('haloKey', box.u, { step: 0 });
+  const what = k => { const T = raw.t[k], z = no[k] || (k === 'oxigenio' && no.oxigenio2); return T && T.list.length ? [1, hlAgo(T.at * 1000)] : T && T.n ? [0, 'formato desconhecido'] : z || T ? [0, 'sem dado no Saúde'] : [0, 'ainda não chegou']; };
+  const eg = Object.keys(HL_T).filter(k => raw.t[k] && raw.t[k].eg && raw.t[k].eg.length);
+  el.innerHTML = `<div class="mm-cardhead"><h3>Ligação com o iPhone</h3><span>${box.on ? 'ligada' : 'desligada'}</span></div>
+    ${!shIOS ? `<p class="hl-off">${box.on ? 'Os dados chegam pelo atalho no seu iPhone.' : 'Para conectar de novo, abra esta página no iPhone.'}</p>` : HL.guide || !box.on ? '' : `<div class="hl-two">${hlBtn('run', 'Enviar agora')}${hlBtn('guide', key.step > 5 ? 'Passo a passo' : 'Deixar automático', 'secondary')}</div>`}
+    <p class="hl-run" id="hl-run" aria-live="polite">${HL.wait ? hlRunTxt(box) : ''}</p>
+    ${shIOS && (HL.guide || !box.on) ? hlGuide(box).replace('class="card hl-guide"', 'class="hl-guide"') : ''}
+    <details class="gf-tab"${open.includes('d') ? ' open' : ''}><summary>O que está chegando</summary>
+      <div class="hl-types">${Object.keys(HL_T).map(k => { const [ok, txt] = what(k); return `<p class="${ok ? 'ok' : ''}"><i>${ok ? FD_IC.check : ''}</i><b>${HL_T[k]}</b><span>${txt}</span></p>`; }).join('')}</div>
+      ${raw.src.length ? `<p class="mm-note">Vem de: ${esc(hlList(raw.src))}. Quando a pulseira e o iPhone contam a mesma hora, vale a pulseira.</p>` : ''}
+      ${eg.length ? `<p class="mm-note">Se um número parecer errado, mande um print daqui para quem cuida do app:</p><pre>${esc(eg.map(k => `${k} (${raw.t[k].n})${raw.t[k].odd ? ' ! ' + raw.t[k].odd : ''}\n${raw.t[k].eg.join('\n')}`).join('\n'))}</pre>` : ''}
+      <div class="hl-two">${box.on ? hlBtn('off', 'Desligar', 'secondary') : ''}${hlBtn('wipe', 'Apagar dados', 'danger')}</div></details>`;
+}
+const HL_DO = {
+  pull: async () => { const b = fdEl('hl-sync'); b.classList.add('go'); const on = await hlPull(); b.classList.remove('go'); hlShow(); hlHome(); if (HL.fail === 'rede') showToast('A nuvem não respondeu. Tente de novo daqui a pouco.', 'warning', 3500); else if (HL.fail === 'sql') showToast('As tabelas ainda não estão no Supabase.', 'warning', 3500); else if (!on && hlHas(hlBox())) showToast('Nada novo por enquanto', 'success', 2000); },
+  login: () => handleLogout(),
+  day: n => { const d = fdShift(HL.day, +n); if (d <= today()) { HL.day = d; hlShow(); } },
+  m: k => { HL.m = k; hlTrend(hlBox(), today()); },
+  span: n => { HL.span = +n; hlTrend(hlBox(), today()); },
+  step: i => { const box = hlBox(); HL.step = +i; if (box) hlShow(); },
+  next: i => { const box = hlBox(), key = hlMine('haloKey', box.u, { step: 0 }); key.step = Math.max(key.step, +i); save('haloKey', key); HL.step = +i > 5 ? -1 : +i; if (+i > 5) { HL.guide = false; showToast('Pronto! Os dados chegam quando você sair do app da Halo.', 'success', 4500); } hlShow(); },
+  guide: () => { HL.guide = true; HL.step = hlMine('haloKey', hlBox().u, { step: 0 }).step > 5 ? 0 : 5; hlShow(); fdEl('hl-link').scrollIntoView({ block: 'start', behavior: gfCalm() ? 'auto' : 'smooth' }); },
+  copy: hlCopy, run: hlSend, off: () => hlOff(false), wipe: () => hlOff(true)
+};
+fdEl('page-halo').addEventListener('click', e => { const b = e.target.closest('[data-hl]'); if (!b) return; const [c, a] = b.dataset.hl.split('|'); HL_DO[c](a); });
+
 // ══════════ DATA EXPORT / CLEAR ══════════
 function exportData() {
   const data = JSON.stringify(state, null, 2);
@@ -14495,11 +15175,11 @@ function exportData() {
 async function confirmClear() {
   if (confirm('Tem certeza que deseja apagar todos os dados? Esta ação não pode ser desfeita.')) {
     clearTimeout(syncTimeout); // um envio marcado antes traria tudo de volta
-    for (const k of [...STATE_KEYS, 'live', 'recebidos', 'mural', 'foodMenu', 'quotes', 'rates', 'sim', 'ivPick', 'cotacoes']) {
+    for (const k of [...STATE_KEYS, 'live', 'recebidos', 'mural', 'foodMenu', 'quotes', 'rates', 'sim', 'ivPick', 'cotacoes', 'halo', 'haloRaw', 'haloKey']) {
       try { localStorage.removeItem('lt_' + k); } catch {}
     }
     if (currentUser) {
-      try { await sb.from('user_data').delete().eq('user_id', currentUser.id); } catch {}
+      for (const t of ['health_band', 'health_inbox', 'user_data']) try { await sb.from(t).delete().eq('user_id', currentUser.id); } catch {}
     }
     location.reload();
   }
@@ -15467,6 +16147,7 @@ function init() {
   showCdiLastUpdate();
   liveRestore();
   muralSend();
+  hlAuto();
   document.body.classList.remove('sh-out');
   shFlush();
 }
