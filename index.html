@@ -1911,6 +1911,7 @@ button.fd-it { cursor: pointer; }
 .hl-steps > li.on > button i { border-color: var(--accent); background: var(--accent); color: var(--check-contrast); }
 .hl-steps > li > div { padding: 0 0 16px 38px; font: 400 13.5px/1.5 var(--font-body); color: var(--text-secondary); }
 .hl-steps > li > div > p { text-wrap: pretty; }
+.hl-steps > li > div > p + p { margin-top: 8px; }
 .hl-steps ol { margin: 8px 0; padding-left: 18px; }
 .hl-steps ol li { margin-top: 5px; }
 .hl-steps .btn { width: 100%; min-height: 46px; margin-top: 12px; text-decoration: none; }
@@ -14953,7 +14954,7 @@ function hlGuide(box) {
   const key = hlMine('haloKey', box.u, { step: 0 }), mine = !!key.k && key.h === HL.hash, got = ((box.run || {}).feitos || []).length > 0;
   const upto = box.on ? Math.max(3, got ? 5 : 0, key.step) : Math.max(Math.min(key.step, 2), hlHas(box) ? 2 : 0), at = HL.step >= 0 ? HL.step : Math.min(5, upto), app = navigator.standalone;
   const run = hlRunTxt(box), steps = [
-    ['Ligue o Apple Saúde no app da Halo', `<p>No app <b>HALO Device</b>, procure <b>Apple Saúde</b> no perfil ou nas configurações. Ligue e permita todos os dados.</p>${hlBtn('next|1', 'Já fiz')}`],
+    ['Ligue o Apple Saúde no app da Halo', `<p>No app <b>HALO</b>, procure <b>Apple Saúde</b> no perfil ou nas configurações. Ligue e permita todos os dados. Se não achar, atualize o app na App Store.</p><p>Para conferir, abra o app <b>Saúde</b>, entre no seu perfil e toque em <b>Apps</b>: o HALO precisa estar lá, com tudo ligado.</p>${hlBtn('next|1', 'Já fiz')}`],
     ['Libere o app Atalhos', `<p>No iPhone, abra <b>Ajustes › Apps › Atalhos › Avançado</b> e ligue a opção de <b>compartilhar grandes quantidades de dados</b>. Sem ela o iPhone barra o envio.</p>${hlBtn('next|2', 'Já fiz')}`],
     ['Copie o seu código', box.on && !mine
       ? `<p>Você já tem um código em uso. Se o atalho Halo já está instalado, pule este passo. Um código novo faz o atalho antigo parar.</p><div class="hl-two">${hlBtn('next|3', 'Pular')}${hlBtn('copy', 'Código novo', 'secondary')}</div>`
@@ -14962,7 +14963,7 @@ function hlGuide(box) {
       <a class="btn btn-primary" ${app ? `href="x-safari-${HL_SITE}Halo.shortcut"` : 'href="Halo.shortcut" download="Halo.shortcut"'}>Baixar o atalho</a>${hlBtn('next|4', 'Já instalei', 'secondary')}
       ${app ? `<p class="hl-sm">Não abriu? Entre no Safari e digite ${HL_SITE.slice(8)}Halo.shortcut</p>` : ''}`],
     ['Mande os dados agora', `<p>O iPhone vai perguntar se pode ler o Saúde e mandar para <b>supabase.co</b>, que é a nuvem do app. Toque em <b>Permitir</b> e em <b>Sempre Permitir</b>. Depois volte para cá.</p>${hlBtn('run', got || run ? 'Enviar de novo' : 'Enviar agora')}${got ? hlBtn('next|5', 'Próximo', 'secondary') : ''}<p class="hl-run" id="hl-run" aria-live="polite">${run}</p>`],
-    ['Deixe automático', `<p>No app <b>Atalhos</b>, abra a aba <b>Automação</b> e crie uma nova:</p><ol><li>Escolha <b>App</b> e selecione <b>HALO Device</b></li><li>Deixe marcado só quando o app é <b>fechado</b></li><li>Escolha <b>executar imediatamente</b>, sem perguntar</li><li>Toque em <b>Seguinte</b> e escolha o atalho <b>Halo</b></li></ol><p>Pronto: abra o app da Halo para a pulseira sincronizar e, quando você sair dele, os dados vêm sozinhos para cá.</p>${hlBtn('next|6', 'Já fiz')}`]
+    ['Deixe automático', `<p>No app <b>Atalhos</b>, abra a aba <b>Automação</b> e crie uma nova:</p><ol><li>Escolha <b>App</b> e selecione <b>HALO</b></li><li>Deixe marcado só quando o app é <b>fechado</b></li><li>Escolha <b>executar imediatamente</b>, sem perguntar</li><li>Toque em <b>Seguinte</b> e escolha o atalho <b>Halo</b></li></ol><p>Pronto: abra o app da Halo para a pulseira sincronizar e, quando você sair dele, os dados vêm sozinhos para cá.</p>${hlBtn('next|6', 'Já fiz')}`]
   ];
   return `<div class="card hl-guide"><div class="mm-cardhead"><h3>Conectar</h3><span>${upto > 5 ? 'Tudo pronto' : `Passo ${at + 1} de 6`}</span></div><ol class="hl-steps">${steps.map(([name, body], i) =>
     `<li class="${i < upto ? 'ok' : ''}${i === at ? ' on' : ''}"><button type="button" data-hl="step|${i}" aria-expanded="${i === at}"><i>${i < upto ? FD_IC.check : i + 1}</i>${name}</button>${i === at ? `<div>${body}</div>` : ''}</li>`).join('')}</ol></div>`;
